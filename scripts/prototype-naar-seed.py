@@ -195,7 +195,7 @@ def figma_v016(seed):
             '<li>Bij iemand met verhoogd risico op ernstige en blijvende invaliditeit na behandeling</li>'
             '<li>Bij iemand met ernstig psychisch of spiritueel lijden</li>'
             '<li>Bij iemand met een (te verwachten) toename van cognitieve beperkingen</li>'
-            '<li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>'}},
+            '<li>Bij iemand met toenemende kwetsbaarheid op hogere leeftijd</li></ul>'}},
         {'type': 'groep', 'titel': 'Wanneer?', 'velden': {'kolom': 'rechts', 'tekst':
             '<ul><li>Bij markeren palliatieve fase</li>'
             '<li>Na diagnose waarbij patiënt wilsonbekwaam kan worden of communicatieproblemen te verwachten zijn</li>'

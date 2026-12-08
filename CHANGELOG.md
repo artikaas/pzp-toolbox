@@ -1,7 +1,7 @@
 # Changelog pzp-toolbox
 
 ## V0.16 (review tegen Figma V0.5)
-- Stap 1 volgens Figma V0.5: 'Met wie?' en 'Wanneer?' met de korte opsommingen en de tips uit het ontwerp; de extra doelgroep uit de feedbacksheet staat eronder. Verbeterd ten opzichte van Figma: 'risicio', 'patient' en 'euthanasie- verklaring'.
+- Stap 1 volgens Figma V0.5: 'Met wie?' en 'Wanneer?' met de korte opsommingen en de tips uit het ontwerp; de extra doelgroep uit de feedbacksheet (opmerking Ester) staat eronder in dezelfde zinsbouw: 'Bij iemand met toenemende kwetsbaarheid op hogere leeftijd'. Verbeterd ten opzichte van Figma: 'risicio', 'patient' en 'euthanasie- verklaring'.
 - Stap 2: 'Voorbereiding van de patiënt' als opsomming, zoals in Figma.
 - Vaste teksten uit het ontwerp hebben een standaardwaarde in de templates (labels, PZP / toolbox, kop, subtitel). Is een veld in Craft leeg, bijvoorbeeld omdat de V0.14-velden nog niet gevuld zijn, dan staat de tekst uit Figma er toch.
 - Footer: zonder logo in de global Footer toont de footer het ZZSD-logo uit Figma (templates/_svg/zzsd-logo.svg).
