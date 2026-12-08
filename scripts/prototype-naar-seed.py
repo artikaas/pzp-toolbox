@@ -182,5 +182,35 @@ def feedback_v015(seed):
     return seed
 
 seed = feedback_v015(seed)
+
+
+def figma_v016(seed):
+    """Stap 1 volgens Figma Redesign V0.5 (node 404:5733), plus de extra doelgroep uit de feedbacksheet.
+    Verbeterd t.o.v. Figma: 'risicio' -> 'risico', 'patient' -> 'patiënt', 'euthanasie- verklaring' -> 'euthanasieverklaring'."""
+    stappen = {e['slug']: e for e in seed['entries'] if e['sectie'] == 'stappen'}
+    s1 = stappen['stap-1']['velden']
+    s1['groepen'] = [
+        {'type': 'groep', 'titel': 'Met wie?', 'velden': {'kolom': 'links', 'tekst':
+            '<ul><li>Bij iemand met verhoogd risico op overlijden op korte of langere termijn</li>'
+            '<li>Bij iemand met verhoogd risico op ernstige en blijvende invaliditeit na behandeling</li>'
+            '<li>Bij iemand met ernstig psychisch of spiritueel lijden</li>'
+            '<li>Bij iemand met een (te verwachten) toename van cognitieve beperkingen</li>'
+            '<li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>'}},
+        {'type': 'groep', 'titel': 'Wanneer?', 'velden': {'kolom': 'rechts', 'tekst':
+            '<ul><li>Bij markeren palliatieve fase</li>'
+            '<li>Na diagnose waarbij patiënt wilsonbekwaam kan worden of communicatieproblemen te verwachten zijn</li>'
+            '<li>Bij melding van een wils- of euthanasieverklaring of op vraag van patiënt</li>'
+            '<li>Naar aanleiding van MDO, PTO of PaTz overleg</li></ul>'}},
+    ]
+    s1['tips'] = ('<p>Voer de PZP-gesprekken voordat zich een acute situatie voordoet.</p>'
+                  '<p>Is de patiënt nog niet toe aan PZP? Kom er op een later moment op terug en noteer dat in het dossier.</p>')
+    # Stap 2: 'Voorbereiding van de patiënt' is in Figma een opsomming.
+    for g in stappen['stap-2']['velden']['groepen']:
+        t = g['velden']['tekst']
+        if g['titel'] == 'Voorbereiding van de patiënt' and t.startswith('<p>'):
+            g['velden']['tekst'] = '<ul><li>' + t[3:-4] + '</li></ul>'
+    return seed
+
+seed = figma_v016(seed)
 (root / 'seed/content.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
 print(f"{len(stappen)} stappen, {len([e for e in seed['entries'] if e['sectie']=='begrippen'])} begrippen, {len([e for e in seed['entries'] if e['sectie']=='rollen'])} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")

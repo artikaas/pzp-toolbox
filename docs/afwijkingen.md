@@ -24,3 +24,5 @@ Alles waarin dit project afwijkt van De Bron (Artica website-starter). Starterve
 | 2026-12-08 | Contentmodel | Velden leesMeer, toolboxLabel en checklist blijven staan maar zijn niet meer in gebruik (niet weghalen via de YAML zolang er inhoud in staat) | nee | nee |
 | 2026-12-08 | Component | Uitleg toolbox als zwevende badge linksonder in plaats van de ster rechtsonder | nee | nee |
 | 2026-12-08 | JavaScript | Module stappen.js: elke stap schermvullend op desktop, met CSS zoom als een stap niet past | misschien | nee |
+| 2026-12-08 | Templates | Standaardteksten uit Figma als terugval voor lege labels en toolbox-velden (`(veld ?? null) ?: 'tekst'`) | ja | voorgesteld |
+| 2026-12-08 | Console | `site/setup/bestanden`: alleen assets en hun bestanden terugzetten, zonder entries of globals te overschrijven | ja | voorgesteld |

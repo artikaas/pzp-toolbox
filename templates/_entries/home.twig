@@ -17,7 +17,7 @@
   {%- endfor %}
   {%- if voordat %}
     {% include '_components/paneel-voordat' with { voordat: voordat } %}
-    <button class="uitleg group motion-safe:[animation:ster-in_.9s_var(--ease-veer)_1.2s_backwards,ster-bop_6s_var(--ease-veer)_3s_infinite]" type="button" data-open="voordat-je-begint" aria-haspopup="dialog" aria-label="{{ labels.uitlegLabel ?: voordat.title }}">
+    <button class="uitleg group motion-safe:[animation:ster-in_.9s_var(--ease-veer)_1.2s_backwards,ster-bop_6s_var(--ease-veer)_3s_infinite]" type="button" data-open="voordat-je-begint" aria-haspopup="dialog" aria-label="{{ ((labels.uitlegLabel ?? null) ?: 'Uitleg toolbox') ?: voordat.title }}">
       {% include '_svg/uitleg-toolbox.svg' %}
     </button>
   {%- endif %}

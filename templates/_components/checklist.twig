@@ -1,6 +1,6 @@
 {#- Interactieve checklist (alleen in de browser, er wordt niets opgeslagen). Zie src/js/modules/checklist.js. -#}
 {%- import '_components/macros' as m -%}
-{%- set antwoorden = [labels.antwoordNee, labels.antwoordTwijfel, labels.antwoordJa] -%}
+{%- set antwoorden = [((labels.antwoordNee ?? null) ?: 'Nee'), ((labels.antwoordTwijfel ?? null) ?: 'Twijfel'), ((labels.antwoordJa ?? null) ?: 'Ja')] -%}
 {%- set conclusie = c.conclusie ?? '' -%}
 {%- set delen = conclusie|split(':', 2) -%}
 <section class="paneel__sectie checklist" data-checklist>

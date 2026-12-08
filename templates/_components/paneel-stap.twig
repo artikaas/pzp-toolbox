@@ -15,7 +15,7 @@
     </div>
     <button class="knop-vierkant paneel__sluit transition-[background-color,rotate] duration-300 ease-veer hover:rotate-90" type="button" data-close aria-label="Sluiten">{% include '_components/icons/kruis' only %}</button>
     <div class="stappenbalk" role="tablist" aria-label="Onderdelen van stap {{ nummer }}">
-      {%- for tab in [['info', labels.tabInformatie], ['hulpmiddelen', labels.tabHulpmiddelen]] %}
+      {%- for tab in [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten')]] %}
       <button type="button" role="tab" class="stappenbalk__knop transition-colors duration-300 ease-zacht" id="meer-{{ nummer }}-tab-{{ tab[0] }}" aria-controls="meer-{{ nummer }}-{{ tab[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}" data-tab="{{ tab[0] }}">
         {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
       {%- endfor %}
@@ -25,13 +25,13 @@
     <section class="paneel__body paneel__tab transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-info" aria-labelledby="meer-{{ nummer }}-tab-info" tabindex="0">
       <div class="paneel__hoofd">
         {{ m.rich(stap.doel, 'paneel__doel') }}
-        <section class="paneel__sectie" id="meer-{{ nummer }}-werkwijze"><h3>{{ labels.tabWerkwijze }}</h3>
+        <section class="paneel__sectie" id="meer-{{ nummer }}-werkwijze"><h3>{{ ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') }}</h3>
           <ul class="links">
             {%- if werkwijzen|length %}
               {%- for w in werkwijzen %}{% include '_components/linkrij' with { titel: w.title, omschrijving: w.omschrijving, link: w.hulpmiddelLink, leegLabel: 'Document volgt' } only %}{% endfor %}
             {%- else %}
               {%- set doc = toolboxAlgemeen.werkwijzeDocument ?? null -%}
-              {% include '_components/linkrij' with { titel: (doc and doc.label) ? doc.label : labels.tabWerkwijze, link: doc, leegLabel: 'Document volgt' } only %}
+              {% include '_components/linkrij' with { titel: (doc and doc.label) ? doc.label : ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector'), link: doc, leegLabel: 'Document volgt' } only %}
             {%- endif %}
           </ul>
         </section>
@@ -50,12 +50,12 @@
       {%- endif %}
     </section>
     <section class="paneel__tab paneel__tab--breed transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-hulpmiddelen" aria-labelledby="meer-{{ nummer }}-tab-hulpmiddelen" tabindex="0" hidden>
-      <h3 class="sr-only">{{ labels.tabHulpmiddelen }}</h3>
+      <h3 class="sr-only">{{ ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten') }}</h3>
       {%- for groep in groepenHulp %}
         {%- if groep.kop %}<h4>{{ groep.kop }}</h4>{% endif %}
         <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink, doelgroep: (h.doelgroep ?? null) ? h.doelgroep.all() : [] } only %}{% endfor %}</ul>
       {%- endfor %}
-      {%- if not groepenHulp|length and not controlelijsten|length %}<p class="paneel__leeg">{{ labels.leegTekst }}</p>{% endif %}
+      {%- if not groepenHulp|length and not controlelijsten|length %}<p class="paneel__leeg">{{ ((labels.leegTekst ?? null) ?: 'Nog niet toegevoegd.') }}</p>{% endif %}
       {%- for lijst in controlelijsten %}{% include '_components/checklist' with { c: lijst, nummer: nummer ~ '-' ~ loop.index } %}{% endfor %}
     </section>
   </div>

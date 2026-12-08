@@ -5,15 +5,15 @@
 -#}
 {%- import '_components/macros' as m -%}
 <section class="hero" id="cirkel" aria-labelledby="hero-titel">
-  <h1 class="hero__titel hero__titel--boven" aria-hidden="true">{{ m.accent(toolboxAlgemeen.kop, 'accent') }}</h1>
+  <h1 class="hero__titel hero__titel--boven" aria-hidden="true">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over de *laatste levensfase*', 'accent') }}</h1>
   <div class="wiel">
     <div class="wiel__vlak">
       {%- for i in 1..5 %}<span class="wiel__lijn wiel__lijn--{{ i }}" aria-hidden="true"></span>{% endfor %}
       <div class="wiel__ring motion-safe:animate-[ring-in_1.1s_var(--ease-veer)_backwards]">
         {% include '_svg/wiel.svg' %}
         <div class="wiel__midden">
-          <h1 class="hero__titel" id="hero-titel">{{ m.accent(toolboxAlgemeen.kop, 'accent') }}</h1>
-          {%- if toolboxAlgemeen.heroSubtitel %}<p class="hero__subtitel">{{ toolboxAlgemeen.heroSubtitel }}</p>{% endif %}
+          <h1 class="hero__titel" id="hero-titel">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over de *laatste levensfase*', 'accent') }}</h1>
+          <p class="hero__subtitel">{{ (toolboxAlgemeen.heroSubtitel ?? null) ?: 'Proactieve zorgplanning (PZP)' }}</p>
         </div>
       </div>
       {%- for stap in stappen %}<span class="wiel__tag wiel__tag--{{ loop.index }} motion-safe:animate-[kaart-in_.8s_var(--ease-veer)_backwards]" style="animation-delay: {{ 300 + loop.index0 * 110 }}ms">{{ m.tag(loop.index) }}</span>{% endfor %}
@@ -32,7 +32,7 @@
           </a>
           <button class="wkaart__tools group/tools" type="button" data-open="meer-{{ loop.index }}" data-tab="hulpmiddelen" aria-haspopup="dialog">
             <svg class="wkaart__kist transition-[translate,rotate] duration-500 ease-veer group-hover/tools:-translate-y-2 group-hover/tools:-rotate-6 group-focus-visible/tools:-translate-y-2 group-focus-visible/tools:-rotate-6" viewBox="0 0 628 424" width="128" height="86" aria-hidden="true" focusable="false"><use href="#gereedschapskist"/></svg>
-            <span class="wkaart__tooltekst">{{ labels.bekijkTools }}<span class="sr-only"> bij stap {{ loop.index }}</span></span>
+            <span class="wkaart__tooltekst">{{ ((labels.bekijkTools ?? null) ?: 'Bekijk alle tools') }}<span class="sr-only"> bij stap {{ loop.index }}</span></span>
           </button>
         </li>
       {%- endfor %}

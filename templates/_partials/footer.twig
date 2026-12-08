@@ -2,7 +2,8 @@
 {%- set logo = footer.logo.one() ?? null -%}
 <footer class="footer">
   <div class="footer__vlak">
-    {%- if logo %}<img src="{{ logo.url }}" width="204" height="109" alt="{{ logo.alt ?: 'Zelf zorgen, samen doen' }}">{% endif %}
+    {#- Zonder logo in de global Footer (of als het bestand ontbreekt) toont de footer het ZZSD-logo uit Figma (templates/_svg/zzsd-logo.svg). -#}
+    {%- if logo and logo.url %}<img src="{{ logo.url }}" width="204" height="109" alt="{{ logo.alt ?: 'Zelf zorgen, samen doen' }}">{% else %}{% include '_svg/zzsd-logo.svg' %}{% endif %}
     {%- if footer.onderschrift %}<p class="footer__tekst">{{ footer.onderschrift }}</p>{% endif %}
   </div>
 </footer>

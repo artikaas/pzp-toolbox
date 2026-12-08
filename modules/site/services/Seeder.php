@@ -85,6 +85,16 @@ class Seeder
         ($this->log)('Startinhoud geladen.');
     }
 
+    /**
+     * Alleen de bestanden: maakt ontbrekende assets aan en zet ontbrekende bestanden van bestaande assets terug.
+     * Entries en globals blijven ongemoeid.
+     */
+    public function alleenBestanden(): void
+    {
+        $this->importAssets();
+        ($this->log)('Bestanden gecontroleerd.');
+    }
+
     // ------------------------------------------------------------------ Assets
 
     private function importAssets(): void
@@ -97,12 +107,13 @@ class Seeder
             }
             $filename = $def['filename'] ?? basename($def['file']);
             $existing = Asset::find()->volume($volume)->filename($filename)->one();
+            $bron = $this->seedPath . '/bestanden/' . $def['file'];
             if ($existing) {
                 $this->assets[$def['key']] = $existing->id;
+                $this->herstelBestand($existing, $bron);
                 continue;
             }
 
-            $bron = $this->seedPath . '/bestanden/' . $def['file'];
             if (!is_file($bron)) {
                 ($this->log)("  Let op: bestand ontbreekt: {$def['file']}");
                 continue;
@@ -126,6 +137,35 @@ class Seeder
             if (is_file($tmp)) {
                 FileHelper::unlink($tmp);
             }
+        }
+    }
+
+    /**
+     * Bestaat de asset al in Craft, maar ontbreekt het bestand in het volume (bijvoorbeeld na verhuizen of een
+     * nieuwe clone, uploads staan niet in git)? Zet dan het bestand uit seed/bestanden terug. De asset zelf blijft.
+     */
+    private function herstelBestand(Asset $asset, string $bron): void
+    {
+        try {
+            $volume = $asset->getVolume();
+            $pad = $asset->getPath();
+            if ($volume->fileExists($pad) || !is_file($bron)) {
+                return;
+            }
+            $stream = fopen($bron, 'rb');
+            if ($stream === false) {
+                return;
+            }
+            try {
+                $volume->writeFileFromStream($pad, $stream, []);
+            } finally {
+                if (is_resource($stream)) {
+                    fclose($stream);
+                }
+            }
+            ($this->log)("  Bestand teruggezet: {$asset->filename}");
+        } catch (\Throwable $e) {
+            ($this->log)("  Let op: bestand {$asset->filename} niet teruggezet: {$e->getMessage()}");
         }
     }
 

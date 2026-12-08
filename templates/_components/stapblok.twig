@@ -27,7 +27,7 @@
       <a class="knop-vierkant transition-[background-color,translate] duration-300 ease-veer hover:-translate-y-0.5" href="#cirkel" aria-label="Terug naar het overzicht">{% include '_components/icons/home' only %}</a>
       {%- if stap.tips is not empty %}
       <div class="tips">
-        <p class="tips__kop">{{ labels.tipsKop }}</p>
+        <p class="tips__kop">{{ ((labels.tipsKop ?? null) ?: 'Tips') }}</p>
         {{ m.rich(stap.tips, 'tips__tekst') }}
       </div>
       {%- endif %}
@@ -38,6 +38,6 @@
   </div>
   <button class="stapband group" type="button" data-open="meer-{{ nummer }}" data-tab="hulpmiddelen" aria-haspopup="dialog">
     <svg class="stapband__kist transition-[translate,rotate] duration-500 ease-veer group-hover:-translate-y-2 group-hover:-rotate-3 group-focus-visible:-translate-y-2 group-focus-visible:-rotate-3" viewBox="0 0 628 424" width="159" height="107" aria-hidden="true" focusable="false"><use href="#gereedschapskist"/></svg>
-    <span class="stapband__tekst"><strong>{{ vraag ?: labels.bandVraag ~ ' ' ~ stap.title|lower ~ '?' }}</strong> {{ labels.bandTekst }}</span>
+    <span class="stapband__tekst"><strong>{{ vraag ?: ((labels.bandVraag ?? null) ?: 'Meer leren over') ~ ' ' ~ stap.title|lower ~ '?' }}</strong> {{ ((labels.bandTekst ?? null) ?: 'Bekijk de tools in de toolbox.') }}</span>
   </button>
 </article>

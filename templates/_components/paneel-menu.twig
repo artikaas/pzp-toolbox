@@ -3,7 +3,7 @@
 <dialog class="paneel paneel--menu translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="menu" aria-labelledby="menu-titel" data-sluit-bij-link>
   <div class="paneel__kop">
     {%- if toolboxAlgemeen.documentTitel %}<p class="paneel__label">{{ toolboxAlgemeen.documentTitel }}</p>{% endif %}
-    <h2 class="paneel__titel" id="menu-titel">{{ labels.menuLabel }}</h2>
+    <h2 class="paneel__titel" id="menu-titel">{{ ((labels.menuLabel ?? null) ?: 'Menu') }}</h2>
     <button class="knop-vierkant paneel__sluit transition-[background-color,rotate] duration-300 ease-veer hover:rotate-90" type="button" data-close aria-label="Sluiten">{% include '_components/icons/kruis' only %}</button>
   </div>
   <nav class="menu transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4" aria-label="Toolbox">

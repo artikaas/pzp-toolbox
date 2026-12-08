@@ -49,22 +49,22 @@
         "groepen": [
           {
             "type": "groep",
-            "titel": "Met wie PZP-gesprekken voeren?",
+            "titel": "Met wie?",
             "velden": {
-              "tekst": "<ul><li>Patiënten met een levensbedreigende of ongeneeslijke aandoening.</li><li>Patiënten met een progressieve chronische aandoening of toenemende kwetsbaarheid (<em>frailty</em>).</li><li>Patiënten met een verwachte achteruitgang in cognitieve of communicatieve vaardigheden (bijv. beginnende dementie).</li><li>Patiënten met een verhoogd risico op blijvende invaliditeit of functieverlies na behandeling.</li><li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>",
-              "kolom": "links"
+              "kolom": "links",
+              "tekst": "<ul><li>Bij iemand met verhoogd risico op overlijden op korte of langere termijn</li><li>Bij iemand met verhoogd risico op ernstige en blijvende invaliditeit na behandeling</li><li>Bij iemand met ernstig psychisch of spiritueel lijden</li><li>Bij iemand met een (te verwachten) toename van cognitieve beperkingen</li><li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>"
             }
           },
           {
             "type": "groep",
-            "titel": "Wanneer PZP-gesprekken voeren?",
+            "titel": "Wanneer?",
             "velden": {
-              "tekst": "<ul><li>Bij het markeren van de palliatieve fase.</li><li>Bij de diagnose van aandoeningen waarbij communicatie- of wilsbekwaamheidsproblemen te verwachten zijn.</li><li>Bij het kenbaar maken van een wilsverklaring of euthanasieverzoek.</li><li>Na aanleiding uit MDO-, PTO- of PaTz-overleg.</li><li>Bij vragen van de patiënt of naasten over zorg in de toekomst of het levenseinde.</li></ul>",
-              "kolom": "rechts"
+              "kolom": "rechts",
+              "tekst": "<ul><li>Bij markeren palliatieve fase</li><li>Na diagnose waarbij patiënt wilsonbekwaam kan worden of communicatieproblemen te verwachten zijn</li><li>Bij melding van een wils- of euthanasieverklaring of op vraag van patiënt</li><li>Naar aanleiding van MDO, PTO of PaTz overleg</li></ul>"
             }
           }
         ],
-        "tips": "<p>Voer PZP-gesprekken vóórdat zich een acute crisissituatie voordoet.</p><p>Is de patiënt nog niet toe aan een PZP-gesprek? Respecteer dit 'recht op niet-weten', noteer dit in het dossier en kom er op een gepast later moment laagdrempelig op terug.</p>",
+        "tips": "<p>Voer de PZP-gesprekken voordat zich een acute situatie voordoet.</p><p>Is de patiënt nog niet toe aan PZP? Kom er op een later moment op terug en noteer dat in het dossier.</p>",
         "doel": "<p>Vroegtijdig opmerken van veranderingen in gezondheid of welzijn op alle vier de dimensies, het formeel markeren van de palliatieve fase en het tijdig opstarten van proactieve zorgplanning.</p>",
         "achtergrond": [],
         "rolverdeling": "<ul><li><em>Signaleren:</em> Kan en mag door <strong>alle zorgprofessionals</strong> en vrijwilligers gebeuren.</li><li><em>Markeren:</em> Het formeel vaststellen en vastleggen van de palliatieve fase is voorbehouden aan de <strong>regiebehandelaar</strong> (Arts, SO, Medisch Specialist, VS, PA).</li><li><em>Regionale afspraak:</em> Breng bij het signaleren van kwetsbaarheid direct de regiebehandelaar op de hoogte. Stem af wie de fase formeel markeert en wie het eerste PZP-gesprek opstart.</li></ul>",
@@ -129,7 +129,7 @@
             "type": "groep",
             "titel": "Voorbereiding van de patiënt",
             "velden": {
-              "tekst": "<p>Adviseer de patiënt om vooraf na te denken over wat belangrijk is, hulpmiddelen te bekijken, een naaste uit te nodigen voor het gesprek en eventuele bestaande wilsverklaringen of levenstestamenten mee te nemen.</p>",
+              "tekst": "<ul><li>Adviseer de patiënt om vooraf na te denken over wat belangrijk is, hulpmiddelen te bekijken, een naaste uit te nodigen voor het gesprek en eventuele bestaande wilsverklaringen of levenstestamenten mee te nemen.</li></ul>",
               "kolom": "links"
             }
           },
