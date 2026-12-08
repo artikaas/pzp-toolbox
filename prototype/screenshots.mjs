@@ -10,13 +10,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { start } from './serve.mjs';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = await import('playwright-core').catch(() => {
   console.error('playwright-core ontbreekt. Draai `npm install` en daarna `npx playwright-core install chromium`.');
   process.exit(1);
 });
-const DIST = path.resolve(path.dirname(new URL(import.meta.url).pathname), 'dist');
-const OUT = path.resolve(path.dirname(new URL(import.meta.url).pathname), 'screenshots');
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'screenshots');
 const BREEDTES = (process.env.BREEDTES ?? '390,1024,1512').split(',').map(Number);
 const PORT = 4411;
 

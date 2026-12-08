@@ -10,6 +10,7 @@
 - Hulpmiddelen met een video (mp4 of YouTube/Vimeo) krijgen het label Video.
 - Teksten uit de feedbacksheet: 'verkennen' in de lopende tekst (titels houden Exploreren), extra doelgroep bij stap 1, Surprise Question en PZP in het MDO/PaTz omgedraaid, drie hulpmiddelen bij stap 2, stap 4 zonder systeemnamen en met de film over digitale gegevensuitwisseling.
 - Velden Lees meer, Toolbox-label en Checklist (op de stap) worden niet meer gebruikt; ze blijven bestaan zolang er inhoud in staat.
+- Prototype-scripts werken nu ook in een map met een spatie in de naam (`prototype:serve` stopte daar zonder melding).
 - Nieuw in het contentmodel: velden toolboxVraag, uitleg, uitlegLabel, bekijkTools, bandVraag, bandTekst, doelgroep, controlelijsten; secties Controlelijsten en Begrippen; kleur oranje. Draai `ddev craft site/setup/schema`.
 
 ## V0.13
