@@ -8,6 +8,7 @@ import { initWiel } from './modules/wiel.js';
 import { initChecklist } from './modules/checklist.js';
 import { initNavbar } from './modules/navbar.js';
 import { initBegrippen } from './modules/begrippen.js';
+import { initStappen } from './modules/stappen.js';
 
 document.documentElement.classList.add('js');
 
@@ -19,4 +20,5 @@ ready(() => {
   initWiel();
   initChecklist();
   initBegrippen();
+  initStappen();
 });

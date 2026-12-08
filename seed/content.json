@@ -521,7 +521,7 @@
           }
         ],
         "kop": "Referenties & onderbouwende kaders",
-        "tekst": "<ul><li><strong>Regionale leidraad proactieve zorgplanning Twente</strong>, programma <em>Versneld Verbinden</em> (2026).</li><li><strong>Kwaliteitskader palliatieve zorg Nederland – editie 2</strong>, Palliactief/ Stichting PZNL (september 2026).</li><li><strong>Factsheet verantwoordelijkheidsverdeling bij samenwerking in de zorg: introductie regiebehandelaar</strong>, De Federatie Medische Specialisten (maart 2023).</li><li><strong>Handreiking verantwoordelijkheidsverdeling bij samenwerking in de zorg</strong>, KNMG (2022).</li><li><strong>Leidraad proactieve zorgplanning in Nederlandse ziekenhuizen</strong>, Nederlandse Internisten Vereniging (NIV, oktober 2024).</li><li><strong>Richtlijn proactieve zorgplanning</strong>, Richtlijnen Palliatieve Zorg (maart 2023).</li><li><strong>Informatiestandaard proactieve zorgplanning &amp; Formulier uniform vastleggen PZP</strong>, Nictiz / PZNL.</li><li><strong>Palliaweb.nl &amp; thuisarts.nl</strong> (Patiënteninformatie en keuzehulpen PZP).</li></ul>"
+        "tekst": "<ul><li><strong>Regionale leidraad proactieve zorgplanning Twente</strong>, programma <em>Versneld Verbinden</em> (2026).</li><li><strong>Kwaliteitskader palliatieve zorg Nederland – editie 2</strong>, Palliactief/ Stichting PZNL (september 2026).</li><li><strong>Factsheet verantwoordelijkheidsverdeling bij samenwerking in de zorg: introductie regiebehandelaar</strong>, De Federatie Medische Specialisten (maart 2023).</li><li><strong>Handreiking verantwoordelijkheidsverdeling bij samenwerking in de zorg</strong>, KNMG (2022).</li><li><strong>Leidraad proactieve zorgplanning in Nederlandse ziekenhuizen</strong>, Nederlandse Internisten Vereniging (NIV, oktober 2024).</li><li><strong>Richtlijn proactieve zorgplanning</strong>, Richtlijnen Palliatieve Zorg (maart 2023).</li><li><strong>Informatiestandaard proactieve zorgplanning &amp; Formulier uniform vastleggen PZP</strong>, Nictiz / PZNL.</li><li><strong>Palliaweb.nl &amp; thuisarts.nl</strong> (Patiënteninformatie en keuzehulpen PZP).</li><li><strong>PZP-Tool</strong>, Netwerk Palliatieve Zorg Zuidoost-Brabant (<a href=\"https://pzptool.nl/\">pzptool.nl</a>). Inspiratie voor het concept van deze toolbox.</li></ul>"
       }
     },
     {
@@ -649,7 +649,7 @@
     },
     "footer": {
       "logo": "@asset:zzsd-logo",
-      "onderschrift": "De PZP-Tool is geïnspireerd door Netwerk palliatieve Zorg Zuidoost Brabant • 2026"
+      "onderschrift": ""
     }
   }
 }

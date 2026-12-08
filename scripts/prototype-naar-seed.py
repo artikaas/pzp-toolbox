@@ -170,5 +170,17 @@ def feedback_v014(seed):
     return seed
 
 seed = feedback_v014(seed)
+
+
+def feedback_v015(seed):
+    """Feedback Kurt 8 december: footerregel weg, PZP-Tool Zuidoost-Brabant als referentie voor het concept."""
+    seed['globals']['footer']['onderschrift'] = ''
+    voordat = next(e for e in seed['entries'] if e['sectie'] == 'voordat')
+    voordat['velden']['tekst'] = voordat['velden']['tekst'].replace('</ul>',
+        '<li><strong>PZP-Tool</strong>, Netwerk Palliatieve Zorg Zuidoost-Brabant '
+        '(<a href="https://pzptool.nl/">pzptool.nl</a>). Inspiratie voor het concept van deze toolbox.</li></ul>')
+    return seed
+
+seed = feedback_v015(seed)
 (root / 'seed/content.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
 print(f"{len(stappen)} stappen, {len([e for e in seed['entries'] if e['sectie']=='begrippen'])} begrippen, {len([e for e in seed['entries'] if e['sectie']=='rollen'])} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")

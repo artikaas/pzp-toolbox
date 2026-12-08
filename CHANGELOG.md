@@ -1,5 +1,13 @@
 # Changelog pzp-toolbox
 
+## V0.15 (feedback Kurt 8 december)
+- Wiel: lijnen tussen kaart en stapnummer precies horizontaal, van de kaartrand naar het midden van het nummer.
+- Wiel: segmenten wippen niet meer op bij aanwijzen, ze veranderen alleen van kleur.
+- Stapkaarten zweven omhoog bij aanwijzen, met een kleinere, hardere schaduw.
+- Stappen vullen op desktop (vanaf 1025 px) het scherm onder de navbar. Past een stap niet, dan schalen alle stappen evenveel mee (minimaal 68 procent); op lage schermen is de witruimte in de stap kleiner. Nieuwe module `stappen.js`.
+- Footer: regel 'De PZP-Tool is geïnspireerd door …' weg (seed: onderschrift leeg).
+- Referenties: PZP-Tool van Netwerk Palliatieve Zorg Zuidoost-Brabant (pzptool.nl) toegevoegd als inspiratie voor het concept.
+
 ## V0.14 (Redesign V0.5 en feedbackronde)
 - Wiel en stapkaarten volgens Figma Redesign V0.5: nieuw wiel (5 segmenten in de stapkleuren), kaarten met rolicoontjes en een zijpaneel 'Bekijk alle tools' dat het paneel op Hulpmiddelen opent. Het wiel schaalt nog steeds mee met de schermhoogte.
 - Stapblok volgens V0.5: witte kaart, Tips en legenda rechts, balk onder elke stap ('Meer leren over ...? Bekijk de tools in de toolbox.') die het paneel op Hulpmiddelen opent. Lees meer en de kleine gereedschapskist zijn weg; tabblad Informatie blijft.
