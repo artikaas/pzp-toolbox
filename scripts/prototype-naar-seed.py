@@ -212,5 +212,34 @@ def figma_v016(seed):
     return seed
 
 seed = figma_v016(seed)
+
+
+def feedback_v017(seed):
+    """Feedback projectcoördinator (besluit Kurt 9 december): nieuwe kop. HIS, EPD en ECD gemarkeerd als lastig woord."""
+    seed['globals']['toolboxAlgemeen']['kop'] = 'Tijdig spreken over *wensen, waarden en behoeften*'
+    import re as _re
+    termen = [b['titel'] for b in seed['entries'] if b['sectie'] == 'begrippen' and (b.get('velden') or {}).get('uitleg')]
+    patroon = _re.compile(r'(?<![\w>])(' + '|'.join(_re.escape(t) for t in termen) + r')(?![\w<])') if termen else None
+
+    def markeer(html):
+        if not patroon or not isinstance(html, str) or '<' not in html:
+            return html
+        # alleen in tekst, niet in tags of bestaande markeringen
+        delen = _re.split(r'(<[^>]+>)', html)
+        return ''.join(d if d.startswith('<') else patroon.sub(r'<span class="lastig">\1</span>', d) for d in delen)
+
+    def loop(o):
+        if isinstance(o, dict):
+            return {k: (loop(v) if k != 'titel' else v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [loop(v) for v in o]
+        return markeer(o)
+
+    for e in seed['entries']:
+        if e['sectie'] in ('stappen', 'voordat', 'controlelijsten'):
+            e['velden'] = loop(e.get('velden', {}))
+    return seed
+
+seed = feedback_v017(seed)
 (root / 'seed/content.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
 print(f"{len(stappen)} stappen, {len([e for e in seed['entries'] if e['sectie']=='begrippen'])} begrippen, {len([e for e in seed['entries'] if e['sectie']=='rollen'])} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")

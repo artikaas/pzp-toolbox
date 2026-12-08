@@ -293,13 +293,13 @@
             "type": "groep",
             "titel": "Hoe leggen we vast?",
             "velden": {
-              "tekst": "<p>Conform de landelijke <em>Informatiestandaard PZP</em> en het formulier <em>Uniform Vastleggen PZP</em>:</p><ul><li><strong>Huisartsen / HAP:</strong> In het HIS op de daarvoor bestemde PZP-velden.</li><li><strong>Ziekenhuis (MST/ZGT):</strong> In het EPD onder het PZP-bouwblok.</li><li><strong>VVT intramuraal &amp; extramuraal:</strong> In het ECD.</li></ul>",
+              "tekst": "<p>Conform de landelijke <em>Informatiestandaard PZP</em> en het formulier <em>Uniform Vastleggen PZP</em>:</p><ul><li><strong>Huisartsen / HAP:</strong> In het <span class=\"lastig\">HIS</span> op de daarvoor bestemde PZP-velden.</li><li><strong>Ziekenhuis (MST/ZGT):</strong> In het <span class=\"lastig\">EPD</span> onder het PZP-bouwblok.</li><li><strong>VVT intramuraal &amp; extramuraal:</strong> In het <span class=\"lastig\">ECD</span>.</li></ul>",
               "kolom": "rechts"
             }
           }
         ],
         "tips": "<p>Controleer altijd of de patiënt expliciete toestemming heeft gegeven voor digitale ketenuitwisseling.</p><p>Vermeld bij verslaglegging altijd: datum van het gesprek, aanwezigen, gemaakte afspraken, wie de wettelijk vertegenwoordiger is en de contactgegevens van de regiebehandelaar.</p>",
-        "doel": "<p>Het gestructureerd, eenduidig en herkenbaar vastleggen van de gemaakte PZP-afspraken in het EPD/ECD en het (met expliciete toestemming van de patiënt) 24/7 ketenbreed beschikbaar maken voor alle betrokken zorgverleners en spoeddiensten.</p>",
+        "doel": "<p>Het gestructureerd, eenduidig en herkenbaar vastleggen van de gemaakte PZP-afspraken in het <span class=\"lastig\">EPD</span>/<span class=\"lastig\">ECD</span> en het (met expliciete toestemming van de patiënt) 24/7 ketenbreed beschikbaar maken voor alle betrokken zorgverleners en spoeddiensten.</p>",
         "achtergrond": [],
         "rolverdeling": "<ul><li><em>Levenswensen vastleggen:</em> Mogen door <strong>alle zorgprofessionals</strong> worden ingevoerd in het dossier.</li><li><em>Behandelwensen/-grenzen vastleggen:</em> Mogen uitsluitend door of namens de <strong>regiebehandelaar</strong> worden vastgelegd.</li><li><em>Ketenoverdracht:</em> Alle betrokken zorgprofessionals zien erop toe dat bij overdracht de actuele PZP-informatie (inclusief contactgegevens van de regiebehandelaar en centrale zorgverlener) meegaat.</li></ul>",
         "werkwijzen": [],
@@ -365,7 +365,7 @@
             }
           }
         ],
-        "tips": "<p>Wacht niet op een acute crisis: evalueer proactief bij elke kanteling in het ziekteproces.</p><p>Wensen en grenzen kunnen in de loop der tijd verschuiven. Wat een half jaar geleden wenselijk was, kan nu anders ervaren worden.</p><p>Pas wijzigingen direct aan in EPD/ECD, zodat de HAP en ambulancedienst altijd met de meest actuele gegevens werken.</p>",
+        "tips": "<p>Wacht niet op een acute crisis: evalueer proactief bij elke kanteling in het ziekteproces.</p><p>Wensen en grenzen kunnen in de loop der tijd verschuiven. Wat een half jaar geleden wenselijk was, kan nu anders ervaren worden.</p><p>Pas wijzigingen direct aan in <span class=\"lastig\">EPD</span>/<span class=\"lastig\">ECD</span>, zodat de HAP en ambulancedienst altijd met de meest actuele gegevens werken.</p>",
         "doel": "<p>Periodiek (of na ingrijpende gebeurtenissen) toetsen of de vastgelegde PZP-afspraken nog aansluiten bij de actuele situatie en wensen van de patiënt, én borgen dat het gehele zorgnetwerk hier 24/7 naar handelt.</p>",
         "achtergrond": [
           {
@@ -625,7 +625,7 @@
     "toolboxAlgemeen": {
       "naamDeel1": "PZP",
       "naamDeel2": "toolbox",
-      "kop": "Tijdig spreken over de *laatste levensfase*",
+      "kop": "Tijdig spreken over *wensen, waarden en behoeften*",
       "heroSubtitel": "Proactieve zorgplanning (PZP)",
       "documentTitel": "PZP-toolbox regio Twente"
     },

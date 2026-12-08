@@ -116,9 +116,12 @@ class Schema
         }
         $naam = $this->model->ckeditor['naam'] ?? 'Standaard';
         $configs = \craft\ckeditor\Plugin::getInstance()->getCkeConfigs();
+        $opties = $this->model->ckeditor['opties'] ?? null;
+        $css = $this->model->ckeditor['css'] ?? null;
         foreach ($configs->getAll() as $config) {
             if ($config->name === $naam) {
                 $this->ckeConfigUid = $config->uid;
+                $this->ckeAanvullen($config, $opties, $css);
                 return;
             }
         }
@@ -127,12 +130,53 @@ class Schema
             'name' => $naam,
             'toolbar' => $this->model->ckeditor['toolbar'] ?? ['bold', 'italic', '|', 'link', '|', 'bulletedList', 'numberedList'],
             'headingLevels' => false,
+            'options' => $opties,
+            'css' => $css,
         ]);
         if (!$configs->save($config)) {
             throw new RuntimeException('CKEditor-configuratie opslaan mislukt: ' . json_encode($config->getErrors()));
         }
         $this->ckeConfigUid = $config->uid;
         ($this->log)("CKEditor-configuratie aangemaakt: $naam");
+    }
+
+    /**
+     * Vult een bestaande CKEditor-config aan met wat contentmodel.yaml nieuw vraagt: ontbrekende knoppen
+     * (vooraan, in de volgorde van de YAML), opties en CSS. Haalt niets weg; wat in het CP is ingesteld blijft staan.
+     */
+    private function ckeAanvullen(\craft\ckeditor\CkeConfig $config, ?array $opties, ?string $css): void
+    {
+        $gewijzigd = false;
+        $vorige = null;
+        foreach ($this->model->ckeditor['toolbar'] ?? [] as $knop) {
+            if ($knop === '|') {
+                continue;
+            }
+            if (!$config->hasButton($knop)) {
+                $vorige === null ? $config->addButtonAt($knop, 0) : $config->addButtonAfter($knop, $vorige);
+                $gewijzigd = true;
+            }
+            $vorige = $knop;
+        }
+        if ($opties) {
+            $samen = array_replace_recursive($config->options ?? [], $opties);
+            if ($samen !== ($config->options ?? [])) {
+                $config->options = $samen;
+                $config->_json = null;
+                $gewijzigd = true;
+            }
+        }
+        if ($css && !str_contains((string)$config->css, $css)) {
+            $config->css = trim((string)$config->css . "\n" . $css);
+            $gewijzigd = true;
+        }
+        if (!$gewijzigd) {
+            return;
+        }
+        if (!\craft\ckeditor\Plugin::getInstance()->getCkeConfigs()->save($config)) {
+            throw new RuntimeException('CKEditor-configuratie bijwerken mislukt: ' . json_encode($config->getErrors()));
+        }
+        ($this->log)("CKEditor-configuratie aangevuld: {$config->name}");
     }
 
     // ------------------------------------------------------------------ Volumes

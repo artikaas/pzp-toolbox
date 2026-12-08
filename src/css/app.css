@@ -287,7 +287,8 @@ a { color: inherit; }
 .stapband__tekst { padding: 20px 0; }
 
 /* Begrippen: tooltip bij afkortingen */
-.begrip { position: relative; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; border-radius: 2px; }
+/* Lastig woord met uitleg (begrippen.js): kringellijn in de accentkleur, tooltip bij aanwijzen, focus of tikken */
+.begrip { position: relative; text-decoration: underline wavy var(--zzsd-roze); text-decoration-thickness: 1.5px; text-decoration-skip-ink: none; text-underline-offset: 4px; cursor: help; border-radius: 2px; }
 .begrip__uitleg { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5; width: max-content; max-width: 260px; padding: 8px 12px; border-radius: 6px; background: var(--zzsd-aubergine); color: var(--zzsd-wit); font: 400 15px/1.35 var(--font-body); text-align: left; translate: -50% 0; pointer-events: none; display: none; }
 .begrip:hover .begrip__uitleg, .begrip:focus-visible .begrip__uitleg, .begrip.is-open .begrip__uitleg { display: block; opacity: 1; transition: opacity .2s; }
 @starting-style { .begrip:hover .begrip__uitleg, .begrip:focus-visible .begrip__uitleg, .begrip.is-open .begrip__uitleg { opacity: 0; } }
@@ -301,11 +302,14 @@ a { color: inherit; }
 /* Panelen (Lees meer en Voordat je begint) */
 .paneel { margin: 0 0 0 auto; padding: 0; border: 0; width: max(84vw, min(880px, 100vw)); max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 24px 0 0 24px; background: var(--zzsd-wit); color: var(--zzsd-aubergine); overflow-y: auto; overscroll-behavior: contain; }
 .paneel--menu { width: min(460px, 100vw); }
-.paneel__kop { position: sticky; top: 0; z-index: 2; background: var(--zzsd-aubergine); color: var(--zzsd-wit); padding: 32px 112px 20px 56px; }
+.paneel__kop { position: sticky; top: 0; z-index: 2; background: var(--zzsd-aubergine); color: var(--zzsd-wit); padding: 32px 168px 20px 56px; }
 .paneel__titelregel { display: flex; align-items: center; gap: 20px; }
 .paneel__label { font-family: var(--font-label); text-transform: uppercase; color: var(--zzsd-roze); font-size: 18px; line-height: 1; }
 .paneel__titel { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: .95; margin: 4px 0 0; }
 .paneel__sluit { position: absolute; right: 32px; top: 32px; }
+/* Terug-knop in de panelen (feedback projectcoördinator: 'terug' in plaats van een kruisje) */
+.knop-terug { display: inline-flex; align-items: center; gap: 10px; height: 45px; padding: 0 20px 0 16px; border: 0; border-radius: 6px; background: var(--zzsd-oranje); color: var(--zzsd-aubergine); font: 600 18px var(--font-body); cursor: pointer; }
+.knop-terug:hover { background: #ffc97f; }
 .stappenbalk { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .stappenbalk__knop { font-family: var(--font-label); text-transform: uppercase; font-size: 17px; line-height: 1; padding: 6px 10px; border-radius: 4px; border: 1px solid rgb(255 255 255 / .4); background: transparent; color: var(--zzsd-wit); cursor: pointer; text-decoration: none; }
 .stappenbalk__knop:hover { border-color: var(--zzsd-wit); }
@@ -356,7 +360,7 @@ a.linkrij:hover { background: var(--zzsd-off-white); }
 .tekstknop { background: none; border: 0; padding: 8px 0; font: 600 18px var(--font-body); color: var(--zzsd-aubergine); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Menu */
-.paneel--menu .paneel__kop { padding: 28px 96px 24px 32px; }
+.paneel--menu .paneel__kop { padding: 28px 150px 24px 32px; }
 .menu { padding: 12px 32px 40px; }
 .menu ul { list-style: none; margin: 0; padding: 0; }
 .menu__kop { font-family: var(--font-label); text-transform: uppercase; color: var(--zzsd-roze); font-size: 18px; margin: 24px 0 6px; }
@@ -435,11 +439,12 @@ a.linkrij:hover { background: var(--zzsd-off-white); }
   .stapband { gap: 16px; padding: 12px 16px; min-height: 0; font-size: 17px; }
   .stapband__kist { width: 92px; margin-top: -24px; }
   .paneel { width: 100vw; border-radius: 0; }
-  .paneel__kop, .paneel--menu .paneel__kop { padding: 20px 76px 16px 20px; }
+  .paneel__kop, .paneel--menu .paneel__kop { padding: 20px 124px 16px 20px; }
+  .knop-terug { height: 40px; padding: 0 14px 0 12px; font-size: 16px; gap: 8px; }
   .menu { padding: 8px 20px 32px; }
   .paneel__titel { font-size: 26px; }
   .paneel__sluit { right: 16px; top: 16px; }
-  .stappenbalk { flex-wrap: nowrap; overflow-x: auto; margin-right: -56px; padding-bottom: 4px; }
+  .stappenbalk { flex-wrap: nowrap; overflow-x: auto; margin-right: -104px; padding-bottom: 4px; }
   .stappenbalk__knop { white-space: nowrap; }
   .paneel__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; gap: 24px; }
   .paneel__tab--breed { padding: 24px 20px 40px; font-size: 17px; }

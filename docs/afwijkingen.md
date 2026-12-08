@@ -26,3 +26,4 @@ Alles waarin dit project afwijkt van De Bron (Artica website-starter). Starterve
 | 2026-12-08 | JavaScript | Module stappen.js: elke stap schermvullend op desktop, met CSS zoom als een stap niet past | misschien | nee |
 | 2026-12-08 | Templates | Standaardteksten uit Figma als terugval voor lege labels en toolbox-velden (`(veld ?? null) ?: 'tekst'`) | ja | voorgesteld |
 | 2026-12-08 | Console | `site/setup/bestanden`: alleen assets en hun bestanden terugzetten, zonder entries of globals te overschrijven | ja | voorgesteld |
+| 2026-12-09 | CKEditor | Stijl 'Lastig woord' (span.lastig) met tooltip uit Begrippen; Schema vult een bestaande CKEditor-config aan | ja | voorgesteld |

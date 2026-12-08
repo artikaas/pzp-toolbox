@@ -13,7 +13,7 @@
         <h2 class="paneel__titel" id="meer-{{ nummer }}-titel">{{ stap.title }}</h2>
       </div>
     </div>
-    <button class="knop-vierkant paneel__sluit transition-[background-color,rotate] duration-300 ease-veer hover:rotate-90" type="button" data-close aria-label="Sluiten">{% include '_components/icons/kruis' only %}</button>
+    <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
     <div class="stappenbalk" role="tablist" aria-label="Onderdelen van stap {{ nummer }}">
       {%- for tab in [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten')]] %}
       <button type="button" role="tab" class="stappenbalk__knop transition-colors duration-300 ease-zacht" id="meer-{{ nummer }}-tab-{{ tab[0] }}" aria-controls="meer-{{ nummer }}-{{ tab[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}" data-tab="{{ tab[0] }}">

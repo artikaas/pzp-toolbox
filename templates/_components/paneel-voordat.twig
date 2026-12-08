@@ -10,7 +10,7 @@
         <h2 class="paneel__titel" id="voordat-titel">{{ voordat.title }}</h2>
       </div>
     </div>
-    <button class="knop-vierkant paneel__sluit transition-[background-color,rotate] duration-300 ease-veer hover:rotate-90" type="button" data-close aria-label="Sluiten">{% include '_components/icons/kruis' only %}</button>
+    <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
     <nav class="stappenbalk" aria-label="Onderdelen">
       {%- for o in onderdelen %}<a class="stappenbalk__knop transition-colors duration-300 ease-zacht" href="#voordat-{{ loop.index }}">{{ o.title }}</a>{% endfor %}
       {%- if voordat.tekst is not empty %}<a class="stappenbalk__knop transition-colors duration-300 ease-zacht" href="#voordat-referenties">{{ voordat.kop }}</a>{% endif %}

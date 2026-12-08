@@ -1,54 +1,33 @@
 /**
- * Begrippen: zet een tooltip bij elke afkorting uit de sectie Begrippen (JSON in #begrippen),
- * in alle rijke tekst op de pagina en in de panelen. Werkt met muis, toetsenbord (Tab) en aanraken.
+ * Lastige woorden: in rijke tekst markeert de redactie een woord of afkorting met de stijl 'Lastig woord'
+ * (CKEditor, <span class="lastig">). Staat dat woord in de sectie Begrippen met een uitleg (JSON in #begrippen),
+ * dan krijgt het een kringellijn en een tooltip. Zonder uitleg blijft het gewone tekst, zodat er nooit een
+ * kringel staat zonder tooltip. Werkt met muis, toetsenbord (Tab) en aanraken.
  */
+const sleutel = (t) => t.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+
 export function initBegrippen() {
-  const bron = document.getElementById('begrippen');
-  if (!bron) return;
+  const woorden = document.querySelectorAll('.lastig');
+  if (!woorden.length) return;
+
   let lijst = [];
-  try { lijst = JSON.parse(bron.textContent).filter((b) => b.term && b.uitleg); } catch { return; }
-  if (!lijst.length) return;
+  try { lijst = JSON.parse(document.getElementById('begrippen')?.textContent ?? '[]'); } catch { lijst = []; }
+  const uitleg = new Map(lijst.filter((b) => b.term && b.uitleg).map((b) => [sleutel(b.term), b.uitleg]));
 
-  const uitleg = new Map(lijst.map((b) => [b.term, b.uitleg]));
-  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const patroon = new RegExp(`(^|[^\\p{L}\\p{N}])(${lijst.map((b) => esc(b.term)).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
-  const overslaan = 'a, button, h1, h2, h3, h4, script, style, .begrip';
   let teller = 0;
-
-  document.querySelectorAll('.rich-text, .linkrij__titel').forEach((blok) => {
-    const walker = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement.closest(overslaan) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-    });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((node) => {
-      const tekst = node.nodeValue;
-      patroon.lastIndex = 0;
-      if (!patroon.test(tekst)) return;
-      patroon.lastIndex = 0;
-      const frag = document.createDocumentFragment();
-      let vanaf = 0;
-      for (const m of tekst.matchAll(patroon)) {
-        const start = m.index + m[1].length;
-        frag.append(tekst.slice(vanaf, start));
-        const id = `begrip-${++teller}`;
-        const el = document.createElement('span');
-        el.className = 'begrip';
-        el.tabIndex = 0;
-        el.setAttribute('aria-describedby', id);
-        el.textContent = m[2];
-        const tip = document.createElement('span');
-        tip.className = 'begrip__uitleg';
-        tip.id = id;
-        tip.setAttribute('role', 'tooltip');
-        tip.textContent = uitleg.get(m[2]);
-        el.append(tip);
-        frag.append(el);
-        vanaf = start + m[2].length;
-      }
-      frag.append(tekst.slice(vanaf));
-      node.replaceWith(frag);
-    });
+  woorden.forEach((el) => {
+    const tekst = uitleg.get(sleutel(el.textContent));
+    if (!tekst || el.closest('a, button')) return;
+    const id = `begrip-${++teller}`;
+    el.classList.add('begrip');
+    el.tabIndex = 0;
+    el.setAttribute('aria-describedby', id);
+    const tip = document.createElement('span');
+    tip.className = 'begrip__uitleg';
+    tip.id = id;
+    tip.setAttribute('role', 'tooltip');
+    tip.textContent = tekst;
+    el.append(tip);
   });
 
   // Aanraken: tik opent en sluit de uitleg; Esc sluit.

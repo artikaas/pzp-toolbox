@@ -19,7 +19,17 @@ plugins: [ckeditor]
 # verantwoordelijkheden blijft rijke tekst). Bewust zonder koppen en afbeeldingen.
 ckeditor:
   naam: Standaard
-  toolbar: [bold, italic, '|', link, '|', bulletedList, numberedList, '|', insertTable, '|', sourceEditing]
+  toolbar: [style, '|', bold, italic, '|', link, '|', bulletedList, numberedList, '|', insertTable, '|', sourceEditing]
+  # Stijl 'Lastig woord' (V0.17): markeer een woord of afkorting; staat het in Begrippen met een uitleg,
+  # dan krijgt het op de site een kringellijn en een tooltip. Schema voegt dit ook toe aan een bestaande config.
+  opties:
+    style:
+      definitions:
+        - { name: Lastig woord, element: span, classes: [lastig] }
+    htmlSupport:
+      allow:
+        - { name: span, classes: [lastig] }
+  css: '.ck-content .lastig { text-decoration: underline wavy #de5981; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }'
 
 volumes:
   beelden: Beelden
@@ -40,7 +50,7 @@ velden:
   kaarttitel:      { soort: tekst, naam: Korte titel, uitleg: 'Staat in de ballon in het wiel en in het menu. Leeg = de titel.' }
   omschrijving:    { soort: tekst, naam: Omschrijving, regels: 2, uitleg: 'Verschijnt bij aanwijzen. Op touchschermen altijd zichtbaar.' }
   conclusie:       { soort: tekst, naam: Conclusie, regels: 2, uitleg: 'Laatste regel van de controlelijst. Tekst tot en met de eerste dubbele punt wordt vet.' }
-  uitleg:          { soort: tekst, naam: Uitleg, regels: 2, uitleg: 'Verschijnt als tooltip bij de afkorting, overal in de teksten. Leeg = geen tooltip.' }
+  uitleg:          { soort: tekst, naam: Uitleg, regels: 2, uitleg: 'Verschijnt als tooltip bij woorden die in de tekst met de stijl Lastig woord zijn gemarkeerd. Leeg = geen tooltip.' }
   toolboxVraag:    { soort: tekst, naam: Vraag in de toolboxbalk, uitleg: 'Bijv. Meer leren over signaleren en markeren? Leeg = Meer leren over + de titel.' }
   uitkomstKop:     { soort: tekst, naam: Kop boven de uitkomst }
   naamDeel1:       { soort: tekst, naam: 'Naam, deel 1 (wit)', uitleg: 'Bijv. PZP.' }

@@ -1,5 +1,11 @@
 # Changelog pzp-toolbox
 
+## V0.17 (feedback projectcoördinator)
+- Kop in het wiel: 'Tijdig spreken over *wensen, waarden en behoeften*' (seed en standaardtekst).
+- Panelen sluiten met een knop 'Terug' in plaats van een kruisje.
+- Lastige woorden: markeer in een rijke-tekstveld een woord of afkorting met de stijl 'Lastig woord' (stijlmenu in CKEditor). Staat het woord in Begrippen met een uitleg, dan krijgt het op de site een kringellijn en een tooltip. Zonder uitleg geen kringel. De automatische herkenning van afkortingen is vervangen door deze markering; in de seed zijn HIS, EPD en ECD gemarkeerd.
+- `site/setup/schema` vult een bestaande CKEditor-config aan (stijlmenu, stijl, CSS voor de editor) zonder iets weg te halen.
+
 ## V0.16 (review tegen Figma V0.5)
 - Stap 1 volgens Figma V0.5: 'Met wie?' en 'Wanneer?' met de korte opsommingen en de tips uit het ontwerp; de extra doelgroep uit de feedbacksheet (opmerking Ester) staat eronder in dezelfde zinsbouw: 'Bij iemand met toenemende kwetsbaarheid op hogere leeftijd'. Verbeterd ten opzichte van Figma: 'risicio', 'patient' en 'euthanasie- verklaring'.
 - Stap 2: 'Voorbereiding van de patiënt' als opsomming, zoals in Figma.

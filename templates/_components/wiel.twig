@@ -5,14 +5,14 @@
 -#}
 {%- import '_components/macros' as m -%}
 <section class="hero" id="cirkel" aria-labelledby="hero-titel">
-  <h1 class="hero__titel hero__titel--boven" aria-hidden="true">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over de *laatste levensfase*', 'accent') }}</h1>
+  <h1 class="hero__titel hero__titel--boven" aria-hidden="true">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over *wensen, waarden en behoeften*', 'accent') }}</h1>
   <div class="wiel">
     <div class="wiel__vlak">
       {%- for i in 1..5 %}<span class="wiel__lijn wiel__lijn--{{ i }}" aria-hidden="true"></span>{% endfor %}
       <div class="wiel__ring motion-safe:animate-[ring-in_1.1s_var(--ease-veer)_backwards]">
         {% include '_svg/wiel.svg' %}
         <div class="wiel__midden">
-          <h1 class="hero__titel" id="hero-titel">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over de *laatste levensfase*', 'accent') }}</h1>
+          <h1 class="hero__titel" id="hero-titel">{{ m.accent((toolboxAlgemeen.kop ?? null) ?: 'Tijdig spreken over *wensen, waarden en behoeften*', 'accent') }}</h1>
           <p class="hero__subtitel">{{ (toolboxAlgemeen.heroSubtitel ?? null) ?: 'Proactieve zorgplanning (PZP)' }}</p>
         </div>
       </div>
