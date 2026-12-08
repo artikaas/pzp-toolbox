@@ -32,6 +32,9 @@
 <body>
   <a class="skiplink" href="#inhoud">Naar de inhoud</a>
   {% include '_svg/gereedschapskist-symbol.svg' %}
+  {#- Begrippen voor de tooltips (src/js/modules/begrippen.js). Alleen begrippen met een uitleg. -#}
+  {%- set begrippen = craft.entries().section('begrippen').all()|filter(b => (b.uitleg ?? '') is not empty) -%}
+  {%- if begrippen|length %}<script type="application/json" id="begrippen">{{ begrippen|map(b => { term: b.title, uitleg: b.uitleg })|json_encode|raw }}</script>{% endif %}
   {% include '_partials/header' %}
   <main id="inhoud">
     {%- block content %}{% endblock %}

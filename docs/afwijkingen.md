@@ -18,3 +18,8 @@ Alles waarin dit project afwijkt van De Bron (Artica website-starter). Starterve
 | 2026-11-25 | CSS | Basisregel h1 tot h4 zonder font-kop en font-bold: koppen krijgen hun lettertype per component | nee | nee |
 | 2026-11-25 | JavaScript | Modules menu, reveal, video en contactformulier vervangen door panelen, wiel, checklist en navbar | nee | nee |
 | 2026-11-25 | Seed | De Seeder herkent een Matrix-lijst alleen als het eerste item `velden` heeft; in de seed opgelost, in de starter beter de Seeder aanpassen | ja | voorgesteld (PHP, met review) |
+| 2026-12-08 | Component | Wiel volgens Figma V0.5 als vaste SVG met absolute posities (1806 × 842) en schalen via `zoom`; vervangt de generator voor gelijke segmenten | nee | nee |
+| 2026-12-08 | Component | Begrippen: uitleg bij afkortingen via JSON in de layout en een script dat de termen in de lopende tekst omzet naar tooltips | ja | voorgesteld |
+| 2026-12-08 | Contentmodel | Secties Controlelijsten en Begrippen (channels); controlelijsten als relatie op de stap | nee | nee |
+| 2026-12-08 | Contentmodel | Velden leesMeer, toolboxLabel en checklist blijven staan maar zijn niet meer in gebruik (niet weghalen via de YAML zolang er inhoud in staat) | nee | nee |
+| 2026-12-08 | Component | Uitleg toolbox als zwevende badge linksonder in plaats van de ster rechtsonder | nee | nee |

@@ -1,5 +1,17 @@
 # Changelog pzp-toolbox
 
+## V0.14 (Redesign V0.5 en feedbackronde)
+- Wiel en stapkaarten volgens Figma Redesign V0.5: nieuw wiel (5 segmenten in de stapkleuren), kaarten met rolicoontjes en een zijpaneel 'Bekijk alle tools' dat het paneel op Hulpmiddelen opent. Het wiel schaalt nog steeds mee met de schermhoogte.
+- Stapblok volgens V0.5: witte kaart, Tips en legenda rechts, balk onder elke stap ('Meer leren over ...? Bekijk de tools in de toolbox.') die het paneel op Hulpmiddelen opent. Lees meer en de kleine gereedschapskist zijn weg; tabblad Informatie blijft.
+- Uitleg toolbox: nieuwe badge linksonder (opent Voordat je begint).
+- Nieuwe rol Patiënt (oranje), bij elke stap als eerste. Rollen kunnen ook per hulpmiddel (veld Doelgroep); de verdeling volgt nog.
+- Checklist wordt Controlelijst: eigen sectie Controlelijsten, te koppelen aan meerdere stappen (staat bij stap 1 en 5 onder Hulpmiddelen).
+- Begrippen: eigen sectie met uitleg; afkortingen in de tekst krijgen een uitleg bij aanwijzen of tikken (HIS, EPD, ECD gevuld; MDO, PTO en PaTz nog leeg).
+- Hulpmiddelen met een video (mp4 of YouTube/Vimeo) krijgen het label Video.
+- Teksten uit de feedbacksheet: 'verkennen' in de lopende tekst (titels houden Exploreren), extra doelgroep bij stap 1, Surprise Question en PZP in het MDO/PaTz omgedraaid, drie hulpmiddelen bij stap 2, stap 4 zonder systeemnamen en met de film over digitale gegevensuitwisseling.
+- Velden Lees meer, Toolbox-label en Checklist (op de stap) worden niet meer gebruikt; ze blijven bestaan zolang er inhoud in staat.
+- Nieuw in het contentmodel: velden toolboxVraag, uitleg, uitlegLabel, bekijkTools, bandVraag, bandTekst, doelgroep, controlelijsten; secties Controlelijsten en Begrippen; kleur oranje. Draai `ddev craft site/setup/schema`.
+
 ## V0.13
 - Stappen zijn losse entries in de sectie Stappen (structure, één niveau) in plaats van een Matrix op de toolbox; de toolbox laadt de eerste vijf in de volgorde van de structuur. Vraagt een schone installatie (zie README).
 - Gereedschapskist terug naast Lees meer (120 px), zodat lange tips het blok niet meer oprekken.

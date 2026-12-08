@@ -103,5 +103,72 @@ seed = {
         'footer': {'logo': '@asset:zzsd-logo', 'onderschrift': g['footerTekst']},
     },
 }
+
+# ---------------------------------------------------------------------------- V0.14: feedback klant en focusgroep
+# Bron: Feedback (Twentse) PZP Toolbox - Artica (Google Sheet) en Kurt (8 december 2026). Alleen wat daar staat.
+def feedback_v014(seed):
+    E = seed['entries']
+    stap = {e['slug']: e for e in E if e.get('sectie') == 'stappen'}
+
+    # Rol Patiënt erbij (oranje), bij elke stap vooraan zoals in Figma V0.5
+    E.insert(0, {'sectie': 'rollen', 'type': 'rol', 'slug': 'patient', 'titel': 'Patiënt', 'velden': {'kleur': 'oranje'}})
+    for e in stap.values():
+        e['velden']['rollen'] = ['@entry:rollen/patient'] + e['velden']['rollen']
+
+    # 'Exploreren' blijft in titels, in de tekst wordt het 'verkennen'
+    for e in stap.values():
+        for g in e['velden']['groepen']:
+            g['titel'] = g['titel'].replace('Wat exploreren?', 'Wat verkennen?')
+
+    # Stap 1: kwetsbaarheid op hogere leeftijd, volgorde hulpmiddelen, controlelijst
+    s1 = stap['stap-1']['velden']
+    met_wie = s1['groepen'][0]['velden']
+    met_wie['tekst'] = met_wie['tekst'].replace('</ul>', '<li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>', 1)
+    hm = s1['hulpmiddelgroepen'][0]['velden']['hulpmiddelen']
+    hm[0], hm[2] = hm[2], hm[0]          # Surprise Question en PZP in het MDO/PaTz omwisselen
+
+    # Stap 2: drie hulpmiddelen erbij voor patiënt en naasten (links en bestanden voegt Kurt toe)
+    s2 = stap['stap-2']['velden']['hulpmiddelgroepen'][0]['velden']['hulpmiddelen']
+    s2 += [{'type': 'hulpmiddel', 'titel': t, 'velden': {}} for t in [
+        'Cultuursensitief wensenboekje.',
+        'Film "Praat vandaag over morgen".',
+        'Gesprekskaarten "Praat vandaag over morgen".']]
+
+    # Stap 4: 'landelijke' weg, geen systeemnamen meer (de afkortingen krijgen een tooltip)
+    g4 = stap['stap-4']['velden']['groepen'][2]['velden']
+    for oud, nieuw in [(' onder het landelijke PZP-bouwblok', ' onder het PZP-bouwblok'),
+                       (' (Medicom, Bricks, Sanday, Topicus)', ''), (' (HiX)', ''), (' (ONS / PUUR)', '')]:
+        assert oud in g4['tekst'], oud
+        g4['tekst'] = g4['tekst'].replace(oud, nieuw)
+    stap['stap-4']['velden']['hulpmiddelgroepen'][0]['velden']['hulpmiddelen'].append(
+        {'type': 'hulpmiddel', 'titel': 'Film over digitale gegevensuitwisseling (Versneld Verbinden).', 'velden': {}})
+
+    # Controlelijst: losse entry, gekoppeld aan stap 1 en stap 5; 'checklist' wordt 'controlelijst'
+    c = stap['stap-5']['velden'].pop('checklist')[0]
+    E.append({'sectie': 'controlelijsten', 'type': 'controlelijst', 'slug': 'herkennen-van-veranderingen',
+              'titel': c['titel'].replace('Checklist', 'Controlelijst'), 'velden': c['velden']})
+    for slug in ('stap-1', 'stap-5'):
+        stap[slug]['velden']['controlelijsten'] = ['@entry:controlelijsten/herkennen-van-veranderingen']
+
+    # Vraag in de toolboxbalk, letterlijk uit Figma V0.5 (stap 2: verkennen in de tekst)
+    for slug, vraag in [('stap-1', 'Meer leren over signaleren en markeren?'),
+                        ('stap-2', 'Meer leren over het verkennen van waarden en behoeften?'),
+                        ('stap-3', 'Meer leren over gezamenlijke besluitvorming?'),
+                        ('stap-4', 'Meer leren over gegevens vastleggen en delen?'),
+                        ('stap-5', 'Meer leren over evaluatie en borging?')]:
+        stap[slug]['velden']['toolboxVraag'] = vraag
+
+    # Begrippen voor de tooltips. Uitleg alleen waar die is aangeleverd; de rest vult Noortje in het CMS.
+    for afk, uitleg in [('HIS', 'Huisartseninformatiesysteem'), ('EPD', 'Elektronisch patiëntendossier'),
+                        ('ECD', 'Elektronisch cliëntendossier'), ('MDO', ''), ('PTO', ''), ('PaTz', '')]:
+        E.append({'sectie': 'begrippen', 'type': 'begrip', 'slug': afk.lower(), 'titel': afk, 'velden': {'uitleg': uitleg} if uitleg else {}})
+
+    # Globals volgens Figma V0.5
+    seed['globals']['toolboxAlgemeen']['heroSubtitel'] = 'Proactieve zorgplanning (PZP)'
+    seed['globals']['labels'].update({'tipsKop': 'Tips', 'bekijkTools': 'Bekijk alle tools', 'bandVraag': 'Meer leren over',
+                                      'bandTekst': 'Bekijk de tools in de toolbox.', 'uitlegLabel': 'Uitleg toolbox'})
+    return seed
+
+seed = feedback_v014(seed)
 (root / 'seed/content.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
-print(f"{len(stappen)} stappen, {len(rollen)} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")
+print(f"{len(stappen)} stappen, {len([e for e in seed['entries'] if e['sectie']=='begrippen'])} begrippen, {len([e for e in seed['entries'] if e['sectie']=='rollen'])} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")

@@ -1,4 +1,4 @@
-{#- De toolbox (single Toolbox): wiel, vijf stapblokken, panelen en de zwevende ster.
+{#- De toolbox (single Toolbox): wiel, vijf stapblokken, panelen en de zwevende uitlegknop (linksonder).
     De stappen zijn losse entries in de sectie Stappen (volgorde = structuur); het wiel toont de eerste vijf. -#}
 {%- extends '_layouts/base' -%}
 {%- set stappen = craft.entries().section('stappen').limit(5).all() -%}
@@ -17,9 +17,8 @@
   {%- endfor %}
   {%- if voordat %}
     {% include '_components/paneel-voordat' with { voordat: voordat } %}
-    <button class="ster ster--zwevend group transition-[scale,rotate] duration-500 ease-veer hover:scale-110 hover:rotate-12 motion-safe:[animation:ster-in_.9s_var(--ease-veer)_1.2s_backwards,ster-bop_6s_var(--ease-veer)_3s_infinite]" type="button" data-open="voordat-je-begint" aria-haspopup="dialog">
-      <span aria-hidden="true">!</span>
-      <span class="ster__label pointer-events-none translate-x-2 opacity-0 transition-[opacity,translate] duration-300 ease-veer group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">{{ labels.voordatLabel }}</span>
+    <button class="uitleg group motion-safe:[animation:ster-in_.9s_var(--ease-veer)_1.2s_backwards,ster-bop_6s_var(--ease-veer)_3s_infinite]" type="button" data-open="voordat-je-begint" aria-haspopup="dialog" aria-label="{{ labels.uitlegLabel ?: voordat.title }}">
+      {% include '_svg/uitleg-toolbox.svg' %}
     </button>
   {%- endif %}
   {% include '_components/paneel-menu' with { stappen: stappen, voordat: voordat } %}

@@ -39,16 +39,22 @@ velden:
   # Teksten (toolbox)
   kaarttitel:      { soort: tekst, naam: Korte titel, uitleg: 'Staat in de ballon in het wiel en in het menu. Leeg = de titel.' }
   omschrijving:    { soort: tekst, naam: Omschrijving, regels: 2, uitleg: 'Verschijnt bij aanwijzen. Op touchschermen altijd zichtbaar.' }
-  conclusie:       { soort: tekst, naam: Conclusie, regels: 2, uitleg: 'Laatste regel van de checklist. Tekst tot en met de eerste dubbele punt wordt vet.' }
+  conclusie:       { soort: tekst, naam: Conclusie, regels: 2, uitleg: 'Laatste regel van de controlelijst. Tekst tot en met de eerste dubbele punt wordt vet.' }
+  uitleg:          { soort: tekst, naam: Uitleg, regels: 2, uitleg: 'Verschijnt als tooltip bij de afkorting, overal in de teksten. Leeg = geen tooltip.' }
+  toolboxVraag:    { soort: tekst, naam: Vraag in de toolboxbalk, uitleg: 'Bijv. Meer leren over signaleren en markeren? Leeg = Meer leren over + de titel.' }
   uitkomstKop:     { soort: tekst, naam: Kop boven de uitkomst }
   naamDeel1:       { soort: tekst, naam: 'Naam, deel 1 (wit)', uitleg: 'Bijv. PZP.' }
   naamDeel2:       { soort: tekst, naam: 'Naam, deel 2 (roze)', uitleg: 'Bijv. toolbox.' }
   heroSubtitel:    { soort: tekst, naam: Ondertitel in het wiel }
   documentTitel:   { soort: tekst, naam: Bovenregel in de panelen, uitleg: 'Bijv. PZP-toolbox regio Twente.' }
-  leesMeer:        { soort: tekst, naam: Knop Lees meer }
-  toolboxLabel:    { soort: tekst, naam: Label bij de gereedschapskist }
+  leesMeer:        { soort: tekst, naam: Knop Lees meer (niet meer in gebruik sinds V0.14) }
+  toolboxLabel:    { soort: tekst, naam: Label bij de gereedschapskist (niet meer in gebruik sinds V0.14) }
   menuLabel:       { soort: tekst, naam: Menuknop }
   voordatLabel:    { soort: tekst, naam: Label bij de ster }
+  uitlegLabel:     { soort: tekst, naam: Label van de uitlegknop (voor schermlezers) }
+  bekijkTools:     { soort: tekst, naam: Tekst bij de gereedschapskist in het wiel }
+  bandVraag:       { soort: tekst, naam: Begin van de vraag in de toolboxbalk, uitleg: 'Bijv. Meer leren over' }
+  bandTekst:       { soort: tekst, naam: Tekst na de vraag in de toolboxbalk }
   tabInformatie:   { soort: tekst, naam: Tabblad Informatie }
   tabHulpmiddelen: { soort: tekst, naam: Tabblad Hulpmiddelen }
   tabWerkwijze:    { soort: tekst, naam: Kop Werkwijze per sector }
@@ -77,8 +83,10 @@ velden:
 
   # Keuzes en relaties
   kolom:           { soort: keuze, naam: Kolom, opties: { links: Linkerkolom, rechts: Rechterkolom } }
-  kleur:           { soort: keuze, naam: Kleur van het poppetje, opties: { aubergine: Aubergine, roze: Roze } }
+  kleur:           { soort: keuze, naam: Kleur van het poppetje, opties: { aubergine: Aubergine, roze: Roze, oranje: Oranje } }
   rollen:          { soort: entries, naam: Rollen, bronnen: [rollen], uitleg: 'Wie bij deze stap betrokken is. Bepaalt de poppetjes.' }
+  doelgroep:       { soort: entries, naam: Voor wie, bronnen: [rollen], uitleg: 'Optioneel. Toont de poppetjes bij dit hulpmiddel.' }
+  controlelijsten: { soort: entries, naam: Controlelijsten, bronnen: [controlelijsten], uitleg: 'Staan onder de hulpmiddelen. Dezelfde lijst kan bij meerdere stappen staan.' }
 
   # Tabellen
   signalen:        { soort: tabel, naam: Signalen, kolommen: { signaal: Signaal }, knop: Signaal toevoegen }
@@ -89,7 +97,8 @@ velden:
   werkwijzen:        { soort: matrix, naam: Werkwijze per sector, typen: [hulpmiddel], knop: Werkwijze toevoegen, uitleg: 'Leeg = het werkwijzedocument uit de global Toolbox.' }
   hulpmiddelgroepen: { soort: matrix, naam: Hulpmiddelen en documenten, typen: [hulpmiddelgroep], knop: Groep toevoegen }
   hulpmiddelen:      { soort: matrix, naam: Hulpmiddelen, typen: [hulpmiddel], min: 1, knop: Hulpmiddel toevoegen }
-  checklist:         { soort: matrix, naam: Checklist, typen: [checklist], max: 1, knop: Checklist toevoegen }
+  # Niet meer in gebruik sinds V0.14 (vervangen door de sectie Controlelijsten). Niet weghalen via de YAML, zie docs/contentmodel.md.
+  checklist:         { soort: matrix, naam: Checklist (oud), typen: [checklist], max: 1, knop: Checklist toevoegen }
   onderdelen:        { soort: matrix, naam: Onderdelen, typen: [onderdeel], min: 1, knop: Onderdeel toevoegen }
   inhoud:            { soort: matrix, naam: Inhoud, typen: [tussenkop, tekstInhoud], min: 1, knop: Inhoud toevoegen }
 
@@ -97,12 +106,17 @@ velden:
 typen:
   rol:             { naam: Rol, icoon: user, velden: ['title | Label in de legenda', kleur] }
   groep:           { naam: Groep, icoon: list, velden: ['title | Kop', 'tekst! | Tekst of lijst', kolom] }
-  hulpmiddel:      { naam: Hulpmiddel, icoon: toolbox, velden: ['title | Naam', omschrijving, hulpmiddelLink] }
+  hulpmiddel:      { naam: Hulpmiddel, icoon: toolbox, velden: ['title | Naam', omschrijving, hulpmiddelLink, doelgroep] }
   hulpmiddelgroep: { naam: Groep hulpmiddelen, icoon: folder, velden: ['kop | Kop (mag leeg)', hulpmiddelen!] }
   checklist:
     naam: Checklist
     icoon: list-check
     velden: ['title | Titel', instructie, 'signalen! | Signalen', conclusie, uitkomstKop, uitkomstNee, uitkomstAnders]
+  controlelijst:
+    naam: Controlelijst
+    icoon: list-check
+    velden: ['title | Titel', instructie, 'signalen! | Signalen', conclusie, uitkomstKop, uitkomstNee, uitkomstAnders]
+  begrip:          { naam: Begrip, icoon: spell-check, velden: ['title | Afkorting of begrip', uitleg] }
   tussenkop:       { naam: Tussenkop, icoon: heading, velden: ['title | Tussenkop'] }
   tekstInhoud:     { naam: Tekst, icoon: paragraph, velden: ['tekst! | Tekst, lijst of tabel'] }
   onderdeel:       { naam: Onderdeel, icoon: book-open, velden: ['title | Titel van het onderdeel', inhoud!] }
@@ -112,9 +126,9 @@ typen:
     icoon: shoe-prints
     tabs:
       Wiel: ['title | Titel', kaarttitel, rollen!]
-      Op de pagina: [groepen!, tips]
+      Op de pagina: [groepen!, tips, toolboxVraag]
       'Paneel: Informatie': [doel!, werkwijzen, achtergrond, rolverdeling]
-      'Paneel: Hulpmiddelen': [hulpmiddelgroepen, checklist]
+      'Paneel: Hulpmiddelen': [hulpmiddelgroepen, controlelijsten]
 
   toolbox:
     naam: Toolbox
@@ -137,6 +151,10 @@ secties:
   stappen: { naam: Stappen, soort: structure, niveaus: 1, typen: [stap] }
   voordat: { naam: Voordat je begint, soort: single, typen: [voordat] }
   rollen:  { naam: Rollen, soort: channel, typen: [rol] }
+  # Eén controlelijst kan bij meerdere stappen staan (feedback: stap 1 en 5).
+  controlelijsten: { naam: Controlelijsten, soort: channel, typen: [controlelijst] }
+  # Afkortingen en begrippen: de site zet automatisch een tooltip bij elke plek waar de afkorting voorkomt.
+  begrippen: { naam: Begrippen, soort: channel, typen: [begrip] }
 
 # ---------------------------------------------------------------------------- Globals
 globals:
@@ -152,9 +170,9 @@ globals:
   labels:
     naam: Labels
     tabs:
-      Knoppen: [leesMeer, toolboxLabel, menuLabel, voordatLabel]
+      Knoppen: [bekijkTools, bandVraag, bandTekst, menuLabel, voordatLabel, uitlegLabel, leesMeer, toolboxLabel]
       Panelen: [tabInformatie, tabHulpmiddelen, tabWerkwijze, tipsKop, leegTekst]
-      Checklist: [antwoordNee, antwoordTwijfel, antwoordJa]
+      Controlelijst: [antwoordNee, antwoordTwijfel, antwoordJa]
   footer:
     naam: Footer
     tabs:

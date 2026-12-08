@@ -1,34 +1,42 @@
-{#- Het wiel met de kaarten van de stappen. De cirkel komt uit _svg/cirkel-<aantal>.svg; posities voor 5 in app.css. -#}
+{#-
+  Het wiel (Figma Redesign V0.5): de ring met vijf segmenten in het midden, links de kaarten van stap 1 en 5,
+  rechts die van stap 2, 3 en 4, verbonden met lijnen. Posities in app.css (.wiel, op een vlak van 1806 x 842);
+  wiel.js schaalt het geheel zodat het in één keer in beeld past. Op mobiel worden de kaarten een lijst.
+-#}
 {%- import '_components/macros' as m -%}
-{%- set n = stappen|length -%}
 <section class="hero" id="cirkel" aria-labelledby="hero-titel">
   <h1 class="hero__titel hero__titel--boven" aria-hidden="true">{{ m.accent(toolboxAlgemeen.kop, 'accent') }}</h1>
-  <div class="cirkel cirkel--{{ n }}" style="--n: {{ n }}">
-    <div class="cirkel__ring motion-safe:animate-[ring-in_1.1s_var(--ease-veer)_backwards]">
-      {% include '_svg/cirkel-' ~ n ~ '.svg' ignore missing %}
-      <div class="cirkel__midden">
-        <h1 class="hero__titel" id="hero-titel">{{ m.accent(toolboxAlgemeen.kop, 'accent') }}</h1>
-        {%- if toolboxAlgemeen.heroSubtitel %}<p class="hero__subtitel">{{ toolboxAlgemeen.heroSubtitel }}</p>{% endif %}
+  <div class="wiel">
+    <div class="wiel__vlak">
+      {%- for i in 1..5 %}<span class="wiel__lijn wiel__lijn--{{ i }}" aria-hidden="true"></span>{% endfor %}
+      <div class="wiel__ring motion-safe:animate-[ring-in_1.1s_var(--ease-veer)_backwards]">
+        {% include '_svg/wiel.svg' %}
+        <div class="wiel__midden">
+          <h1 class="hero__titel" id="hero-titel">{{ m.accent(toolboxAlgemeen.kop, 'accent') }}</h1>
+          {%- if toolboxAlgemeen.heroSubtitel %}<p class="hero__subtitel">{{ toolboxAlgemeen.heroSubtitel }}</p>{% endif %}
+        </div>
       </div>
-    </div>
-    <ol class="kaarten">
-    {%- for stap in stappen %}
-      {%- set hoek = 180 + (loop.index0 + 0.5) * 360 / n -%}
-      {%- set rollen = stap.rollen.all() -%}
-      <li class="kaart motion-safe:animate-[kaart-in_.8s_var(--ease-veer)_backwards]" style="--a: {{ hoek }}deg; animation-delay: {{ 350 + loop.index0 * 110 }}ms">
-        <a class="kaart__link transition-[translate] duration-500 ease-veer hover:-translate-y-1.5 focus-visible:-translate-y-1.5" href="#stap-{{ loop.index }}">
-          {{ m.tag(loop.index) }}
-          <span class="ballon transition-colors duration-300 ease-zacht">
-            <span class="ballon__label">Stap {{ loop.index }}</span>
-            <span class="ballon__titel">{{ stap.kaarttitel ?: stap.title }}</span>
-            <span class="ballon__rollen">
+      {%- for stap in stappen %}<span class="wiel__tag wiel__tag--{{ loop.index }} motion-safe:animate-[kaart-in_.8s_var(--ease-veer)_backwards]" style="animation-delay: {{ 300 + loop.index0 * 110 }}ms">{{ m.tag(loop.index) }}</span>{% endfor %}
+      <ol class="wkaarten">
+      {%- for stap in stappen %}
+        {%- set rollen = stap.rollen.all() -%}
+        {%- set kant = loop.index in [1, 5] ? 'links' : 'rechts' -%}
+        <li class="wkaart wkaart--{{ loop.index }} wkaart--{{ kant }} group/kaart motion-safe:animate-[kaart-in_.8s_var(--ease-veer)_backwards]" style="animation-delay: {{ 350 + loop.index0 * 110 }}ms">
+          <a class="wkaart__body" href="#stap-{{ loop.index }}">
+            <span class="sr-only">Stap {{ loop.index }}: </span>
+            <span class="wkaart__titel">{{ stap.kaarttitel ?: stap.title }}</span>
+            <span class="wkaart__rollen">
               {%- for rol in rollen %}<span class="chip">{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}</span>{% endfor -%}
               <span class="sr-only">: {{ rollen|map(r => r.title)|join(', ') }}</span>
             </span>
-          </span>
-        </a>
-      </li>
-    {%- endfor %}
-    </ol>
+          </a>
+          <button class="wkaart__tools group/tools" type="button" data-open="meer-{{ loop.index }}" data-tab="hulpmiddelen" aria-haspopup="dialog">
+            <svg class="wkaart__kist transition-[translate,rotate] duration-500 ease-veer group-hover/tools:-translate-y-2 group-hover/tools:-rotate-6 group-focus-visible/tools:-translate-y-2 group-focus-visible/tools:-rotate-6" viewBox="0 0 628 424" width="128" height="86" aria-hidden="true" focusable="false"><use href="#gereedschapskist"/></svg>
+            <span class="wkaart__tooltekst">{{ labels.bekijkTools }}<span class="sr-only"> bij stap {{ loop.index }}</span></span>
+          </button>
+        </li>
+      {%- endfor %}
+      </ol>
+    </div>
   </div>
 </section>

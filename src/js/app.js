@@ -7,6 +7,7 @@ import { initPanelen } from './modules/panelen.js';
 import { initWiel } from './modules/wiel.js';
 import { initChecklist } from './modules/checklist.js';
 import { initNavbar } from './modules/navbar.js';
+import { initBegrippen } from './modules/begrippen.js';
 
 document.documentElement.classList.add('js');
 
@@ -17,4 +18,5 @@ ready(() => {
   initPanelen();
   initWiel();
   initChecklist();
+  initBegrippen();
 });

@@ -11,6 +11,15 @@
     {
       "sectie": "rollen",
       "type": "rol",
+      "slug": "patient",
+      "titel": "Patiënt",
+      "velden": {
+        "kleur": "oranje"
+      }
+    },
+    {
+      "sectie": "rollen",
+      "type": "rol",
       "slug": "alle-zorgprofessionals",
       "titel": "Alle zorgprofessionals",
       "velden": {
@@ -33,6 +42,7 @@
       "titel": "Signaleren en markeren",
       "velden": {
         "rollen": [
+          "@entry:rollen/patient",
           "@entry:rollen/alle-zorgprofessionals",
           "@entry:rollen/regiebehandelaar"
         ],
@@ -41,7 +51,7 @@
             "type": "groep",
             "titel": "Met wie PZP-gesprekken voeren?",
             "velden": {
-              "tekst": "<ul><li>Patiënten met een levensbedreigende of ongeneeslijke aandoening.</li><li>Patiënten met een progressieve chronische aandoening of toenemende kwetsbaarheid (<em>frailty</em>).</li><li>Patiënten met een verwachte achteruitgang in cognitieve of communicatieve vaardigheden (bijv. beginnende dementie).</li><li>Patiënten met een verhoogd risico op blijvende invaliditeit of functieverlies na behandeling.</li></ul>",
+              "tekst": "<ul><li>Patiënten met een levensbedreigende of ongeneeslijke aandoening.</li><li>Patiënten met een progressieve chronische aandoening of toenemende kwetsbaarheid (<em>frailty</em>).</li><li>Patiënten met een verwachte achteruitgang in cognitieve of communicatieve vaardigheden (bijv. beginnende dementie).</li><li>Patiënten met een verhoogd risico op blijvende invaliditeit of functieverlies na behandeling.</li><li>Patiënten met toenemende kwetsbaarheid op hogere leeftijd.</li></ul>",
               "kolom": "links"
             }
           },
@@ -67,9 +77,9 @@
               "hulpmiddelen": [
                 {
                   "type": "hulpmiddel",
-                  "titel": "Surprise Question (SQ)",
+                  "titel": "PZP in het MDO/PaTz",
                   "velden": {
-                    "omschrijving": "\"Zou het mij verbazen als deze patiënt in het komende jaar komt te overlijden?\" (Reflectie-instrument voor professionals)."
+                    "omschrijving": "Leidraad voor gestructureerde bespreking in het netwerk."
                   }
                 },
                 {
@@ -81,15 +91,19 @@
                 },
                 {
                   "type": "hulpmiddel",
-                  "titel": "PZP in het MDO/PaTz",
+                  "titel": "Surprise Question (SQ)",
                   "velden": {
-                    "omschrijving": "Leidraad voor gestructureerde bespreking in het netwerk."
+                    "omschrijving": "\"Zou het mij verbazen als deze patiënt in het komende jaar komt te overlijden?\" (Reflectie-instrument voor professionals)."
                   }
                 }
               ]
             }
           }
-        ]
+        ],
+        "controlelijsten": [
+          "@entry:controlelijsten/herkennen-van-veranderingen"
+        ],
+        "toolboxVraag": "Meer leren over signaleren en markeren?"
       }
     },
     {
@@ -99,12 +113,13 @@
       "titel": "Exploreren van waarden en behoeften",
       "velden": {
         "rollen": [
+          "@entry:rollen/patient",
           "@entry:rollen/alle-zorgprofessionals"
         ],
         "groepen": [
           {
             "type": "groep",
-            "titel": "Wat exploreren?",
+            "titel": "Wat verkennen?",
             "velden": {
               "tekst": "<ul><li><em>Levenswensen &amp; Waarden:</em> Wat geeft het leven betekenis? Wat zijn persoonlijke grenzen, angsten en prioriteiten op fysiek, psychisch, sociaal en zingevingsgebied?</li><li>Levenswensen vormen het ethische en persoonlijke fundament voor het later afstemmen van medische behandelgrenzen.</li></ul>",
               "kolom": "links"
@@ -157,6 +172,21 @@
                   "type": "hulpmiddel",
                   "titel": "e-Book Patiëntenfederatie: \"Praat op tijd over je levenseinde\".",
                   "velden": {}
+                },
+                {
+                  "type": "hulpmiddel",
+                  "titel": "Cultuursensitief wensenboekje.",
+                  "velden": {}
+                },
+                {
+                  "type": "hulpmiddel",
+                  "titel": "Film \"Praat vandaag over morgen\".",
+                  "velden": {}
+                },
+                {
+                  "type": "hulpmiddel",
+                  "titel": "Gesprekskaarten \"Praat vandaag over morgen\".",
+                  "velden": {}
                 }
               ]
             }
@@ -189,7 +219,8 @@
               ]
             }
           }
-        ]
+        ],
+        "toolboxVraag": "Meer leren over het verkennen van waarden en behoeften?"
       }
     },
     {
@@ -199,6 +230,7 @@
       "titel": "Gezamenlijke besluitvorming (Samen beslissen)",
       "velden": {
         "rollen": [
+          "@entry:rollen/patient",
           "@entry:rollen/regiebehandelaar"
         ],
         "groepen": [
@@ -225,7 +257,8 @@
         "rolverdeling": "<ul><li>Het bespreken en formeel vaststellen van medische behandelwensen en behandelgrenzen valt onder de medische eindverantwoordelijkheid van de <strong>regiebehandelaar</strong> (Huisarts, SO, Medisch Specialist, VS, PA).</li></ul>",
         "werkwijzen": [],
         "hulpmiddelgroepen": [],
-        "kaarttitel": "Samen beslissen"
+        "kaarttitel": "Samen beslissen",
+        "toolboxVraag": "Meer leren over gezamenlijke besluitvorming?"
       }
     },
     {
@@ -235,6 +268,7 @@
       "titel": "Gegevens vastleggen en delen",
       "velden": {
         "rollen": [
+          "@entry:rollen/patient",
           "@entry:rollen/alle-zorgprofessionals",
           "@entry:rollen/regiebehandelaar"
         ],
@@ -259,7 +293,7 @@
             "type": "groep",
             "titel": "Hoe leggen we vast?",
             "velden": {
-              "tekst": "<p>Conform de landelijke <em>Informatiestandaard PZP</em> en het formulier <em>Uniform Vastleggen PZP</em>:</p><ul><li><strong>Huisartsen / HAP:</strong> In het HIS (Medicom, Bricks, Sanday, Topicus) op de daarvoor bestemde PZP-velden.</li><li><strong>Ziekenhuis (MST/ZGT):</strong> In het EPD (HiX) onder het landelijke PZP-bouwblok.</li><li><strong>VVT intramuraal &amp; extramuraal:</strong> In het ECD (ONS / PUUR).</li></ul>",
+              "tekst": "<p>Conform de landelijke <em>Informatiestandaard PZP</em> en het formulier <em>Uniform Vastleggen PZP</em>:</p><ul><li><strong>Huisartsen / HAP:</strong> In het HIS op de daarvoor bestemde PZP-velden.</li><li><strong>Ziekenhuis (MST/ZGT):</strong> In het EPD onder het PZP-bouwblok.</li><li><strong>VVT intramuraal &amp; extramuraal:</strong> In het ECD.</li></ul>",
               "kolom": "rechts"
             }
           }
@@ -289,11 +323,17 @@
                   "type": "hulpmiddel",
                   "titel": "Zorgviewer / Versneld Verbinden",
                   "velden": {}
+                },
+                {
+                  "type": "hulpmiddel",
+                  "titel": "Film over digitale gegevensuitwisseling (Versneld Verbinden).",
+                  "velden": {}
                 }
               ]
             }
           }
-        ]
+        ],
+        "toolboxVraag": "Meer leren over gegevens vastleggen en delen?"
       }
     },
     {
@@ -303,6 +343,7 @@
       "titel": "Evaluatie en borging",
       "velden": {
         "rollen": [
+          "@entry:rollen/patient",
           "@entry:rollen/alle-zorgprofessionals",
           "@entry:rollen/regiebehandelaar"
         ],
@@ -338,51 +379,10 @@
         "rolverdeling": "<ul><li><em>Signaleren van veranderingen:</em> <strong>Alle betrokken zorgprofessionals</strong>, mantelzorgers en vrijwilligers.</li><li><em>Herziening &amp; Borging:</em> De <strong>regiebehandelaar</strong> borgt dat de herbeoordeling plaatsvindt en dat de gewijzigde behandelgrenzen correct in de keten worden bijgesteld.</li></ul>",
         "werkwijzen": [],
         "hulpmiddelgroepen": [],
-        "checklist": [
-          {
-            "type": "checklist",
-            "titel": "Checklist ‘Herkennen van veranderingen in de gezondheidssituatie’",
-            "velden": {
-              "instructie": "<p><strong><em>Instructie:</em></strong><em> Kijk naar veranderingen ten opzichte van de vorige situatie van de patiënt*, niet alleen naar de absolute ernst van een klacht.</em></p>",
-              "signalen": [
-                {
-                  "signaal": "Eet of drinkt merkbaar minder dan voorheen"
-                },
-                {
-                  "signaal": "Is onbedoeld afgevallen of snel aangekomen"
-                },
-                {
-                  "signaal": "Ervaart meer moeite met lopen, opstaan of mobiliteit"
-                },
-                {
-                  "signaal": "Heeft meer dagelijkse hulp of verzorging nodig"
-                },
-                {
-                  "signaal": "Reageert trager of heeft meer moeite met gesprekken volgen"
-                },
-                {
-                  "signaal": "Is vaker vergeetachtig, verward of afwezig"
-                },
-                {
-                  "signaal": "Familie of naasten maken zich duidelijk meer zorgen"
-                },
-                {
-                  "signaal": "Mantelzorgers/naasten ervaren een toenemende overbelasting"
-                },
-                {
-                  "signaal": "Ervaart meer lichamelijke, psychische of existentiële klachten"
-                },
-                {
-                  "signaal": "Heeft minder belangstelling voor omgeving, hobby's of naasten"
-                }
-              ],
-              "conclusie": "Conclusie: De eerder vastgelegde PZP-afspraken passen mogelijk niet meer bij de huidige situatie",
-              "uitkomstKop": "Uitkomst & vervolgactie",
-              "uitkomstNee": "<p><strong>Alle vragen 'Nee':</strong> Huidige zorg en afspraken continueren en periodiek blijven monitoren.</p>",
-              "uitkomstAnders": "<p><strong>Eén of meer vragen 'Twijfel' of 'Ja':</strong></p><ul><li>Bespreek de verandering met de patiënt en naasten (<em>\"Sluit de zorg en wat we afgesproken hebben nog aan bij hoe het nu met u gaat?\"</em>).</li><li>Gebruik de methodiek van <em>palliatief redeneren</em> om de verandering klinisch in kaart te brengen.</li><li>Meld de bevindingen bij de centrale zorgverlener of regiebehandelaar om de Stappen 2, 3 en 4 van de leidraad opnieuw te doorlopen en de gegevens in de keten te actualiseren.</li></ul>"
-            }
-          }
-        ]
+        "controlelijsten": [
+          "@entry:controlelijsten/herkennen-van-veranderingen"
+        ],
+        "toolboxVraag": "Meer leren over evaluatie en borging?"
       }
     },
     {
@@ -523,6 +523,99 @@
         "kop": "Referenties & onderbouwende kaders",
         "tekst": "<ul><li><strong>Regionale leidraad proactieve zorgplanning Twente</strong>, programma <em>Versneld Verbinden</em> (2026).</li><li><strong>Kwaliteitskader palliatieve zorg Nederland – editie 2</strong>, Palliactief/ Stichting PZNL (september 2026).</li><li><strong>Factsheet verantwoordelijkheidsverdeling bij samenwerking in de zorg: introductie regiebehandelaar</strong>, De Federatie Medische Specialisten (maart 2023).</li><li><strong>Handreiking verantwoordelijkheidsverdeling bij samenwerking in de zorg</strong>, KNMG (2022).</li><li><strong>Leidraad proactieve zorgplanning in Nederlandse ziekenhuizen</strong>, Nederlandse Internisten Vereniging (NIV, oktober 2024).</li><li><strong>Richtlijn proactieve zorgplanning</strong>, Richtlijnen Palliatieve Zorg (maart 2023).</li><li><strong>Informatiestandaard proactieve zorgplanning &amp; Formulier uniform vastleggen PZP</strong>, Nictiz / PZNL.</li><li><strong>Palliaweb.nl &amp; thuisarts.nl</strong> (Patiënteninformatie en keuzehulpen PZP).</li></ul>"
       }
+    },
+    {
+      "sectie": "controlelijsten",
+      "type": "controlelijst",
+      "slug": "herkennen-van-veranderingen",
+      "titel": "Controlelijst ‘Herkennen van veranderingen in de gezondheidssituatie’",
+      "velden": {
+        "instructie": "<p><strong><em>Instructie:</em></strong><em> Kijk naar veranderingen ten opzichte van de vorige situatie van de patiënt*, niet alleen naar de absolute ernst van een klacht.</em></p>",
+        "signalen": [
+          {
+            "signaal": "Eet of drinkt merkbaar minder dan voorheen"
+          },
+          {
+            "signaal": "Is onbedoeld afgevallen of snel aangekomen"
+          },
+          {
+            "signaal": "Ervaart meer moeite met lopen, opstaan of mobiliteit"
+          },
+          {
+            "signaal": "Heeft meer dagelijkse hulp of verzorging nodig"
+          },
+          {
+            "signaal": "Reageert trager of heeft meer moeite met gesprekken volgen"
+          },
+          {
+            "signaal": "Is vaker vergeetachtig, verward of afwezig"
+          },
+          {
+            "signaal": "Familie of naasten maken zich duidelijk meer zorgen"
+          },
+          {
+            "signaal": "Mantelzorgers/naasten ervaren een toenemende overbelasting"
+          },
+          {
+            "signaal": "Ervaart meer lichamelijke, psychische of existentiële klachten"
+          },
+          {
+            "signaal": "Heeft minder belangstelling voor omgeving, hobby's of naasten"
+          }
+        ],
+        "conclusie": "Conclusie: De eerder vastgelegde PZP-afspraken passen mogelijk niet meer bij de huidige situatie",
+        "uitkomstKop": "Uitkomst & vervolgactie",
+        "uitkomstNee": "<p><strong>Alle vragen 'Nee':</strong> Huidige zorg en afspraken continueren en periodiek blijven monitoren.</p>",
+        "uitkomstAnders": "<p><strong>Eén of meer vragen 'Twijfel' of 'Ja':</strong></p><ul><li>Bespreek de verandering met de patiënt en naasten (<em>\"Sluit de zorg en wat we afgesproken hebben nog aan bij hoe het nu met u gaat?\"</em>).</li><li>Gebruik de methodiek van <em>palliatief redeneren</em> om de verandering klinisch in kaart te brengen.</li><li>Meld de bevindingen bij de centrale zorgverlener of regiebehandelaar om de Stappen 2, 3 en 4 van de leidraad opnieuw te doorlopen en de gegevens in de keten te actualiseren.</li></ul>"
+      }
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "his",
+      "titel": "HIS",
+      "velden": {
+        "uitleg": "Huisartseninformatiesysteem"
+      }
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "epd",
+      "titel": "EPD",
+      "velden": {
+        "uitleg": "Elektronisch patiëntendossier"
+      }
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "ecd",
+      "titel": "ECD",
+      "velden": {
+        "uitleg": "Elektronisch cliëntendossier"
+      }
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "mdo",
+      "titel": "MDO",
+      "velden": {}
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "pto",
+      "titel": "PTO",
+      "velden": {}
+    },
+    {
+      "sectie": "begrippen",
+      "type": "begrip",
+      "slug": "patz",
+      "titel": "PaTz",
+      "velden": {}
     }
   ],
   "globals": {
@@ -533,7 +626,7 @@
       "naamDeel1": "PZP",
       "naamDeel2": "toolbox",
       "kop": "Tijdig spreken over de *laatste levensfase*",
-      "heroSubtitel": "Proactieve zorgplanning",
+      "heroSubtitel": "Proactieve zorgplanning (PZP)",
       "documentTitel": "PZP-toolbox regio Twente"
     },
     "labels": {
@@ -544,11 +637,15 @@
       "tabInformatie": "Informatie",
       "tabHulpmiddelen": "Hulpmiddelen en documenten",
       "tabWerkwijze": "Werkwijze per sector",
-      "tipsKop": "TIPS",
+      "tipsKop": "Tips",
       "leegTekst": "Nog niet toegevoegd.",
       "antwoordNee": "Nee",
       "antwoordTwijfel": "Twijfel",
-      "antwoordJa": "Ja"
+      "antwoordJa": "Ja",
+      "bekijkTools": "Bekijk alle tools",
+      "bandVraag": "Meer leren over",
+      "bandTekst": "Bekijk de tools in de toolbox.",
+      "uitlegLabel": "Uitleg toolbox"
     },
     "footer": {
       "logo": "@asset:zzsd-logo",

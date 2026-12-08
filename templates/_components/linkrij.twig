@@ -1,13 +1,17 @@
 {#-
   Rij in de lijsten Werkwijze per sector en Hulpmiddelen.
-  - titel, omschrijving, link (Link-veld of null), leegLabel ('Link volgt' of 'Document volgt')
-  Het label rechts komt vanzelf: de extensie bij een document, Website bij een url, anders leegLabel.
+  - titel, omschrijving, link (Link-veld of null), leegLabel ('Link volgt' of 'Document volgt'), doelgroep (rollen)
+  Het label rechts komt vanzelf: Video bij een filmbestand of YouTube/Vimeo, de extensie bij een document,
+  Website bij een andere url, anders leegLabel.
 -#}
 {%- set link = link ?? null -%}
 {%- set omschrijving = omschrijving ?? null -%}
+{%- set doelgroep = doelgroep ?? [] -%}
 {%- set heeftLink = link and link.url -%}
 {%- if heeftLink -%}
-  {%- set soort = link.type == 'asset' ? ((link.element.extension ?? 'document')|upper) : 'Website' -%}
+  {%- set ext = link.type == 'asset' ? (link.element.extension ?? 'document')|lower : '' -%}
+  {%- set isVideo = ext in ['mp4', 'mov', 'webm', 'm4v'] or (link.url matches '/(youtube\\.com|youtu\\.be|vimeo\\.com)/i') -%}
+  {%- set soort = isVideo ? 'Video' : (link.type == 'asset' ? ext|upper : 'Website') -%}
 {%- else -%}
   {%- set soort = leegLabel ?? 'Link volgt' -%}
 {%- endif -%}
@@ -20,6 +24,7 @@
       <span class="linkrij__oms grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-500 ease-veer group-hover/rij:grid-rows-[1fr] group-hover/rij:opacity-100 group-focus-visible/rij:grid-rows-[1fr] group-focus-visible/rij:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100"><span class="overflow-hidden"><span class="block pt-1">{{ omschrijving }}</span></span></span>
       {%- endif %}
     </span>
+    {%- if doelgroep|length %}<span class="linkrij__rollen">{% for rol in doelgroep %}{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{% endfor %}<span class="sr-only">Voor: {{ doelgroep|map(r => r.title)|join(', ') }}</span></span>{% endif %}
     {%- if omschrijving %}<span class="linkrij__info transition-opacity duration-300 group-hover/rij:opacity-0 [@media(hover:none)]:hidden" aria-hidden="true">i</span>{% endif %}
     <span class="linkrij__type">{{ soort }}</span>
     {% if heeftLink %}<span class="linkrij__pijl">{% include '_components/icons/pijl-lang' only %}</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>{% else %}</div>{% endif %}

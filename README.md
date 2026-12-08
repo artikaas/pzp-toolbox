@@ -95,7 +95,9 @@ Tijdens het bouwen houd je `ddev npm run dev` open in een eigen venster.
 Gebouwd vanuit De Bron V1.0. Het contentmodel staat in `contentmodel.yaml`, de beslissingen in de blokkenspecificatie (Claude Doc) en de afwijkingen in `docs/afwijkingen.md`.
 
 - `python3 scripts/prototype-naar-seed.py` zet de inhoud van prototype V0.10 (`archief/prototype-v0.10`) om naar `seed/content.json`.
+- `feedback_v014()` in hetzelfde script voegt de feedback van V0.14 toe (Patiënt-rol, controlelijst, begrippen, teksten uit de feedbacksheet).
 - Templates: `_entries/home` en `_components/` (wiel, stapblok, panelen, checklist, linkrij). Frontend in `src/` via Vite.
+- Van V0.13 naar V0.14 op een site met inhoud: `ddev craft site/setup/schema` maakt de nieuwe velden en secties aan. De seed overschrijft de bestaande entries en globals; alleen draaien als dat mag, anders de nieuwe inhoud via het CP invoeren (zie CHANGELOG V0.14).
 - Na `git pull`: `ddev npm install && ddev npm run build`, bij nieuwe velden ook `ddev craft site/setup/schema`.
 - Schone lokale installatie (alleen zolang er nog geen echte inhoud in Craft staat):
   `rm -rf config/project && ddev craft db/drop-all-tables --interactive=0 && ddev craft install && ddev craft site/setup`

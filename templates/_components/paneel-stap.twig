@@ -3,7 +3,7 @@
 {%- set rollen = stap.rollen.all() -%}
 {%- set werkwijzen = stap.werkwijzen.all() -%}
 {%- set groepenHulp = stap.hulpmiddelgroepen.all() -%}
-{%- set checklist = stap.checklist.one() -%}
+{%- set controlelijsten = stap.controlelijsten.all() -%}
 <dialog class="paneel translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="meer-{{ nummer }}" aria-labelledby="meer-{{ nummer }}-titel">
   <div class="paneel__kop">
     <div class="paneel__titelregel">
@@ -53,10 +53,10 @@
       <h3 class="sr-only">{{ labels.tabHulpmiddelen }}</h3>
       {%- for groep in groepenHulp %}
         {%- if groep.kop %}<h4>{{ groep.kop }}</h4>{% endif %}
-        <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink } only %}{% endfor %}</ul>
+        <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink, doelgroep: (h.doelgroep ?? null) ? h.doelgroep.all() : [] } only %}{% endfor %}</ul>
       {%- endfor %}
-      {%- if not groepenHulp|length and not checklist %}<p class="paneel__leeg">{{ labels.leegTekst }}</p>{% endif %}
-      {%- if checklist %}{% include '_components/checklist' with { c: checklist, nummer: nummer } %}{% endif %}
+      {%- if not groepenHulp|length and not controlelijsten|length %}<p class="paneel__leeg">{{ labels.leegTekst }}</p>{% endif %}
+      {%- for lijst in controlelijsten %}{% include '_components/checklist' with { c: lijst, nummer: nummer ~ '-' ~ loop.index } %}{% endfor %}
     </section>
   </div>
 </dialog>
