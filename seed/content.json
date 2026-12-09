@@ -630,12 +630,10 @@
       "documentTitel": "PZP-toolbox regio Twente"
     },
     "labels": {
-      "leesMeer": "Lees meer",
-      "toolboxLabel": "Toolbox",
       "menuLabel": "Menu",
       "voordatLabel": "Voordat je begint",
       "tabInformatie": "Informatie",
-      "tabHulpmiddelen": "Hulpmiddelen en documenten",
+      "tabHulpmiddelen": "Hulpmiddelen en video's",
       "tabWerkwijze": "Werkwijze per sector",
       "tipsKop": "Tips",
       "leegTekst": "Nog niet toegevoegd.",

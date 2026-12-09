@@ -3,6 +3,9 @@
   - titel, omschrijving, link (Link-veld of null), leegLabel ('Link volgt' of 'Document volgt'), doelgroep (rollen)
   Het label rechts komt vanzelf: Video bij een filmbestand of YouTube/Vimeo, de extensie bij een document,
   Website bij een andere url, anders leegLabel.
+  Layout (app.css, .linkrij): titel, meta (doelgroep, i, label) en pijl op één regel. Uitvouwen (aanwijzen of focus)
+  laat de meta uitfaden en de omschrijving over de volle breedte openklappen; titel en pijl blijven staan.
+  In een smalle kaart staat de meta onder de titel en klapt de omschrijving open op die plek.
 -#}
 {%- set link = link ?? null -%}
 {%- set omschrijving = omschrijving ?? null -%}
@@ -15,17 +18,17 @@
 {%- else -%}
   {%- set soort = leegLabel ?? 'Link volgt' -%}
 {%- endif -%}
-{%- set klassen = 'linkrij group/rij transition-[background-color,translate] duration-300 ease-veer' -%}
+{%- set klassen = 'linkrij' ~ (omschrijving ? ' linkrij--uitleg') ~ (heeftLink ? '' : ' linkrij--leeg') -%}
 <li>
-  {% if heeftLink %}<a class="{{ klassen }} hover:-translate-y-0.5" href="{{ link.url }}" target="_blank" rel="noopener">{% else %}<div class="{{ klassen }} linkrij--leeg"{% if omschrijving %} tabindex="0"{% endif %}>{% endif %}
-    <span class="linkrij__tekst">
-      <span class="linkrij__titel">{{ titel }}</span>
-      {%- if omschrijving %}
-      <span class="linkrij__oms grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-500 ease-veer group-hover/rij:grid-rows-[1fr] group-hover/rij:opacity-100 group-focus-visible/rij:grid-rows-[1fr] group-focus-visible/rij:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100"><span class="overflow-hidden"><span class="block pt-1">{{ omschrijving }}</span></span></span>
-      {%- endif %}
+  {% if heeftLink %}<a class="{{ klassen }}" href="{{ link.url }}" target="_blank" rel="noopener">{% else %}<div class="{{ klassen }}"{% if omschrijving %} tabindex="0"{% endif %}>{% endif %}
+    <span class="linkrij__titel">{{ titel }}</span>
+    <span class="linkrij__meta">
+      {%- if doelgroep|length %}<span class="linkrij__rollen">{% for rol in doelgroep %}{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{% endfor %}<span class="sr-only">Voor: {{ doelgroep|map(r => r.title)|join(', ') }}</span></span>{% endif %}
+      {%- if omschrijving %}<span class="linkrij__info" aria-hidden="true">i</span>{% endif %}
+      <span class="linkrij__type">{{ soort }}</span>
     </span>
-    {%- if doelgroep|length %}<span class="linkrij__rollen">{% for rol in doelgroep %}{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{% endfor %}<span class="sr-only">Voor: {{ doelgroep|map(r => r.title)|join(', ') }}</span></span>{% endif %}
-    {%- if omschrijving %}<span class="linkrij__info transition-opacity duration-300 group-hover/rij:opacity-0 [@media(hover:none)]:hidden" aria-hidden="true">i</span>{% endif %}
-    <span class="linkrij__type">{{ soort }}</span>
+    {%- if omschrijving %}
+    <span class="linkrij__oms"><span><span class="block pt-2">{{ omschrijving }}</span></span></span>
+    {%- endif %}
     {% if heeftLink %}<span class="linkrij__pijl">{% include '_components/icons/pijl-lang' only %}</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>{% else %}</div>{% endif %}
 </li>

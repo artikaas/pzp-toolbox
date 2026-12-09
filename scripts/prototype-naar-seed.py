@@ -96,7 +96,7 @@ seed = {
         'algemeen': {'siteTitel': g['documentTitel']},
         'toolboxAlgemeen': {'naamDeel1': g['toolnaam'][0], 'naamDeel2': g['toolnaam'][1], 'kop': g['heroTitel'],
                             'heroSubtitel': g['heroSubtitel'], 'documentTitel': g['documentTitel']},
-        'labels': {'leesMeer': g['leesMeer'], 'toolboxLabel': g['toolboxLabel'], 'menuLabel': g['menuLabel'],
+        'labels': {'menuLabel': g['menuLabel'],
                    'voordatLabel': g['voordatLabel'], 'tabInformatie': g['tabInformatie'], 'tabHulpmiddelen': g['tabHulpmiddelen'],
                    'tabWerkwijze': g['tabWerkwijze'], 'tipsKop': g['tipsKop'], 'leegTekst': g['leegTekst'],
                    **dict(zip(['antwoordNee', 'antwoordTwijfel', 'antwoordJa'], bron['stappen'][4]['meer']['checklist']['kolommen']))},
@@ -241,5 +241,16 @@ def feedback_v017(seed):
     return seed
 
 seed = feedback_v017(seed)
+
+
+def opruimen_v019(seed):
+    """V0.19: tab heet 'Hulpmiddelen en video's'; geen oude checklist meer op de stap."""
+    seed['globals']['labels']['tabHulpmiddelen'] = "Hulpmiddelen en video's"
+    for e in seed['entries']:
+        if e['sectie'] == 'stappen':
+            e['velden'].pop('checklist', None)
+    return seed
+
+seed = opruimen_v019(seed)
 (root / 'seed/content.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
 print(f"{len(stappen)} stappen, {len([e for e in seed['entries'] if e['sectie']=='begrippen'])} begrippen, {len([e for e in seed['entries'] if e['sectie']=='rollen'])} rollen, {len(vjb['secties'])} onderdelen, {len(ref['items'])} referenties")

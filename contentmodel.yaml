@@ -57,8 +57,6 @@ velden:
   naamDeel2:       { soort: tekst, naam: 'Naam, deel 2 (roze)', uitleg: 'Bijv. toolbox.' }
   heroSubtitel:    { soort: tekst, naam: Ondertitel in het wiel }
   documentTitel:   { soort: tekst, naam: Bovenregel in de panelen, uitleg: 'Bijv. PZP-toolbox regio Twente.' }
-  leesMeer:        { soort: tekst, naam: Knop Lees meer (niet meer in gebruik sinds V0.14) }
-  toolboxLabel:    { soort: tekst, naam: Label bij de gereedschapskist (niet meer in gebruik sinds V0.14) }
   menuLabel:       { soort: tekst, naam: Menuknop }
   voordatLabel:    { soort: tekst, naam: Label bij de ster }
   uitlegLabel:     { soort: tekst, naam: Label van de uitlegknop (voor schermlezers) }
@@ -68,7 +66,6 @@ velden:
   tabInformatie:   { soort: tekst, naam: Tabblad Informatie }
   tabHulpmiddelen: { soort: tekst, naam: Tabblad Hulpmiddelen }
   tabWerkwijze:    { soort: tekst, naam: Kop Werkwijze per sector }
-  tabVideos:       { soort: tekst, naam: Tabblad Video's }
   tipsKop:         { soort: tekst, naam: Kop van het tipskader }
   leegTekst:       { soort: tekst, naam: Tekst bij een lege lijst }
   antwoordNee:     { soort: tekst, naam: Antwoord 1 (Nee) }
@@ -110,8 +107,6 @@ velden:
   werkwijzen:        { soort: matrix, naam: Werkwijze per sector, typen: [hulpmiddel], knop: Werkwijze toevoegen, uitleg: 'Leeg = het werkwijzedocument uit de global Toolbox.' }
   hulpmiddelgroepen: { soort: matrix, naam: Hulpmiddelen en documenten, typen: [hulpmiddelgroep], knop: Groep toevoegen }
   hulpmiddelen:      { soort: matrix, naam: Hulpmiddelen, typen: [hulpmiddel], min: 1, knop: Hulpmiddel toevoegen }
-  # Niet meer in gebruik sinds V0.14 (vervangen door de sectie Controlelijsten). Niet weghalen via de YAML, zie docs/contentmodel.md.
-  checklist:         { soort: matrix, naam: Checklist (oud), typen: [checklist], max: 1, knop: Checklist toevoegen }
   onderdelen:        { soort: matrix, naam: Onderdelen, typen: [onderdeel], min: 1, knop: Onderdeel toevoegen }
   inhoud:            { soort: matrix, naam: Inhoud, typen: [tussenkop, tekstInhoud], min: 1, knop: Inhoud toevoegen }
   videogroepen:      { soort: matrix, naam: Video's, typen: [videogroep], knop: Categorie toevoegen, uitleg: "Elke categorie is een kopje met video's eronder. Leeg = geen tabblad Video's." }
@@ -123,10 +118,6 @@ typen:
   groep:           { naam: Groep, icoon: list, velden: ['title | Kop', 'tekst! | Tekst of lijst', kolom] }
   hulpmiddel:      { naam: Hulpmiddel, icoon: toolbox, velden: ['title | Naam', omschrijving, hulpmiddelLink, doelgroep] }
   hulpmiddelgroep: { naam: Groep hulpmiddelen, icoon: folder, velden: ['kop | Kop (mag leeg)', hulpmiddelen!] }
-  checklist:
-    naam: Checklist
-    icoon: list-check
-    velden: ['title | Titel', instructie, 'signalen! | Signalen', conclusie, uitkomstKop, uitkomstNee, uitkomstAnders]
   controlelijst:
     naam: Controlelijst
     icoon: list-check
@@ -145,8 +136,7 @@ typen:
       Wiel: ['title | Titel', kaarttitel, rollen!]
       Op de pagina: [groepen!, tips, toolboxVraag]
       'Paneel: Informatie': [doel!, werkwijzen, achtergrond, rolverdeling]
-      'Paneel: Hulpmiddelen': [hulpmiddelgroepen, controlelijsten]
-      "Paneel: Video's": [videogroepen]
+      'Paneel: Hulpmiddelen': [hulpmiddelgroepen, controlelijsten, videogroepen]
 
   toolbox:
     naam: Toolbox
@@ -188,8 +178,8 @@ globals:
   labels:
     naam: Labels
     tabs:
-      Knoppen: [bekijkTools, bandVraag, bandTekst, menuLabel, voordatLabel, uitlegLabel, leesMeer, toolboxLabel]
-      Panelen: [tabInformatie, tabHulpmiddelen, tabVideos, tabWerkwijze, tipsKop, leegTekst]
+      Knoppen: [bekijkTools, bandVraag, bandTekst, menuLabel, voordatLabel, uitlegLabel]
+      Panelen: [tabInformatie, tabHulpmiddelen, tabWerkwijze, tipsKop, leegTekst]
       Controlelijst: [antwoordNee, antwoordTwijfel, antwoordJa]
   footer:
     naam: Footer

@@ -1,5 +1,11 @@
 # Changelog pzp-toolbox
 
+## V0.19 (hulpmiddelen, knoppen, opruimen)
+- Hulpmiddelen: titel, meta (doelgroep, i, label) en pijl op één regel. Bij uitvouwen faden de doelgroep, de i en het label uit en klapt de omschrijving open over de volle breedte; titel en pijl blijven staan. In smalle kaarten staat de meta onder de titel en klapt de omschrijving op die plek open.
+- Niets steekt meer buiten een knop: de pijl blijft in de kaart, de gereedschapskist past in 'Bekijk alle tools' en in de balk onder de stap.
+- Video's staan onder de hulpmiddelen (geen eigen tabblad meer); het tabblad heet 'Hulpmiddelen en video's'.
+- Opgeruimd: het oude veld Checklist en het type Checklist, de labels Lees meer, Toolbox en Tabblad Video's, vier ongebruikte iconen en ongebruikte CSS. In de YAML weggehaald; in een bestaande site verwijder je ze in het CP (zie de stappen in de oplevering).
+
 ## V0.18 (navbar, tooltip, video's)
 - Navbar volgens Figma V0.5: witte balk, PZP in aubergine, toolbox in roze, menuknop met het icoon voor de tekst.
 - Lastig woord: stippellijn in plaats van kringellijn; de tooltip staat rechtsonder het woord (klapt naar links als er rechts geen ruimte is). Ook in de editor een stippellijn.

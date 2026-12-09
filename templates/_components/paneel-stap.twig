@@ -1,4 +1,4 @@
-{#- Paneel bij een stap: tabbladen Informatie, Hulpmiddelen en (als er video's zijn) Video's. -#}
+{#- Paneel bij een stap: tabbladen Informatie en Hulpmiddelen (met de video's onder de hulpmiddelen). -#}
 {%- import '_components/macros' as m -%}
 {%- set rollen = stap.rollen.all() -%}
 {%- set werkwijzen = stap.werkwijzen.all() -%}
@@ -16,11 +16,9 @@
     </div>
     <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
     <div class="stappenbalk" role="tablist" aria-label="Onderdelen van stap {{ nummer }}">
-      {%- set tabs = [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten')]] %}
-      {%- if videogroepen|length %}{% set tabs = tabs|merge([['videos', ((labels.tabVideos ?? null) ?: 'Video\'s')]]) %}{% endif %}
-      {%- for tab in tabs %}
+      {%- for tab in [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en video\'s')]] %}
       <button type="button" role="tab" class="stappenbalk__knop transition-colors duration-300 ease-zacht" id="meer-{{ nummer }}-tab-{{ tab[0] }}" aria-controls="meer-{{ nummer }}-{{ tab[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}" data-tab="{{ tab[0] }}">
-        {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% elseif tab[0] == 'videos' %}{% include '_components/icons/play' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
+        {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
       {%- endfor %}
     </div>
   </div>
@@ -53,17 +51,13 @@
       {%- endif %}
     </section>
     <section class="paneel__tab paneel__tab--breed transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-hulpmiddelen" aria-labelledby="meer-{{ nummer }}-tab-hulpmiddelen" tabindex="0" hidden>
-      <h3 class="sr-only">{{ ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten') }}</h3>
+      <h3 class="sr-only">{{ ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en video\'s') }}</h3>
       {%- for groep in groepenHulp %}
         {%- if groep.kop %}<h4>{{ groep.kop }}</h4>{% endif %}
         <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink, doelgroep: (h.doelgroep ?? null) ? h.doelgroep.all() : [] } only %}{% endfor %}</ul>
       {%- endfor %}
-      {%- if not groepenHulp|length and not controlelijsten|length %}<p class="paneel__leeg">{{ ((labels.leegTekst ?? null) ?: 'Nog niet toegevoegd.') }}</p>{% endif %}
+      {%- if not groepenHulp|length and not controlelijsten|length and not videogroepen|length %}<p class="paneel__leeg">{{ ((labels.leegTekst ?? null) ?: 'Nog niet toegevoegd.') }}</p>{% endif %}
       {%- for lijst in controlelijsten %}{% include '_components/checklist' with { c: lijst, nummer: nummer ~ '-' ~ loop.index } %}{% endfor %}
-    </section>
-    {%- if videogroepen|length %}
-    <section class="paneel__tab paneel__tab--breed transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-videos" aria-labelledby="meer-{{ nummer }}-tab-videos" tabindex="0" hidden>
-      <h3 class="sr-only">{{ ((labels.tabVideos ?? null) ?: 'Video\'s') }}</h3>
       {%- for groep in videogroepen %}
         {%- set videos = groep.videos.all() %}
         {%- if videos|length %}
@@ -72,6 +66,5 @@
         {%- endif %}
       {%- endfor %}
     </section>
-    {%- endif %}
   </div>
 </dialog>
