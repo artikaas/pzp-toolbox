@@ -1,0 +1,10 @@
+# Vangnet voor Apache: staat de map web/ (nog) niet als startmap ingesteld, dan gaat alles alsnog naar web/
+# en komt niemand bij .env, vendor, storage of config. Met web/ als startmap (aanbevolen) leest Apache dit niet.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?!web/)(.*)$ web/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

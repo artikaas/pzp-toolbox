@@ -1,5 +1,7 @@
 # Hosting, licenties en livegang
 
+Voor deze toolbox: zie [livegang-hetzner.md](livegang-hetzner.md) voor het stappenplan op Hetzner Webhosting.
+
 Prijzen, edities en plannen veranderen. Zoek ze op het moment van advies op en noem nooit bedragen uit je hoofd. Er is geen vaste Artica-hostingpartij: leg per project de opties voor.
 
 ## Craft-site

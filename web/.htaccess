@@ -1,9 +1,42 @@
+# Apache (o.a. Hetzner Webhosting). Lokaal draait ddev nginx; dit bestand geldt alleen op de server.
+
+# PHP-versie: stel die in konsoleH in (Einstellungen > PHP, 8.3 of hoger). Lukt dat niet, haal dan het hekje weg:
+# FcgidWrapper "/home/httpd/cgi-bin/php83-fcgi-starter.fcgi" .php
+
+Options -Indexes
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Altijd via https
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Verborgen bestanden (zoals .env of .git) nooit uitleveren
+    RewriteRule (^|/)\.(?!well-known/) - [F]
 
     # Stuur alles wat geen bestaand bestand of map is naar index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} !^/(favicon\.ico|apple-touch-icon.*\.png)$ [NC]
     RewriteRule (.+) index.php?p=$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Bestanden uit de build hebben een hash in de naam: lang cachen
+    <If "%{REQUEST_URI} =~ m#^/dist/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/fonts/#">
+        Header set Cache-Control "public, max-age=31536000"
+    </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
 </IfModule>

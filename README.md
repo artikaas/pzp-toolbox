@@ -87,6 +87,7 @@ Tijdens het bouwen houd je `ddev npm run dev` open in een eigen venster.
 - [docs/uitbreiden.md](docs/uitbreiden.md): een blok toevoegen, afwijkingen bijhouden, de starter uitbreiden
 - [docs/prototype.md](docs/prototype.md): hoe het prototype werkt en waar de grenzen liggen
 - [docs/livegang.md](docs/livegang.md): hosting, licenties, e-mail, privacy en SEO
+- [docs/livegang-hetzner.md](docs/livegang-hetzner.md): livegang op Hetzner Webhosting (`bash scripts/release.sh`)
 
 ---
 

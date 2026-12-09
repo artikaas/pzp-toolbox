@@ -1,5 +1,11 @@
 # Changelog pzp-toolbox
 
+## V1.0 (klaar voor livegang op Hetzner Webhosting)
+- `scripts/release.sh` maakt in build/ de zip van de site (met vendor/ en web/dist/), de database omgezet voor MariaDB en een zip van de uploads.
+- `docs/livegang-hetzner.md`: stappenplan voor konsoleH (PHP, startmap web, database, SSL), uploaden met en zonder SSH, controles, cronjob, werkwijze na de livegang, licenties.
+- `web/.htaccess` voor Apache: https afdwingen, verborgen bestanden blokkeren, beveiligingsheaders, lange cache voor de build en fonts, compressie. Vangnet-`.htaccess` voor de hoofdmap (stuurt alles naar web/).
+- `.env.example.production` voor Hetzner, met updates en de Powered by-header uit.
+
 ## V0.19 (hulpmiddelen, knoppen, opruimen)
 - Hulpmiddelen: titel, meta (doelgroep, i, label) en pijl op één regel. Bij uitvouwen faden de doelgroep, de i en het label uit en klapt de omschrijving open over de volle breedte; titel en pijl blijven staan. In smalle kaarten staat de meta onder de titel en klapt de omschrijving op die plek open.
 - Niets steekt meer buiten een knop: de pijl blijft in de kaart, de gereedschapskist past in 'Bekijk alle tools' en in de balk onder de stap.

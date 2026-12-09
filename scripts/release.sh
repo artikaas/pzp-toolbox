@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Maakt de bestanden voor de livegang op Hetzner Webhosting, in build/:
+#   pzp-toolbox-Vx.y.zip            de site, klaar om te uploaden (met vendor/ en web/dist/, zonder .env)
+#   pzp-toolbox-Vx.y-database.sql   de lokale database, geschikt voor MariaDB (import via phpMyAdmin of SSH)
+#   pzp-toolbox-Vx.y-uploads.zip    de bestanden uit web/uploads (beelden, logo's, documenten)
+# Draaien op je eigen computer, in de projectmap, met ddev gestart:  bash scripts/release.sh
+# Zie docs/livegang-hetzner.md voor de stappen daarna.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+VERSIE="V$(sed -nE 's/^ *"version": "([0-9]+\.[0-9]+)\..*/\1/p' package.json | head -1)"
+NAAM="pzp-toolbox-${VERSIE}"
+BUILD="build"
+DOEL="${BUILD}/pzp-toolbox"
+
+echo "== ${NAAM}"
+ddev describe >/dev/null 2>&1 || { echo "Start eerst ddev (ddev start)."; exit 1; }
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "Let op: er zijn wijzigingen die nog niet gecommit zijn. Die gaan wel mee in de zip."
+fi
+
+# 1. Projectconfiguratie en composer.lock moeten er zijn (staan niet in git)
+if [ ! -d config/project ]; then
+  echo "== config/project ontbreekt: schrijven vanuit de lokale database"
+  ddev craft project-config/write
+fi
+[ -f composer.lock ] || { echo "composer.lock ontbreekt: draai eerst ddev composer install."; exit 1; }
+
+# 2. Frontend bouwen
+echo "== Frontend bouwen"
+# Met npm op je eigen computer als dat er is (laat node_modules voor het prototype intact), anders in ddev
+if command -v npm >/dev/null 2>&1; then npm ci --no-audit --no-fund && npm run build
+else ddev npm ci --no-audit --no-fund && ddev npm run build; fi
+
+# 3. Bestanden verzamelen: alles uit git, plus composer.lock, config/project en web/dist
+echo "== Bestanden verzamelen"
+rm -rf "${BUILD}"
+mkdir -p "${DOEL}"
+git ls-files \
+  | grep -vE '^(archief|prototype|docs|scripts|src|\.ddev)/|^(CLAUDE\.md|CHANGELOG-starter\.md|netlify\.toml|package\.json|package-lock\.json|vite\.config\.js|\.gitignore)$' \
+  | tar -cf - -T - | tar -xf - -C "${DOEL}"
+cp composer.lock "${DOEL}/"
+cp -R config/project "${DOEL}/config/"
+cp -R web/dist "${DOEL}/web/"
+cp scripts/htaccess-hoofdmap "${DOEL}/.htaccess"
+mkdir -p "${DOEL}/storage" "${DOEL}/web/uploads"
+touch "${DOEL}/storage/.gitkeep" "${DOEL}/web/uploads/.gitkeep"
+
+# 4. PHP-pakketten zonder ontwikkelpakketten (in de ddev-container, voor PHP 8.2 en hoger)
+echo "== Composer (zonder dev)"
+ddev exec "cd ${DOEL} && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader"
+rm -f "${DOEL}/.env"
+
+# 5. Zip van de site
+echo "== Zip maken"
+( cd "${BUILD}" && zip -qr "${NAAM}.zip" pzp-toolbox -x '*.DS_Store' )
+
+# 6. Database, aangepast voor MariaDB (lokaal draait MySQL 8)
+echo "== Database exporteren"
+ddev export-db --gzip=false --file="${BUILD}/${NAAM}-database.sql"
+perl -pi -e 's/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g; $_ = "" if /GTID_PURGED|SQL_LOG_BIN/;' "${BUILD}/${NAAM}-database.sql"
+
+# 7. Uploads
+echo "== Uploads"
+( cd web && zip -qr "../${BUILD}/${NAAM}-uploads.zip" uploads -x '*.DS_Store' -x 'uploads/.gitkeep' )
+
+echo
+echo "Klaar. In ${BUILD}/:"
+ls -lh "${BUILD}"/*.zip "${BUILD}"/*.sql
+echo "Volgende stap: docs/livegang-hetzner.md"
