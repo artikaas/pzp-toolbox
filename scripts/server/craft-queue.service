@@ -1,0 +1,15 @@
+# Draait de Craft-wachtrij continu (in plaats van bij een paginabezoek). .env: CRAFT_RUN_QUEUE_AUTOMATICALLY=false
+[Unit]
+Description=Craft-wachtrij PZP-toolbox
+After=network.target mysql.service
+
+[Service]
+User=pzp
+Group=pzp
+WorkingDirectory=__APP_MAP__
+ExecStart=/usr/bin/php8.3 __APP_MAP__/craft queue/listen --verbose
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

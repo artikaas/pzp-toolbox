@@ -1,6 +1,6 @@
 # Livegang op Hetzner Webhosting
 
-Stappenplan voor de PZP-toolbox op Hetzner Webhosting, beheerd via konsoleH. De inhoud is lokaal in ddev ingevoerd en gaat in één keer mee: code, database en uploads.
+Stappenplan voor de PZP-toolbox op Hetzner Webhosting, beheerd via konsoleH. Eigen Hetzner Cloud-server? Zie [server-hetzner-cloud.md](server-hetzner-cloud.md). De inhoud is lokaal in ddev ingevoerd en gaat in één keer mee: code, database en uploads.
 
 **Pakket:** Webhosting **L** of hoger raden we aan. Alleen vanaf L heb je SSH; daarmee importeer je de database en draai je `craft up` en een cronjob. Met M lukt het ook, maar dan doe je alles via konsoleH, phpMyAdmin en het Craft-CP. Check de actuele pakketten op hetzner.com.
 

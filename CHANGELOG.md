@@ -1,5 +1,10 @@
 # Changelog pzp-toolbox
 
+## V1.0.1 (serverinrichting Hetzner Cloud)
+- `docs/server-hetzner-cloud.md` en `scripts/server/`: volledige inrichting van een eigen Hetzner Cloud-server (Ubuntu 24.04, Nginx, PHP 8.3-FPM, MySQL 8, Node 22, Let's Encrypt, firewall, fail2ban, automatische updates, wachtrij als dienst, nachtelijke back-up, deploy key) en een deployscript.
+- Mail via SMTP uit `.env` (`SMTP_HOST` enz., config/app.php), nodig op Hetzner Cloud waar poort 25 en 465 dicht zitten. Zonder `SMTP_HOST` verandert er niets.
+- De site zelf is gelijk aan V1.0.
+
 ## V1.0 (klaar voor livegang op Hetzner Webhosting)
 - `scripts/release.sh` maakt in build/ de zip van de site (met vendor/ en web/dist/), de database omgezet voor MariaDB en een zip van de uploads.
 - `docs/livegang-hetzner.md`: stappenplan voor konsoleH (PHP, startmap web, database, SSL), uploaden met en zonder SSH, controles, cronjob, werkwijze na de livegang, licenties.
