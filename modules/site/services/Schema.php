@@ -167,7 +167,13 @@ class Schema
             }
         }
         if ($css && !str_contains((string)$config->css, $css)) {
-            $config->css = trim((string)$config->css . "\n" . $css);
+            // Een eerdere versie van dezelfde regel (zelfde selector) vervangen, niet stapelen.
+            $selector = strstr($css, '{', true);
+            $regels = array_filter(
+                preg_split('/\R/', (string)$config->css) ?: [],
+                fn(string $regel) => $selector === false || !str_contains($regel, trim($selector)),
+            );
+            $config->css = trim(implode("\n", $regels) . "\n" . $css);
             $gewijzigd = true;
         }
         if (!$gewijzigd) {

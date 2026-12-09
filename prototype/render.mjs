@@ -68,6 +68,18 @@ function omgeving(request) {
     return createMarkup([...(c.css ?? []).map((x) => `<link rel="stylesheet" href="${BASE}dist/${x}">`), `<script type="module" src="${BASE}dist/${c.file}"></script>`].join('\n  '), 'UTF-8');
   });
   fn('url', ['p'], (p) => `${BASE}${String(p).replace(/^\//, '')}`);
+  // Zelfde herkenning als video() in modules/site/twig/Extension.php. Vimeo-beeld komt in Craft via oEmbed; hier geen.
+  fn('video', ['url'], (url) => {
+    const u = String(url ?? '').trim();
+    let m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    if (m) return { platform: 'youtube', naam: 'YouTube', id: m[1], embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`, beeld: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
+    m = u.match(/vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/|showcase\/\d+\/video\/)?(\d+)(?:\/([0-9a-f]{6,}))?/i);
+    if (m) {
+      const hash = m[2] ?? (u.match(/[?&]h=([0-9a-f]{6,})/i) ?? [])[1];
+      return { platform: 'vimeo', naam: 'Vimeo', id: m[1], embed: `https://player.vimeo.com/video/${m[1]}?dnt=1&autoplay=1${hash ? `&h=${hash}` : ''}`, beeld: null };
+    }
+    return null;
+  });
   fn('csrfInput', [], () => leeg);
   fn('actionInput', ['a'], () => leeg);
   fn('redirectInput', ['u'], () => leeg);

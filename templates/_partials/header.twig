@@ -5,7 +5,7 @@
     {%- for deel in naam %}<span class="{{ loop.first ? 'logo__boven' : 'logo__onder' }}">{{ deel }}</span>{% endfor -%}
   </a>
   <button class="menuknop transition-[background-color,translate] duration-300 ease-veer hover:-translate-y-0.5 active:translate-y-0" type="button" data-open="menu" aria-haspopup="dialog">
-    <span>{{ ((labels.menuLabel ?? null) ?: 'Menu') }}</span>
     {% include '_components/icons/menu' with { class: 'size-6' } only %}
+    <span>{{ ((labels.menuLabel ?? null) ?: 'Menu') }}</span>
   </button>
 </header>

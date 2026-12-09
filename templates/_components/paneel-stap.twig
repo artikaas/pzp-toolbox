@@ -1,9 +1,10 @@
-{#- Paneel bij een stap (Lees meer en de gereedschapskist): tabbladen Informatie en Hulpmiddelen. -#}
+{#- Paneel bij een stap: tabbladen Informatie, Hulpmiddelen en (als er video's zijn) Video's. -#}
 {%- import '_components/macros' as m -%}
 {%- set rollen = stap.rollen.all() -%}
 {%- set werkwijzen = stap.werkwijzen.all() -%}
 {%- set groepenHulp = stap.hulpmiddelgroepen.all() -%}
 {%- set controlelijsten = stap.controlelijsten.all() -%}
+{%- set videogroepen = (stap.videogroepen ?? null) ? stap.videogroepen.all() : [] -%}
 <dialog class="paneel translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="meer-{{ nummer }}" aria-labelledby="meer-{{ nummer }}-titel">
   <div class="paneel__kop">
     <div class="paneel__titelregel">
@@ -15,9 +16,11 @@
     </div>
     <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
     <div class="stappenbalk" role="tablist" aria-label="Onderdelen van stap {{ nummer }}">
-      {%- for tab in [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten')]] %}
+      {%- set tabs = [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en documenten')]] %}
+      {%- if videogroepen|length %}{% set tabs = tabs|merge([['videos', ((labels.tabVideos ?? null) ?: 'Video\'s')]]) %}{% endif %}
+      {%- for tab in tabs %}
       <button type="button" role="tab" class="stappenbalk__knop transition-colors duration-300 ease-zacht" id="meer-{{ nummer }}-tab-{{ tab[0] }}" aria-controls="meer-{{ nummer }}-{{ tab[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}" data-tab="{{ tab[0] }}">
-        {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
+        {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% elseif tab[0] == 'videos' %}{% include '_components/icons/play' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
       {%- endfor %}
     </div>
   </div>
@@ -58,5 +61,17 @@
       {%- if not groepenHulp|length and not controlelijsten|length %}<p class="paneel__leeg">{{ ((labels.leegTekst ?? null) ?: 'Nog niet toegevoegd.') }}</p>{% endif %}
       {%- for lijst in controlelijsten %}{% include '_components/checklist' with { c: lijst, nummer: nummer ~ '-' ~ loop.index } %}{% endfor %}
     </section>
+    {%- if videogroepen|length %}
+    <section class="paneel__tab paneel__tab--breed transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-videos" aria-labelledby="meer-{{ nummer }}-tab-videos" tabindex="0" hidden>
+      <h3 class="sr-only">{{ ((labels.tabVideos ?? null) ?: 'Video\'s') }}</h3>
+      {%- for groep in videogroepen %}
+        {%- set videos = groep.videos.all() %}
+        {%- if videos|length %}
+        <h4>{{ groep.title }}</h4>
+        <ul class="videolijst">{% for v in videos %}{% include '_components/videokaart' with { v: v } only %}{% endfor %}</ul>
+        {%- endif %}
+      {%- endfor %}
+    </section>
+    {%- endif %}
   </div>
 </dialog>

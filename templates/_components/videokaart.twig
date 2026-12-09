@@ -1,0 +1,26 @@
+{#-
+  Videokaart: voorbeeldbeeld en titel. Een klik opent de speler (src/js/modules/videos.js); pas dan laadt
+  YouTube (youtube-nocookie.com) of Vimeo (dnt=1). Tot die klik geen verbinding met de videodienst, op het beeld na.
+  Verwacht: v (video-entry met title, videoLink, videoBeeld).
+-#}
+{%- set info = video((v.videoLink.url ?? null) ?: '') -%}
+{%- set eigen = (v.videoBeeld ?? null) ? v.videoBeeld.one() : null -%}
+{%- set beeld = eigen ? eigen.url : (info ? info.beeld : null) -%}
+<li class="videolijst__item">
+  {%- if info %}
+  <button type="button" class="videokaart group/video" data-video="{{ info.embed }}" data-titel="{{ v.title }}" data-bron="{{ info.naam }}">
+    <span class="videokaart__beeld">
+      {%- if beeld %}<img src="{{ beeld }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+      <span class="videokaart__play transition-transform duration-300 ease-veer group-hover/video:scale-110" aria-hidden="true">{% include '_components/icons/play' with { class: 'size-6' } only %}</span>
+    </span>
+    <span class="videokaart__titel">{{ v.title }}</span>
+    <span class="videokaart__bron"><span class="sr-only">Video afspelen via </span>{{ info.naam }}</span>
+  </button>
+  {%- else %}
+  <div class="videokaart videokaart--leeg">
+    <span class="videokaart__beeld"></span>
+    <span class="videokaart__titel">{{ v.title }}</span>
+    <span class="videokaart__bron">Video volgt</span>
+  </div>
+  {%- endif %}
+</li>

@@ -29,7 +29,7 @@ ckeditor:
     htmlSupport:
       allow:
         - { name: span, classes: [lastig] }
-  css: '.ck-content .lastig { text-decoration: underline wavy #de5981; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }'
+  css: '.ck-content .lastig { text-decoration: underline dotted #de5981; text-decoration-thickness: 2px; text-underline-offset: 4px; }'
 
 volumes:
   beelden: Beelden
@@ -68,6 +68,7 @@ velden:
   tabInformatie:   { soort: tekst, naam: Tabblad Informatie }
   tabHulpmiddelen: { soort: tekst, naam: Tabblad Hulpmiddelen }
   tabWerkwijze:    { soort: tekst, naam: Kop Werkwijze per sector }
+  tabVideos:       { soort: tekst, naam: Tabblad Video's }
   tipsKop:         { soort: tekst, naam: Kop van het tipskader }
   leegTekst:       { soort: tekst, naam: Tekst bij een lege lijst }
   antwoordNee:     { soort: tekst, naam: Antwoord 1 (Nee) }
@@ -86,10 +87,12 @@ velden:
   # Beeld en media
   deelbeeld:       { soort: beeld, naam: Deelbeeld (social), volume: beelden, uitleg: '1200 x 630 px werkt het best.' }
   logo:            { soort: beeld, naam: Logo, volume: media, uitleg: 'Bij voorkeur SVG.' }
+  videoBeeld:      { soort: beeld, naam: Eigen voorbeeldbeeld, volume: beelden, uitleg: 'Optioneel, liefst 16:9. Leeg = het beeld van YouTube of Vimeo.' }
 
   # Links
   hulpmiddelLink:    { soort: link, naam: Link of document, soorten: [url, asset], label: false, uitleg: 'Leeg = Link volgt.' }
   werkwijzeDocument: { soort: link, naam: Werkwijzedocument, soorten: [url, asset], uitleg: 'Staat onder Werkwijze per sector bij elke stap zonder eigen werkwijzen.' }
+  videoLink:         { soort: link, naam: Link naar de video, soorten: [url], label: false, uitleg: 'Link van YouTube of Vimeo, bijv. https://www.youtube.com/watch?v=… of https://vimeo.com/123456789. De video laadt pas na een klik, zonder cookies.' }
 
   # Keuzes en relaties
   kolom:           { soort: keuze, naam: Kolom, opties: { links: Linkerkolom, rechts: Rechterkolom } }
@@ -111,6 +114,8 @@ velden:
   checklist:         { soort: matrix, naam: Checklist (oud), typen: [checklist], max: 1, knop: Checklist toevoegen }
   onderdelen:        { soort: matrix, naam: Onderdelen, typen: [onderdeel], min: 1, knop: Onderdeel toevoegen }
   inhoud:            { soort: matrix, naam: Inhoud, typen: [tussenkop, tekstInhoud], min: 1, knop: Inhoud toevoegen }
+  videogroepen:      { soort: matrix, naam: Video's, typen: [videogroep], knop: Categorie toevoegen, uitleg: "Elke categorie is een kopje met video's eronder. Leeg = geen tabblad Video's." }
+  videos:            { soort: matrix, naam: Video's, typen: [video], min: 1, knop: Video toevoegen }
 
 # ---------------------------------------------------------------------------- Typen
 typen:
@@ -130,6 +135,8 @@ typen:
   tussenkop:       { naam: Tussenkop, icoon: heading, velden: ['title | Tussenkop'] }
   tekstInhoud:     { naam: Tekst, icoon: paragraph, velden: ['tekst! | Tekst, lijst of tabel'] }
   onderdeel:       { naam: Onderdeel, icoon: book-open, velden: ['title | Titel van het onderdeel', inhoud!] }
+  video:           { naam: Video, icoon: video, velden: ['title | Titel onder het voorbeeld', 'videoLink! | Link naar de video', videoBeeld] }
+  videogroep:      { naam: Categorie video's, icoon: folder, velden: ['title | Categorie', videos!] }
 
   stap:
     naam: Stap
@@ -139,6 +146,7 @@ typen:
       Op de pagina: [groepen!, tips, toolboxVraag]
       'Paneel: Informatie': [doel!, werkwijzen, achtergrond, rolverdeling]
       'Paneel: Hulpmiddelen': [hulpmiddelgroepen, controlelijsten]
+      "Paneel: Video's": [videogroepen]
 
   toolbox:
     naam: Toolbox
@@ -181,7 +189,7 @@ globals:
     naam: Labels
     tabs:
       Knoppen: [bekijkTools, bandVraag, bandTekst, menuLabel, voordatLabel, uitlegLabel, leesMeer, toolboxLabel]
-      Panelen: [tabInformatie, tabHulpmiddelen, tabWerkwijze, tipsKop, leegTekst]
+      Panelen: [tabInformatie, tabHulpmiddelen, tabVideos, tabWerkwijze, tipsKop, leegTekst]
       Controlelijst: [antwoordNee, antwoordTwijfel, antwoordJa]
   footer:
     naam: Footer

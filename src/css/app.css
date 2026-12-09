@@ -162,13 +162,13 @@ a { color: inherit; }
 .skiplink:focus { top: 1rem; }
 .accent { color: var(--zzsd-roze); }
 
-/* Nav */
-.nav { background: var(--zzsd-aubergine); padding: 10px 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+/* Nav (Figma V0.5: witte balk) */
+.nav { background: var(--zzsd-wit); padding: 10px 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: flex-start; transform: var(--schuin); text-decoration: none; margin: 4px 0 10px; }
 .logo span { font-family: var(--font-display); font-size: 32px; line-height: 1; text-transform: uppercase; padding: 9px 11px; border-radius: 4px; }
-.logo__boven { background: var(--zzsd-wit); color: var(--zzsd-aubergine); }
+.logo__boven { background: var(--zzsd-aubergine); color: var(--zzsd-wit); }
 .logo__onder { background: var(--zzsd-roze); color: var(--zzsd-wit); margin-top: 14px; }
-.menuknop { display: inline-flex; align-items: center; gap: 12px; height: 45px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--zzsd-oranje); color: var(--zzsd-aubergine); font: 600 18px var(--font-body); cursor: pointer; }
+.menuknop { display: inline-flex; align-items: center; gap: 10px; height: 45px; padding: 0 24px 0 18px; border: 0; border-radius: 6px; background: var(--zzsd-oranje); color: var(--zzsd-aubergine); font: 600 18px var(--font-body); cursor: pointer; }
 .menuknop:hover { background: #ffc97f; }
 
 /* Tag (01) */
@@ -287,9 +287,11 @@ a { color: inherit; }
 .stapband__tekst { padding: 20px 0; }
 
 /* Begrippen: tooltip bij afkortingen */
-/* Lastig woord met uitleg (begrippen.js): kringellijn in de accentkleur, tooltip bij aanwijzen, focus of tikken */
-.begrip { position: relative; text-decoration: underline wavy var(--zzsd-roze); text-decoration-thickness: 1.5px; text-decoration-skip-ink: none; text-underline-offset: 4px; cursor: help; border-radius: 2px; }
-.begrip__uitleg { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5; width: max-content; max-width: 260px; padding: 8px 12px; border-radius: 6px; background: var(--zzsd-aubergine); color: var(--zzsd-wit); font: 400 15px/1.35 var(--font-body); text-align: left; translate: -50% 0; pointer-events: none; display: none; }
+/* Lastig woord met uitleg (begrippen.js): stippellijn in de accentkleur, tooltip rechtsonder bij aanwijzen, focus of tikken */
+.begrip { position: relative; text-decoration: underline dotted var(--zzsd-roze); text-decoration-thickness: 2px; text-decoration-skip-ink: none; text-underline-offset: 4px; cursor: help; border-radius: 2px; }
+.begrip__uitleg { position: absolute; left: 50%; top: calc(100% + 6px); z-index: 5; width: max-content; max-width: 260px; padding: 8px 12px; border-radius: 6px; background: var(--zzsd-aubergine); color: var(--zzsd-wit); font: 400 15px/1.35 var(--font-body); text-align: left; pointer-events: none; display: none; }
+/* Te weinig ruimte rechts: de tooltip klapt naar links (begrippen.js zet de klasse) */
+.begrip--links .begrip__uitleg { left: auto; right: 50%; }
 .begrip:hover .begrip__uitleg, .begrip:focus-visible .begrip__uitleg, .begrip.is-open .begrip__uitleg { display: block; opacity: 1; transition: opacity .2s; }
 @starting-style { .begrip:hover .begrip__uitleg, .begrip:focus-visible .begrip__uitleg, .begrip.is-open .begrip__uitleg { opacity: 0; } }
 .linkrij__rollen { flex: none; display: inline-flex; gap: 2px; }
@@ -325,6 +327,26 @@ a { color: inherit; }
 .paneel__tab--breed h4 { font-size: 18px; font-weight: 600; margin: 32px 0 10px; }
 .paneel__tab--breed h4:first-of-type { margin-top: 0; }
 .paneel__tab--breed .checklist { max-width: 900px; }
+.videolijst { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.videokaart { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 1px solid var(--zzsd-zalm); border-radius: 9px; overflow: hidden; background: var(--zzsd-wit); color: var(--zzsd-aubergine); text-align: left; font: inherit; cursor: pointer; transition: translate .3s var(--ease-veer), box-shadow .3s var(--ease-veer), border-color .3s; }
+.videokaart:hover, .videokaart:focus-visible { translate: 0 -6px; border-color: var(--zzsd-roze); box-shadow: 0 6px 0 -1px rgb(111 13 59 / .12), 0 8px 10px -6px rgb(111 13 59 / .4); }
+.videokaart__beeld { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--zzsd-off-white); }
+.videokaart__beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.videokaart__play { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--zzsd-oranje); color: var(--zzsd-aubergine); box-shadow: 0 6px 16px -6px rgb(0 0 0 / .4); }
+.videokaart__play svg { margin-left: 3px; }
+.videokaart__titel { padding: 14px 16px 4px; font-weight: 600; font-size: 17px; line-height: 23px; }
+.videokaart__bron { padding: 0 16px 14px; margin-top: auto; font-size: 14px; opacity: .75; }
+.videokaart--leeg { cursor: default; border-style: dashed; }
+.videokaart--leeg:hover { translate: none; box-shadow: none; border-color: var(--zzsd-zalm); }
+.videospeler { width: min(1100px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--zzsd-aubergine); color: var(--zzsd-wit); }
+.videospeler::backdrop { background: rgb(40 4 21 / .8); }
+.videospeler[open] { animation: video-in .35s var(--ease-veer); }
+@keyframes video-in { from { opacity: 0; scale: .96; } }
+.videospeler__kop { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 24px; }
+.videospeler__titel { margin: 0; font-weight: 600; font-size: 18px; line-height: 24px; }
+.videospeler__beeld { aspect-ratio: 16 / 9; background: #000; }
+.videospeler__beeld iframe { display: block; width: 100%; height: 100%; border: 0; }
+.videospeler__bron { margin: 0; padding: 10px 24px 14px; font-size: 13px; opacity: .7; }
 /* Geen scrollen op de achtergrond zolang er een paneel open is; de ruimte voor de scrollbalk blijft staan. */
 html { scrollbar-gutter: stable; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -455,5 +477,8 @@ a.linkrij:hover { background: var(--zzsd-off-white); }
   .linkrij { flex-wrap: wrap; gap: 8px 12px; }
   .footer__vlak { padding: 64px 20px 40px; gap: 56px; border-radius: 24px 24px 0 0; }
   .begrip__uitleg { max-width: 220px; }
+  .videolijst { grid-template-columns: minmax(0, 1fr); }
+  .videospeler { width: calc(100vw - 24px); }
+  .videospeler__kop { padding: 10px 10px 10px 16px; }
 }
 }

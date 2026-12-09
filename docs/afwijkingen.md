@@ -27,3 +27,5 @@ Alles waarin dit project afwijkt van De Bron (Artica website-starter). Starterve
 | 2026-12-08 | Templates | Standaardteksten uit Figma als terugval voor lege labels en toolbox-velden (`(veld ?? null) ?: 'tekst'`) | ja | voorgesteld |
 | 2026-12-08 | Console | `site/setup/bestanden`: alleen assets en hun bestanden terugzetten, zonder entries of globals te overschrijven | ja | voorgesteld |
 | 2026-12-09 | CKEditor | Stijl 'Lastig woord' (span.lastig) met tooltip uit Begrippen; Schema vult een bestaande CKEditor-config aan | ja | voorgesteld |
+| 2026-12-09 | Component | Video's per stap: kaart met voorbeeldbeeld, speler pas na klik (youtube-nocookie / Vimeo dnt=1), Twig-functie video() met Vimeo-oEmbed in de cache | ja | voorgesteld |
+| 2026-12-09 | Navbar | Witte navbar volgens Figma V0.5 in plaats van aubergine | nee | nee |

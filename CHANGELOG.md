@@ -1,5 +1,13 @@
 # Changelog pzp-toolbox
 
+## V0.18 (navbar, tooltip, video's)
+- Navbar volgens Figma V0.5: witte balk, PZP in aubergine, toolbox in roze, menuknop met het icoon voor de tekst.
+- Lastig woord: stippellijn in plaats van kringellijn; de tooltip staat rechtsonder het woord (klapt naar links als er rechts geen ruimte is). Ook in de editor een stippellijn.
+- Video's: nieuw tabblad Video's in het paneel van een stap, naast Hulpmiddelen. Per stap categorieën met video's (titel, YouTube- of Vimeo-link, optioneel eigen voorbeeldbeeld). Het tabblad verschijnt alleen als er video's zijn.
+  - Geen cookies tot de klik: de kaart toont alleen het voorbeeldbeeld (i.ytimg.com of i.vimeocdn.com). Pas bij een klik laadt de speler, via youtube-nocookie.com of Vimeo met dnt=1, in een eigen venster boven het paneel. Sluiten met Terug, Esc of naast de speler; de video stopt dan.
+  - Vimeo-voorbeeldbeelden haalt Craft één keer op via oEmbed en bewaart ze 30 dagen (Twig-functie `video()`).
+- Nieuw in het contentmodel (alleen toevoegingen): velden videogroepen, videos, videoLink, videoBeeld, tabVideos; typen Video en Categorie video's; tab "Paneel: Video's" op de stap. Draai `ddev craft site/setup/schema`; bestaande inhoud blijft staan.
+
 ## V0.17 (feedback projectcoördinator)
 - Kop in het wiel: 'Tijdig spreken over *wensen, waarden en behoeften*' (seed en standaardtekst).
 - Panelen sluiten met een knop 'Terug' in plaats van een kruisje.

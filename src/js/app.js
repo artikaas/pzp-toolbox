@@ -9,6 +9,7 @@ import { initChecklist } from './modules/checklist.js';
 import { initNavbar } from './modules/navbar.js';
 import { initBegrippen } from './modules/begrippen.js';
 import { initStappen } from './modules/stappen.js';
+import { initVideos } from './modules/videos.js';
 
 document.documentElement.classList.add('js');
 
@@ -21,4 +22,5 @@ ready(() => {
   initChecklist();
   initBegrippen();
   initStappen();
+  initVideos();
 });
