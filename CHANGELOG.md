@@ -1,5 +1,8 @@
 # Changelog pzp-toolbox
 
+## V1.0.5 (kleine server)
+- `inrichten.sh` zet 2 GB swap aan op servers met minder dan ~3,5 GB geheugen, zodat npm, Vite en MySQL niet vastlopen.
+
 ## V1.0.4 (zonder domein)
 - `inrichten.sh` werkt ook met een IP-adres als DOMEIN: site op http, zonder certificaat. Later opnieuw draaien met het domein zet Nginx, PRIMARY_SITE_URL en het certificaat goed; de rest blijft staan.
 

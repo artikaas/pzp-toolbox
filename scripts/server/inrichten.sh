@@ -43,6 +43,22 @@ DB_WACHTWOORD="${DB_WACHTWOORD:-$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' |
 
 stap() { echo; echo "== $*"; }
 
+stap "Swap (kleine servers)"
+# Met minder dan ~3,5 GB geheugen kan het bouwen (npm, Vite) of MySQL vastlopen: 2 GB swap als buffer.
+GEHEUGEN_MB=$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 ))
+if [ "${GEHEUGEN_MB}" -lt 3500 ] && ! swapon --show | grep -q .; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile >/dev/null
+  swapon /swapfile
+  grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -q -w vm.swappiness=10
+  echo 'vm.swappiness=10' > /etc/sysctl.d/90-pzp-swap.conf
+  echo "${GEHEUGEN_MB} MB geheugen: 2 GB swap aangemaakt."
+else
+  echo "${GEHEUGEN_MB} MB geheugen: geen extra swap nodig."
+fi
+
 stap "Pakketten"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q

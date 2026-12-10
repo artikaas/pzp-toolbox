@@ -33,7 +33,7 @@ Alles staat in `scripts/server/`:
 3. Kies **Add server**:
    - **Locatie:** Duitsland of Finland (EU).
    - **Image:** Ubuntu 24.04.
-   - **Type:** een klein shared-vCPU-type met 2 vCPU en 4 GB geheugen is ruim genoeg. Check de actuele typen en prijzen bij het aanmaken.
+   - **Type:** een klein shared-vCPU-type met 2 vCPU en 4 GB geheugen is ruim genoeg. Check de actuele typen en prijzen bij het aanmaken. Met minder geheugen (bijvoorbeeld 1 of 2 GB) werkt het ook, maar langzamer bij een deploy; `inrichten.sh` zet dan 2 GB swap aan. Opschalen kan later via **Rescale** in de Cloud Console.
    - **Networking:** IPv4 en IPv6.
    - **SSH key:** die van stap 2. **Backups:** aan.
    - **Cloud config:** mag leeg blijven, want `inrichten.sh` richt alles in. Wil je dat de server vanaf de eerste minuut bijgewerkt en dicht is, plak dan de inhoud van `scripts/server/cloud-config.yaml` in dit veld.
