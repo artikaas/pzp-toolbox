@@ -23,6 +23,7 @@ Alles staat in `scripts/server/`:
 | `php-fpm-pzp.conf`, `php-pzp.ini` | PHP-FPM-pool en PHP-instellingen |
 | `craft-queue.service` | systemd-dienst voor de wachtrij |
 | `backup.sh` | Nachtelijke back-up |
+| `cloud-config.yaml` | Optioneel, voor het veld Cloud config bij het aanmaken: updates en firewall vanaf de eerste minuut |
 | `controle-uitgaand.sh` | Controleert updates, GitHub, Let's Encrypt, mail en het certificaat. Draait ook na elke deploy |
 
 ## 1. Server aanmaken (Hetzner Cloud Console)
@@ -35,6 +36,7 @@ Alles staat in `scripts/server/`:
    - **Type:** een klein shared-vCPU-type met 2 vCPU en 4 GB geheugen is ruim genoeg. Check de actuele typen en prijzen bij het aanmaken.
    - **Networking:** IPv4 en IPv6.
    - **SSH key:** die van stap 2. **Backups:** aan.
+   - **Cloud config:** mag leeg blijven, want `inrichten.sh` richt alles in. Wil je dat de server vanaf de eerste minuut bijgewerkt en dicht is, plak dan de inhoud van `scripts/server/cloud-config.yaml` in dit veld.
 4. Maak de **Hetzner Cloud Firewall** aan en koppel hem aan de server, precies zoals in [Firewall > Laag 1](#laag-1-hetzner-cloud-firewall-cloud-console).
 5. Zet bij je DNS-beheerder een **A-record**, en een **AAAA-record** voor IPv6, van het domein naar het IP van de server. Doe dit vóór stap 3, anders kan het SSL-certificaat niet worden aangevraagd.
 

@@ -1,0 +1,17 @@
+#cloud-config
+# Optioneel: plak dit bij het aanmaken van de server in het veld "Cloud config" (Hetzner Cloud Console).
+# Zorgt dat de server vanaf de eerste minuut is bijgewerkt en dicht staat, nog voordat je inrichten.sh draait.
+# inrichten.sh doet daarna de rest en zet dezelfde regels nog een keer (dat kan geen kwaad).
+package_update: true
+package_upgrade: true
+packages:
+  - ufw
+  - fail2ban
+ssh_pwauth: false
+runcmd:
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw limit 22/tcp
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
