@@ -1,0 +1,320 @@
+fieldLayouts:
+  39b1ab26-3e01-4800-8306-adac71e5e1fe:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: da4be50b-d5ae-4199-8755-81242c00586c # Knop Lees meer (niet meer in gebruik sinds V0.14)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 19d5cf6b-b58e-4a0c-bc37-54212384c559
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5892ec2c-c4fa-405b-94f9-80fcb778fdba # Label bij de gereedschapskist (niet meer in gebruik sinds V0.14)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 73f11999-d007-40f3-8c64-4de6eda52f54
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 34ad0b35-be25-4268-9b7e-6f0524b508d6 # Menuknop
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3b3d6d09-72ee-4f85-b1b7-6d993319184b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b0fa9677-d0aa-4477-b72a-bea43450c104 # Label bij de ster
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3113e9e0-ca11-4470-b08e-54cf4380c6be
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7f4fd1ff-a314-443b-93d7-55f8a1b1a577 # Label van de uitlegknop (voor schermlezers)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7364355f-089b-4a1a-b5ec-b488d1cad97b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 082265cf-9241-4b1a-923d-2b044809f252 # Tekst bij de gereedschapskist in het wiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 32b586fe-8698-4e44-a702-b87946f8c8e1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f3614a18-c541-478e-a1b6-44e6341c49d7 # Begin van de vraag in de toolboxbalk
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9b57a01e-8564-4a7f-ab22-8c3bf3eb59f4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 89938047-b36e-4c11-a5c5-bae70d43453a # Tekst na de vraag in de toolboxbalk
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 99ce60c0-ba43-4dae-8afb-3f4a24efca1a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Knoppen
+        uid: 3e01dcc2-c60f-4b56-ae4f-7de431d84545
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f0b72fcb-d7c6-4cfd-8e09-d379f7dbc73b # Tabblad Informatie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2e06d075-50a4-4e63-9ac9-b751b7aea757
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c8918575-4412-4952-b66f-4303fe681cd2 # Tabblad Hulpmiddelen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 505150c3-d1a0-4e18-a6f7-03139a809944
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3e88b69a-df90-46ec-965f-6d7011fd2d0d # Tabblad Video's
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ed4e5b36-cabd-4a2d-95c4-73ba9052b805
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2a8392db-0c3d-4e18-8faa-7dbbcde5f6ce # Kop Werkwijze per sector
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8100cac3-e7a2-4c23-8083-ae650b9b8911
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9636ad7f-bf1d-445d-a40d-3cb4de5b140e # Kop van het tipskader
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 86b88671-0ce7-4118-8004-4e9aa1444154
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ef82a07b-c99c-4a60-a9b0-378ca7bf9b8e # Tekst bij een lege lijst
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 448e8762-2cb1-49d3-b9ab-fdc80d07192d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Panelen
+        uid: 0629fe98-7a0d-4535-9d12-4aa29cd3c25e
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce132e68-900c-464a-8aa9-e4b2a43e0219 # Antwoord 1 (Nee)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 17841cf5-bd41-4750-ab89-1cd03ab2265b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fff35a9e-56fe-4fdf-9260-67cd67df6655 # Antwoord 2 (Twijfel)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 755c1192-dbaa-491f-b2df-13f9470c515f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b3983163-f6a7-4aef-9d5b-05107af697f2 # Antwoord 3 (Ja)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 11c00c24-74b2-440a-bf93-e42efde3baf6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Checklist
+        uid: 787e667f-8e28-4a21-a728-7af941425bd6
+        userCondition: null
+      -
+        elementCondition: null
+        name: Controlelijst
+        uid: e715445d-3fdf-4656-adf4-d0081d644487
+        userCondition: null
+    thumbFieldKey: null
+handle: labels
+name: Labels
+sortOrder: 3

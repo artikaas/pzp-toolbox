@@ -1,0 +1,88 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  e251957e-1c27-478a-b04a-3bfd22992280:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: Kop
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 907f67e4-1f34-4d95-a1ba-6cd3987a7d27
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e09507ad-6840-4fd5-bb06-efee6a09a1af # Tekst
+            handle: null
+            instructions: null
+            label: 'Tekst of lijst'
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ec3e1140-8c25-44b9-a497-db35a4d1329b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8edfd0eb-a91c-4564-bb73-940a1d6f65db # Kolom
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ddf45f85-73e4-4299-8c5d-f970470d70d6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: a68cb86c-dbf0-4972-80fe-b259990f6d23
+        userCondition: null
+    thumbFieldKey: null
+handle: groep
+hasTitleField: true
+icon: list
+name: Groep
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

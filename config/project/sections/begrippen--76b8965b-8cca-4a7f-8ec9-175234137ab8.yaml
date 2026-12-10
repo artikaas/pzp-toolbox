@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 01c1eb0b-8d4f-476d-9ac1-6d977dd03aab # Begrip
+handle: begrippen
+maxAuthors: 1
+minAuthors: 1
+name: Begrippen
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  6d8090cc-0963-4d34-b979-015c547d91fd: # PZP Toolbox Twente
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: channel

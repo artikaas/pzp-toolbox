@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: toolboxVraag
+instructions: 'Bijv. Meer leren over signaleren en markeren? Leeg = Meer leren over + de titel.'
+name: 'Vraag in de toolboxbalk'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

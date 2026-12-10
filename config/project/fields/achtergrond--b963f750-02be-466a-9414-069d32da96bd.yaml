@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: achtergrond
+instructions: null
+name: Achtergrond
+searchable: false
+settings:
+  createButtonLabel: 'Kopje toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - f903f785-f9d7-470f-9eab-bf40a6a48dc2 # Groep
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

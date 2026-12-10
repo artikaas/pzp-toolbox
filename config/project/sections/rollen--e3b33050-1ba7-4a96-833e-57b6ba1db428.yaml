@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: bfb68f85-a6e9-4293-b731-5165a477b7e0 # Rol
+handle: rollen
+maxAuthors: 1
+minAuthors: 1
+name: Rollen
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  6d8090cc-0963-4d34-b979-015c547d91fd: # PZP Toolbox Twente
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: channel

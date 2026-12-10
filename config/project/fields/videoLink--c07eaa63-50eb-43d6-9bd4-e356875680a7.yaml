@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: videoLink
+instructions: 'Link van YouTube of Vimeo, bijv. https://www.youtube.com/watch?v=… of https://vimeo.com/123456789. De video laadt pas na een klik, zonder cookies.'
+name: 'Link naar de video'
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: false
+  typeSettings:
+    __assoc__:
+      -
+        - url
+        -
+          __assoc__:
+            -
+              - allowRootRelativeUrls
+              - true
+            -
+              - allowAnchors
+              - true
+  types:
+    - url
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link
+warning: null

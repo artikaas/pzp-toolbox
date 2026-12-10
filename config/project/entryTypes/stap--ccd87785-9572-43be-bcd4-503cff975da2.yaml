@@ -1,0 +1,299 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  0893d14c-b4ba-41da-aba9-d047d7269266:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: Titel
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 1c6e64d0-97bd-4d2e-9c42-3d3863c68239
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3406f4ba-f80f-4f23-9b51-2acd6907588e # Korte titel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e5d3d682-2e0c-4df1-a2d2-52691644c170
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fbb620fe-c1eb-4d90-8e91-c89edac33510 # Rollen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1248e092-fd60-4700-a64d-478998c04d66
+            userCondition: null
+            warning: null
+            width: 100
+        name: Wiel
+        uid: 63cdaa51-d14b-4413-b193-12777ff13ffc
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ccb29-e1ed-4828-8669-ae8701929b64 # Inhoud op de pagina
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3e1d984f-0db3-4c11-a9d3-f9d301132d96
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 613ebbd9-4f9a-416c-8027-a10009c6041d # Tips
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c0e2233-5456-4d55-be6f-f63db9a8014e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5a20198d-ea44-4c47-8a92-1772d1db715f # Vraag in de toolboxbalk
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 514e6ed3-75ce-40f0-b127-a5396ee11c47
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Op de pagina'
+        uid: 23a09567-ff13-40e0-a24d-d34892267b6e
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f84d96c0-e1f3-43c0-aa0f-1131696ef526 # Doel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c5635ecd-72a3-4829-ae82-8e5e6d6028ba
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0c29634b-4515-4f17-9c6a-9c9b3bd250bc # Werkwijze per sector
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 41322a31-963a-4204-94eb-fdf3f4227116
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b963f750-02be-466a-9414-069d32da96bd # Achtergrond
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bf0d157a-5083-4d5a-afe7-211e4945e3bf
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9c41054c-3447-4550-933d-980cceb71bc5 # Rolverdeling
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5df5fe62-d751-41a5-98f5-3a4e0e575657
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Paneel: Informatie'
+        uid: 484158de-762f-41cf-a8c8-ad5fd93ebf4a
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ddc673f1-7f56-4fa0-9f57-811d265e1980 # Hulpmiddelen en documenten
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bca41301-2ed2-488c-997c-0cb4ef3f7149
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 648ba0bc-86cb-4da7-a1e2-63bba0acfdd0 # Controlelijsten
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6002d192-7fd5-4ab6-9b94-6e384bc0f66f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5f4d98a7-eccd-48fd-9ee4-977a5c749c7b # Checklist (oud)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d7c7c818-58e5-4a7b-b1d1-5a28ef1ed8f8
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Paneel: Hulpmiddelen'
+        uid: 1394e33a-d45b-4e3b-b1b8-f05362a86b0c
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5aec30f7-56af-4372-8552-713a5b10b7c8 # Video's
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c066633c-06e2-4113-8ba6-c6702d280c59
+            userCondition: null
+            warning: null
+            width: 100
+        name: "Paneel: Video's"
+        uid: 68d1d6bb-289b-4586-9cfc-a2e131c714cb
+        userCondition: null
+    thumbFieldKey: null
+handle: stap
+hasTitleField: true
+icon: shoe-prints
+name: Stap
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

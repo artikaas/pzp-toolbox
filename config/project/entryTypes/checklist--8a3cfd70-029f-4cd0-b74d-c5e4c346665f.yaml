@@ -1,0 +1,156 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  bf6bf4a8-eeb1-4790-a78e-e0cc139dcbe0:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: Titel
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 07ccad14-7993-4acd-9e4a-f2d4f848c593
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0db04762-5ba1-4523-806f-ef9ddf71e907 # Instructie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a9964e25-5ead-47fc-82ae-82d45c4b3293
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c930efe5-04d3-49e0-bd6a-7240c721d793 # Signalen
+            handle: null
+            instructions: null
+            label: Signalen
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 639230e9-3e78-4b40-bd0c-c9d136c2cefb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 833e2611-aa6d-43ef-a2da-54571a557ec9 # Conclusie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c4df7712-2a03-4bb5-8cd8-4132425c8fb8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 818ecd97-7674-480b-9621-1c443e825860 # Kop boven de uitkomst
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9c8f0c09-4001-43b5-a9e8-b50cf4b1ed28
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 67b64160-fc29-44c4-833f-2cc067aa2c23 # Uitkomst bij alle vragen Nee
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3b42041d-eab0-4b07-9c47-c04b01d377ce
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a014096f-05ad-4e64-94c5-0860cd3e5e5e # Uitkomst bij Twijfel of Ja
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a3c6c4f6-ce0d-4171-bd85-8dc66d52e67d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 487d7e4e-5a08-4adb-a086-cdab5cdeaf6b
+        userCondition: null
+    thumbFieldKey: null
+handle: checklist
+hasTitleField: true
+icon: list-check
+name: Checklist
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

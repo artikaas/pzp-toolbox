@@ -1,0 +1,122 @@
+fieldLayouts:
+  32cb24cb-dc79-47c9-a792-92ca7298960c:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 815765a0-7582-41c7-85e0-587966408070 # Naam, deel 1 (wit)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 433391b7-a6c3-4f4e-a2ea-9985218abf49
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b5a67a2d-41e6-48e7-b3f5-6eedd85a7f5c # Naam, deel 2 (roze)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c2737b2b-933f-41f9-aa53-dd2bca7543f7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 891a8e3d-2c2e-4b12-b0bd-740785ab3f8b # Kop
+            handle: null
+            instructions: null
+            label: 'Kop in het wiel'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ebb15119-6f55-4826-a5b4-8ca0a02a06c1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d21868a2-b709-47a9-a2cf-392e3edee32b # Ondertitel in het wiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0b249dc7-d6d2-4bee-83b6-4ca2e6375741
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Naam en wiel'
+        uid: 94820c56-4030-473b-8f4f-4288be507ebb
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7653b26e-cfad-4f79-b9c3-5870a588edf3 # Bovenregel in de panelen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c194b52-2901-4ec8-94bb-4d1a504a99a7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: cfcc0da6-4dd1-4e00-a681-458d68cdbfce # Werkwijzedocument
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c08d3127-6091-43ab-be9f-7cdaac681e3d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Panelen
+        uid: ec5d4319-a374-429d-86fd-f88aa9a6cb71
+        userCondition: null
+    thumbFieldKey: null
+handle: toolboxAlgemeen
+name: Toolbox
+sortOrder: 2

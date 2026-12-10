@@ -1,0 +1,33 @@
+columnSuffix: null
+handle: inhoud
+instructions: null
+name: Inhoud
+searchable: false
+settings:
+  createButtonLabel: 'Inhoud toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - d4609688-0309-49a8-844e-9d70e4246892 # Tussenkop
+    -
+      __assoc__:
+        -
+          - uid
+          - 43c5be3b-4e0a-4c24-b76f-3b31dab50060 # Tekst
+  includeTableView: false
+  maxEntries: null
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

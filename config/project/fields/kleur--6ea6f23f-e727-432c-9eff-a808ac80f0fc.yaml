@@ -1,0 +1,46 @@
+columnSuffix: null
+handle: kleur
+instructions: null
+name: 'Kleur van het poppetje'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Aubergine
+        -
+          - value
+          - aubergine
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - Roze
+        -
+          - value
+          - roze
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - default
+          - false
+        -
+          - label
+          - Oranje
+        -
+          - value
+          - oranje
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

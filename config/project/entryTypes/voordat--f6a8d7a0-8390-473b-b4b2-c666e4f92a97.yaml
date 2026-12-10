@@ -1,0 +1,128 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  416f4aba-184d-41e4-908b-0fd37951df87:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: 'Titel van het paneel'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 6894691d-5e14-4748-b8c4-47654dec6245
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e01d9eab-acaa-4c69-926a-f54a802018eb # Intro
+            handle: null
+            instructions: null
+            label: Ondertitel
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0264ad8f-fe43-4174-ab7b-58a2cd577292
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9e5dbcd3-7135-4476-a7eb-c7b4729fdb06 # Onderdelen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 111f8e27-1815-4154-a136-c4eec53591e6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: d8d5c2a2-6cca-4bda-903b-888cc1e4d85d
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 891a8e3d-2c2e-4b12-b0bd-740785ab3f8b # Kop
+            handle: null
+            instructions: null
+            label: Kop
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0578aba8-b7c6-4790-a884-1ad5a470ca5a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e09507ad-6840-4fd5-bb06-efee6a09a1af # Tekst
+            handle: null
+            instructions: null
+            label: Referenties
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fe228652-2e4c-4a39-939d-d6fcd4c9f76a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Referenties
+        uid: a972176e-6097-48c3-aebf-c52cd259afa3
+        userCondition: null
+    thumbFieldKey: null
+handle: voordat
+hasTitleField: true
+icon: circle-exclamation
+name: 'Voordat je begint'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

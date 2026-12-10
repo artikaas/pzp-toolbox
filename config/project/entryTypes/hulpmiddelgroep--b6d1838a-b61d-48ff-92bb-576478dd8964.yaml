@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  70434879-0303-4c85-83a2-6f86edbf4699:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 891a8e3d-2c2e-4b12-b0bd-740785ab3f8b # Kop
+            handle: null
+            instructions: null
+            label: 'Kop (mag leeg)'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 189f82c7-9dcc-4295-8d06-29d48c60e82b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 57f79e19-f46e-4c2e-bc2e-5bb8e8452379 # Hulpmiddelen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b8d8b55f-8def-4659-b169-ada05dd553df
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 52301d59-e49a-4250-bdd0-ffeaf117c6ae
+        userCondition: null
+    thumbFieldKey: null
+handle: hulpmiddelgroep
+hasTitleField: false
+icon: folder
+name: 'Groep hulpmiddelen'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{type.name}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

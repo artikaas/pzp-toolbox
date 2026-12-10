@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: onderdelen
+instructions: null
+name: Onderdelen
+searchable: false
+settings:
+  createButtonLabel: 'Onderdeel toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 44e154e3-c5aa-4968-ba6f-8db18211c84e # Onderdeel
+  includeTableView: false
+  maxEntries: null
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

@@ -1,0 +1,43 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  03396823-3707-4255-8662-dc7983f650c1:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e09507ad-6840-4fd5-bb06-efee6a09a1af # Tekst
+            handle: null
+            instructions: null
+            label: 'Tekst, lijst of tabel'
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5482da81-35a0-4486-883c-22a04488e000
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: b71c2d49-0061-4761-bc1f-9ea91c6d2b84
+        userCondition: null
+    thumbFieldKey: null
+handle: tekstInhoud
+hasTitleField: false
+icon: paragraph
+name: Tekst
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{type.name}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

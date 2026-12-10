@@ -1,0 +1,75 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  581c629a-6aaa-4691-8779-bcd1a6cea831:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: 5e61dca6-2a0f-4eaa-92d6-b487ae8547ba
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            attribute: alt
+            class: null
+            cols: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            instructions: 'Beschrijf wat er op het beeld te zien is. Leeg laten bij decoratief beeld.'
+            label: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: true
+            required: false
+            rows: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AltField
+            uid: bb0fad60-7381-4a0f-82da-74689c3ae196
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: d087c8f1-22d4-4411-a953-947161bc8a8e
+        userCondition: null
+    thumbFieldKey: null
+fs: documenten
+handle: documenten
+name: 'Documenten (pdf, Word)'
+propagationMethod: custom
+sortOrder: 3
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: null
+transformSubpath: ''

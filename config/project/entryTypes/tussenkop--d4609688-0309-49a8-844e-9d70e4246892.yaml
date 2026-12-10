@@ -1,0 +1,54 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  615f4615-d097-4dcf-bfe6-4608fa99911b:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: Tussenkop
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 7590e0aa-12ca-4941-846a-f0cc63637dc6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 31c49297-ecff-4a8c-96ce-2493fda202c5
+        userCondition: null
+    thumbFieldKey: null
+handle: tussenkop
+hasTitleField: true
+icon: heading
+name: Tussenkop
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

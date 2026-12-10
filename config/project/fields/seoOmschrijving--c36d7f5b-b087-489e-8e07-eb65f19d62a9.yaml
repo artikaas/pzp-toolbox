@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: seoOmschrijving
+instructions: null
+name: SEO-omschrijving
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 160
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

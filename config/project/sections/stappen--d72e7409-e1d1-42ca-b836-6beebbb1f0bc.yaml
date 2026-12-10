@@ -1,0 +1,24 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: ccd87785-9572-43be-bcd4-503cff975da2 # Stap
+handle: stappen
+maxAuthors: 1
+minAuthors: 1
+name: Stappen
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  6d8090cc-0963-4d34-b979-015c547d91fd: # PZP Toolbox Twente
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+structure:
+  maxLevels: 1
+  uid: 11fa54ff-3986-4c7c-9851-28ddf4f32d77
+type: structure

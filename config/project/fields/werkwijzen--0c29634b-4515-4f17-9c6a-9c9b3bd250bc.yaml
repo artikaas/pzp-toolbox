@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: werkwijzen
+instructions: 'Leeg = het werkwijzedocument uit de global Toolbox.'
+name: 'Werkwijze per sector'
+searchable: false
+settings:
+  createButtonLabel: 'Werkwijze toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 12839479-cd6d-42bd-957b-70058181facc # Hulpmiddel
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

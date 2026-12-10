@@ -1,0 +1,88 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  1583a9f6-3028-42d4-ab62-31e090fa199a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: 'Titel onder het voorbeeld'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: fe1f9a17-723a-488b-8abb-bfed297d9aac
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c07eaa63-50eb-43d6-9bd4-e356875680a7 # Link naar de video
+            handle: null
+            instructions: null
+            label: 'Link naar de video'
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3eeacaa8-1c08-4556-b7b8-a3ccdd2e37a1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7e1147a5-c76e-43d6-9ba8-74c647d27788 # Eigen voorbeeldbeeld
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 499db984-97ca-4daf-80a4-05a2f4791acb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 4d03cf09-26a6-419e-b5ba-d40a3446626f
+        userCondition: null
+    thumbFieldKey: null
+handle: video
+hasTitleField: true
+icon: video
+name: Video
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

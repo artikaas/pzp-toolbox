@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: rolverdeling
+instructions: null
+name: Rolverdeling
+searchable: false
+settings:
+  availableTransforms: '*'
+  availableVolumes: '*'
+  characterLimit: null
+  ckeConfig: 311edffb-8a3b-4b2b-9ad1-9d07e40a473b # Standaard
+  createButtonLabel: null
+  defaultTransform: null
+  expandEntryButtons: false
+  fullGraphqlData: true
+  parseEmbeds: false
+  purifierConfig: null
+  purifyHtml: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  showWordCount: false
+  sourceEditingGroups:
+    - __ADMINS__
+  wordLimit: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\ckeditor\Field
+warning: null

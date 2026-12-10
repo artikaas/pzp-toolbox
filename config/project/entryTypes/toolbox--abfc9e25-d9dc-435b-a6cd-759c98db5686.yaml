@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  ba2bcf25-3b3b-4a22-8cee-63559783ddab:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 4dbc01bc-6f54-4991-8dbd-f50c7efa35cd
+            userCondition: null
+            warning: null
+            width: 100
+        name: Algemeen
+        uid: 8d8bea76-d85e-40f8-a325-748c5cfad411
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 11500c8a-f62c-49cf-9ee9-554f9c821fbb # SEO-titel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9896fc26-ec42-445e-bb33-a5a3a673cdca
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c36d7f5b-b087-489e-8e07-eb65f19d62a9 # SEO-omschrijving
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cc22afd6-bf79-4e36-94e6-6903c60f8592
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 41d24c24-22e3-440c-a5cf-409384877eb4
+        userCondition: null
+    thumbFieldKey: null
+handle: toolbox
+hasTitleField: true
+icon: toolbox
+name: Toolbox
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

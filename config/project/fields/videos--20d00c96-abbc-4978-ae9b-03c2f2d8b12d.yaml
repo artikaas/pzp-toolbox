@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: videos
+instructions: null
+name: "Video's"
+searchable: false
+settings:
+  createButtonLabel: 'Video toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - ce8639f6-eed4-473b-8194-061af6d87cfa # Video
+  includeTableView: false
+  maxEntries: null
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

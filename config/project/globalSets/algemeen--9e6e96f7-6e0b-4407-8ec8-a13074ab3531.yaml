@@ -1,0 +1,65 @@
+fieldLayouts:
+  608f97fd-c0c1-47a8-a0ce-e942d5ffecd5:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ad150b00-001c-4117-aac5-5d4d4e30a172 # Sitetitel (tabblad)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 07eae3f8-85e4-4cfe-9961-ea1558b5c544
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c36d7f5b-b087-489e-8e07-eb65f19d62a9 # SEO-omschrijving
+            handle: null
+            instructions: null
+            label: 'Standaard omschrijving'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 35d608dd-f9f5-4144-b177-e5c75c7a52a6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ee65b3bc-672f-47c0-b51a-76652bf07ba4 # Deelbeeld (social)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 41f2c85e-59f4-4594-b2a4-2680b52dd399
+            userCondition: null
+            warning: null
+            width: 100
+        name: Algemeen
+        uid: f86c588b-b792-4225-9cd2-b42374b5bf7a
+        userCondition: null
+    thumbFieldKey: null
+handle: algemeen
+name: Algemeen
+sortOrder: 1

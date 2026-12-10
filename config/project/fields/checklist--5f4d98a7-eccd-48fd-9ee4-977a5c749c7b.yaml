@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: checklist
+instructions: null
+name: 'Checklist (oud)'
+searchable: false
+settings:
+  createButtonLabel: 'Checklist toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 8a3cfd70-029f-4cd0-b74d-c5e4c346665f # Checklist
+  includeTableView: false
+  maxEntries: 1
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

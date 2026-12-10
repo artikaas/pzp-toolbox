@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: videogroepen
+instructions: "Elke categorie is een kopje met video's eronder. Leeg = geen tabblad Video's."
+name: "Video's"
+searchable: false
+settings:
+  createButtonLabel: 'Categorie toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - a0d10b4e-6c16-4ba4-8d08-07147768510e # Categorie video's
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

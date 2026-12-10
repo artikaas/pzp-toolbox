@@ -1,0 +1,39 @@
+columnSuffix: null
+handle: videoBeeld
+instructions: 'Optioneel, liefst 16:9. Leeg = het beeld van YouTube of Vimeo.'
+name: 'Eigen voorbeeldbeeld'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:abaf9bfc-c953-43da-8e84-4007d1afda51' # Beelden
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: null
+  restrictedLocationSubpath: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:abaf9bfc-c953-43da-8e84-4007d1afda51' # Beelden
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: large
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

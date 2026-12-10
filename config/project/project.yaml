@@ -1,0 +1,141 @@
+dateModified: 1796804014
+email:
+  fromEmail: kbm@artica.nl
+  fromName: 'PZP Toolbox Twente'
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  beelden:
+    hasUrls: true
+    name: Beelden
+    settings:
+      path: '@webroot/uploads/beelden'
+    type: craft\fs\Local
+    url: '@web/uploads/beelden'
+  documenten:
+    hasUrls: true
+    name: 'Documenten (pdf, Word)'
+    settings:
+      path: '@webroot/uploads/documenten'
+    type: craft\fs\Local
+    url: '@web/uploads/documenten'
+  media:
+    hasUrls: true
+    name: "Media (logo's)"
+    settings:
+      path: '@webroot/uploads/media'
+    type: craft\fs\Local
+    url: '@web/uploads/media'
+meta:
+  __names__:
+    0c29634b-4515-4f17-9c6a-9c9b3bd250bc: 'Werkwijze per sector' # Werkwijze per sector
+    0db04762-5ba1-4523-806f-ef9ddf71e907: Instructie # Instructie
+    01c1eb0b-8d4f-476d-9ac1-6d977dd03aab: Begrip # Begrip
+    2a8392db-0c3d-4e18-8faa-7dbbcde5f6ce: 'Kop Werkwijze per sector' # Kop Werkwijze per sector
+    2b6fa324-35b7-4760-a8a7-7fc5f9d0dee5: 'PZP Toolbox Twente' # PZP Toolbox Twente
+    2c4eac33-618b-41c5-9e38-0d22cbd8ad75: Toolbox # Toolbox
+    2ebc511d-7161-4b52-9b5b-5735ddc336f1: Uitleg # Uitleg
+    02feadd4-e72c-4fa2-a268-7153c7177d7e: Labels # Labels
+    3e88b69a-df90-46ec-965f-6d7011fd2d0d: "Tabblad Video's" # Tabblad Video's
+    5a20198d-ea44-4c47-8a92-1772d1db715f: 'Vraag in de toolboxbalk' # Vraag in de toolboxbalk
+    5aec30f7-56af-4372-8552-713a5b10b7c8: "Video's" # Video's
+    5f4d98a7-eccd-48fd-9ee4-977a5c749c7b: 'Checklist (oud)' # Checklist (oud)
+    5f15b200-edfa-4d91-b881-705b96d38510: Inhoud # Inhoud
+    6d8090cc-0963-4d34-b979-015c547d91fd: 'PZP Toolbox Twente' # PZP Toolbox Twente
+    6ea6f23f-e727-432c-9eff-a808ac80f0fc: 'Kleur van het poppetje' # Kleur van het poppetje
+    7cc912f6-8bf8-4b65-9454-f49103014e43: "Media (logo's)" # Media (logo's)
+    7e1147a5-c76e-43d6-9ba8-74c647d27788: 'Eigen voorbeeldbeeld' # Eigen voorbeeldbeeld
+    7f4fd1ff-a314-443b-93d7-55f8a1b1a577: 'Label van de uitlegknop (voor schermlezers)' # Label van de uitlegknop (voor schermlezers)
+    8a3cfd70-029f-4cd0-b74d-c5e4c346665f: Checklist # Checklist
+    8ca65640-2916-4f6b-8cb7-ebc980160e51: 'Voor wie' # Voor wie
+    8edfd0eb-a91c-4564-bb73-940a1d6f65db: Kolom # Kolom
+    9c41054c-3447-4550-933d-980cceb71bc5: Rolverdeling # Rolverdeling
+    9e5dbcd3-7135-4476-a7eb-c7b4729fdb06: Onderdelen # Onderdelen
+    9e6e96f7-6e0b-4407-8ec8-a13074ab3531: Algemeen # Algemeen
+    20d00c96-abbc-4978-ae9b-03c2f2d8b12d: "Video's" # Video's
+    34ad0b35-be25-4268-9b7e-6f0524b508d6: Menuknop # Menuknop
+    43c5be3b-4e0a-4c24-b76f-3b31dab50060: Tekst # Tekst
+    44e154e3-c5aa-4968-ba6f-8db18211c84e: Onderdeel # Onderdeel
+    57d3b626-3129-4710-88dc-170cecb85356: Logo # Logo
+    57f79e19-f46e-4c2e-bc2e-5bb8e8452379: Hulpmiddelen # Hulpmiddelen
+    67b64160-fc29-44c4-833f-2cc067aa2c23: 'Uitkomst bij alle vragen Nee' # Uitkomst bij alle vragen Nee
+    76b8965b-8cca-4a7f-8ec9-175234137ab8: Begrippen # Begrippen
+    311edffb-8a3b-4b2b-9ad1-9d07e40a473b: Standaard # Standaard
+    613ebbd9-4f9a-416c-8027-a10009c6041d: Tips # Tips
+    648ba0bc-86cb-4da7-a1e2-63bba0acfdd0: Controlelijsten # Controlelijsten
+    818ecd97-7674-480b-9621-1c443e825860: 'Kop boven de uitkomst' # Kop boven de uitkomst
+    833e2611-aa6d-43ef-a2da-54571a557ec9: Conclusie # Conclusie
+    891a8e3d-2c2e-4b12-b0bd-740785ab3f8b: Kop # Kop
+    986ccb29-e1ed-4828-8669-ae8701929b64: 'Inhoud op de pagina' # Inhoud op de pagina
+    3406f4ba-f80f-4f23-9b51-2acd6907588e: 'Korte titel' # Korte titel
+    4165d3cc-c421-4941-b7a0-e72f36ae23a0: Toolbox # Toolbox
+    5892ec2c-c4fa-405b-94f9-80fcb778fdba: 'Label bij de gereedschapskist (niet meer in gebruik sinds V0.14)' # Label bij de gereedschapskist (niet meer in gebruik sinds V0.14)
+    7653b26e-cfad-4f79-b9c3-5870a588edf3: 'Bovenregel in de panelen' # Bovenregel in de panelen
+    9636ad7f-bf1d-445d-a40d-3cb4de5b140e: 'Kop van het tipskader' # Kop van het tipskader
+    11500c8a-f62c-49cf-9ee9-554f9c821fbb: SEO-titel # SEO-titel
+    082265cf-9241-4b1a-923d-2b044809f252: 'Tekst bij de gereedschapskist in het wiel' # Tekst bij de gereedschapskist in het wiel
+    449093ee-abd5-4c46-9db4-7271fae00eb1: 'Documenten (pdf, Word)' # Documenten (pdf, Word)
+    815765a0-7582-41c7-85e0-587966408070: 'Naam, deel 1 (wit)' # Naam, deel 1 (wit)
+    12839479-cd6d-42bd-957b-70058181facc: Hulpmiddel # Hulpmiddel
+    62795394-be2b-4797-9486-5f2da169c3b8: 'Link of document' # Link of document
+    89938047-b36e-4c11-a5c5-bae70d43453a: 'Tekst na de vraag in de toolboxbalk' # Tekst na de vraag in de toolboxbalk
+    a0d10b4e-6c16-4ba4-8d08-07147768510e: "Categorie video's" # Categorie video's
+    a014096f-05ad-4e64-94c5-0860cd3e5e5e: 'Uitkomst bij Twijfel of Ja' # Uitkomst bij Twijfel of Ja
+    abaf9bfc-c953-43da-8e84-4007d1afda51: Beelden # Beelden
+    abfc9e25-d9dc-435b-a6cd-759c98db5686: Toolbox # Toolbox
+    ad150b00-001c-4117-aac5-5d4d4e30a172: 'Sitetitel (tabblad)' # Sitetitel (tabblad)
+    aeb09ea4-80c9-4b95-919e-e940e036a412: Onderschrift # Onderschrift
+    b0fa9677-d0aa-4477-b72a-bea43450c104: 'Label bij de ster' # Label bij de ster
+    b5a67a2d-41e6-48e7-b3f5-6eedd85a7f5c: 'Naam, deel 2 (roze)' # Naam, deel 2 (roze)
+    b6d1838a-b61d-48ff-92bb-576478dd8964: 'Groep hulpmiddelen' # Groep hulpmiddelen
+    b963f750-02be-466a-9414-069d32da96bd: Achtergrond # Achtergrond
+    b3983163-f6a7-4aef-9d5b-05107af697f2: 'Antwoord 3 (Ja)' # Antwoord 3 (Ja)
+    bee1642e-1fcd-4ac9-a6e4-7d42717428fc: Controlelijsten # Controlelijsten
+    bfb68f85-a6e9-4293-b731-5165a477b7e0: Rol # Rol
+    c07eaa63-50eb-43d6-9bd4-e356875680a7: 'Link naar de video' # Link naar de video
+    c36d7f5b-b087-489e-8e07-eb65f19d62a9: SEO-omschrijving # SEO-omschrijving
+    c613fdd2-065b-4180-9b9a-b079031f75a8: Omschrijving # Omschrijving
+    c930efe5-04d3-49e0-bd6a-7240c721d793: Signalen # Signalen
+    c8918575-4412-4952-b66f-4303fe681cd2: 'Tabblad Hulpmiddelen' # Tabblad Hulpmiddelen
+    ccd87785-9572-43be-bcd4-503cff975da2: Stap # Stap
+    ce132e68-900c-464a-8aa9-e4b2a43e0219: 'Antwoord 1 (Nee)' # Antwoord 1 (Nee)
+    ce8639f6-eed4-473b-8194-061af6d87cfa: Video # Video
+    cfcc0da6-4dd1-4e00-a681-458d68cdbfce: Werkwijzedocument # Werkwijzedocument
+    d72e7409-e1d1-42ca-b836-6beebbb1f0bc: Stappen # Stappen
+    d21868a2-b709-47a9-a2cf-392e3edee32b: 'Ondertitel in het wiel' # Ondertitel in het wiel
+    d4609688-0309-49a8-844e-9d70e4246892: Tussenkop # Tussenkop
+    da4be50b-d5ae-4199-8755-81242c00586c: 'Knop Lees meer (niet meer in gebruik sinds V0.14)' # Knop Lees meer (niet meer in gebruik sinds V0.14)
+    ddc673f1-7f56-4fa0-9f57-811d265e1980: 'Hulpmiddelen en documenten' # Hulpmiddelen en documenten
+    e01d9eab-acaa-4c69-926a-f54a802018eb: Intro # Intro
+    e09507ad-6840-4fd5-bb06-efee6a09a1af: Tekst # Tekst
+    e3b33050-1ba7-4a96-833e-57b6ba1db428: Rollen # Rollen
+    e7b6f56a-6f66-433b-bae1-46ecc4b58b6f: Footer # Footer
+    ea8ff247-dbbe-4cf7-a708-8593ea33e6f5: Controlelijst # Controlelijst
+    ee65b3bc-672f-47c0-b51a-76652bf07ba4: 'Deelbeeld (social)' # Deelbeeld (social)
+    ef82a07b-c99c-4a60-a9b0-378ca7bf9b8e: 'Tekst bij een lege lijst' # Tekst bij een lege lijst
+    f0b72fcb-d7c6-4cfd-8e09-d379f7dbc73b: 'Tabblad Informatie' # Tabblad Informatie
+    f6a8d7a0-8390-473b-b4b2-c666e4f92a97: 'Voordat je begint' # Voordat je begint
+    f26c89ab-7f6c-42aa-988b-7f99aed2af1c: 'Voordat je begint' # Voordat je begint
+    f84d96c0-e1f3-43c0-aa0f-1131696ef526: Doel # Doel
+    f903f785-f9d7-470f-9eab-bf40a6a48dc2: Groep # Groep
+    f3614a18-c541-478e-a1b6-44e6341c49d7: 'Begin van de vraag in de toolboxbalk' # Begin van de vraag in de toolboxbalk
+    fbb620fe-c1eb-4d90-8e91-c89edac33510: Rollen # Rollen
+    fc969775-70e8-4c03-98cf-5ee64ff85d98: Simple # Simple
+    fff35a9e-56fe-4fdf-9260-67cd67df6655: 'Antwoord 2 (Twijfel)' # Antwoord 2 (Twijfel)
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 3.0.0.0
+system:
+  edition: solo
+  live: true
+  name: 'PZP Toolbox Twente'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

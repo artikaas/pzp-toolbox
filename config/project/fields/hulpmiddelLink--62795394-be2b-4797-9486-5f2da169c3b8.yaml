@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: hulpmiddelLink
+instructions: 'Leeg = Link volgt.'
+name: 'Link of document'
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: false
+  typeSettings:
+    __assoc__:
+      -
+        - url
+        -
+          __assoc__:
+            -
+              - allowRootRelativeUrls
+              - true
+            -
+              - allowAnchors
+              - true
+  types:
+    - url
+    - asset
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link
+warning: null

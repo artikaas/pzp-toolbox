@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: conclusie
+instructions: 'Laatste regel van de controlelijst. Tekst tot en met de eerste dubbele punt wordt vet.'
+name: Conclusie
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

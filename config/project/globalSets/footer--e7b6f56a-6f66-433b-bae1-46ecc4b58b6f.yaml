@@ -1,0 +1,48 @@
+fieldLayouts:
+  d70d450a-c57b-4f79-b054-aba22dfe4ede:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 57d3b626-3129-4710-88dc-170cecb85356 # Logo
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 649c3164-9919-45c2-a81d-a5bd3f23f1d5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: aeb09ea4-80c9-4b95-919e-e940e036a412 # Onderschrift
+            handle: null
+            instructions: null
+            label: 'Regel onderaan'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0d516c0c-2803-4737-9596-56b8b274d5d3
+            userCondition: null
+            warning: null
+            width: 100
+        name: Onderaan
+        uid: c01b25f5-36a0-4f74-94d0-43e0cd1ab25f
+        userCondition: null
+    thumbFieldKey: null
+handle: footer
+name: Footer
+sortOrder: 4

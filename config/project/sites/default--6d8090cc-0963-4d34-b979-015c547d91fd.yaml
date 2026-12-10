@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: nl
+name: 'PZP Toolbox Twente'
+primary: true
+siteGroup: 2b6fa324-35b7-4760-a8a7-7fc5f9d0dee5 # PZP Toolbox Twente
+sortOrder: 1

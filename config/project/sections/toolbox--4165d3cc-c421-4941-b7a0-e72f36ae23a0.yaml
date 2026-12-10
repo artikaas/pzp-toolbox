@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: abfc9e25-d9dc-435b-a6cd-759c98db5686 # Toolbox
+handle: toolbox
+maxAuthors: 1
+minAuthors: 1
+name: Toolbox
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  6d8090cc-0963-4d34-b979-015c547d91fd: # PZP Toolbox Twente
+    enabledByDefault: true
+    hasUrls: true
+    template: _entries/home
+    uriFormat: __home__
+type: single

@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: hulpmiddelgroepen
+instructions: null
+name: 'Hulpmiddelen en documenten'
+searchable: false
+settings:
+  createButtonLabel: 'Groep toevoegen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - b6d1838a-b61d-48ff-92bb-576478dd8964 # Groep hulpmiddelen
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

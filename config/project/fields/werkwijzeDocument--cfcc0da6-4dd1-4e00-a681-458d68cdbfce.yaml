@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: werkwijzeDocument
+instructions: 'Staat onder Werkwijze per sector bij elke stap zonder eigen werkwijzen.'
+name: Werkwijzedocument
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: true
+  typeSettings:
+    __assoc__:
+      -
+        - url
+        -
+          __assoc__:
+            -
+              - allowRootRelativeUrls
+              - true
+            -
+              - allowAnchors
+              - true
+  types:
+    - url
+    - asset
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link
+warning: null

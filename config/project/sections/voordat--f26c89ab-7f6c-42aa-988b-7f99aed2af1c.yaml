@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: f6a8d7a0-8390-473b-b4b2-c666e4f92a97 # Voordat je begint
+handle: voordat
+maxAuthors: 1
+minAuthors: 1
+name: 'Voordat je begint'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  6d8090cc-0963-4d34-b979-015c547d91fd: # PZP Toolbox Twente
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: single
