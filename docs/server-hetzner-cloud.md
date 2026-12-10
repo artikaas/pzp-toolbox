@@ -23,6 +23,7 @@ Alles staat in `scripts/server/`:
 | `php-fpm-pzp.conf`, `php-pzp.ini` | PHP-FPM-pool en PHP-instellingen |
 | `craft-queue.service` | systemd-dienst voor de wachtrij |
 | `backup.sh` | Nachtelijke back-up |
+| `controle-uitgaand.sh` | Controleert updates, GitHub, Let's Encrypt, mail en het certificaat. Draait ook na elke deploy |
 
 ## 1. Server aanmaken (Hetzner Cloud Console)
 
@@ -144,11 +145,45 @@ Maak de firewall aan **vóór** je `inrichten.sh` draait, en zet SSH vanaf je ei
    | Ping | Any IPv4, Any IPv6 | ICMP | (leeg) |
 
    Alle andere binnenkomende verbindingen blokkeert Hetzner standaard.
-4. Laat **Outbound** helemaal leeg. Zonder uitgaande regels mag de server alles naar buiten. Zet je er wel één regel in, dan wordt al het andere uitgaande verkeer geblokkeerd. Dan stoppen apt, GitHub, Let's Encrypt en de mail, tenzij je die allemaal apart toestaat (TCP 22 naar GitHub, TCP 80 en 443, TCP 587, TCP en UDP 53, UDP 123).
+4. **Outbound:** het advies is deze leeg te laten. Zonder uitgaande regels mag de server alles naar buiten. Wil je het verkeer naar buiten toch beperken, gebruik dan precies de set in [Optioneel: uitgaand verkeer beperken](#optioneel-uitgaand-verkeer-beperken). Eén regel vergeten blokkeert al het andere, ongemerkt.
 5. Kies bij **Apply to** de server, en daarna **Create Firewall**.
 6. Test vanaf je eigen computer: `ssh root@<ip>` moet werken. Lukt dat niet, dan klopt de SSH-regel niet. Pas hem aan; de regels gaan direct in.
 
 De firewall is stateful: antwoorden op verbindingen die de server zelf opent, komen gewoon binnen.
+
+### Optioneel: uitgaand verkeer beperken
+
+**Advies: niet doen.** Een filter op uitgaand verkeer helpt alleen als iemand al binnen is. Dan blokkeert het software die via ongebruikelijke poorten naar buiten wil, zoals een cryptominer of botnet. Maar poort 443 moet open blijven voor updates, GitHub, Let's Encrypt en Vimeo, en een aanvaller gebruikt gewoon die poort. Filteren op adres kan niet zinvol: de Hetzner-firewall werkt met IP-adressen, niet met domeinnamen, en de adressen van GitHub, npm en Ubuntu veranderen. Vergeet je een regel, dan gaat er ongemerkt iets mis: het certificaat verloopt, de updates stoppen of de mail komt niet aan.
+
+Wil je het toch? Filter dan **alleen op poort**. Zet bij de Hetzner Cloud Firewall onder **Outbound** precies deze regels, elk met als bestemming *Any IPv4* (`0.0.0.0/0`) en *Any IPv6* (`::/0`):
+
+| Beschrijving | Protocol | Port | Nodig voor |
+| --- | --- | --- | --- |
+| DNS | TCP | 53 | Domeinnamen opzoeken (grote antwoorden) |
+| DNS | UDP | 53 | Domeinnamen opzoeken |
+| NTP | UDP | 123 | Klok gelijk houden. Een scheve klok laat https en certificaten falen |
+| HTTP | TCP | 80 | Ubuntu-updates (pakketbron) |
+| HTTPS | TCP | 443 | GitHub, Composer, npm, NodeSource, Let's Encrypt, Vimeo-voorbeeldbeelden |
+| SSH | TCP | 22 | Code ophalen van GitHub met de deploy key |
+| SMTP | TCP | 587 | Mail via de SMTP-dienst |
+| Ping | ICMP | (leeg) | Storingen opsporen |
+
+Antwoorden aan bezoekers van de site hebben geen uitgaande regel nodig. De firewall is stateful en laat het antwoord op een toegestane binnenkomende verbinding altijd door.
+
+Verander je iets aan deze regels, controleer dan **meteen** op de server:
+```bash
+cd /var/www/pzp-toolbox && bash scripts/server/controle-uitgaand.sh
+```
+Het script geeft per onderdeel *goed* of *MIS*:
+- DNS en de klok (NTP)
+- de Ubuntu-pakketbron, en of de automatische updates de afgelopen 3 dagen liepen
+- GitHub (https en ssh), Packagist, npm, Let's Encrypt en Vimeo
+- de SMTP-server uit `.env`
+- hoeveel dagen het certificaat nog geldig is. Minder dan 20 dagen betekent dat verlengen niet lukt
+
+`deploy.sh` draait deze controle ook na elke deploy. Werkt er iets niet, dan meldt de deploy dat aan het eind; de site is dan wel bijgewerkt.
+
+Terug naar alles open: verwijder alle Outbound-regels in de Cloud Console. Zonder regels mag weer alles naar buiten.
 
 ### Laag 2: ufw op de server
 

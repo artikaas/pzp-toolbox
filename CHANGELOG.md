@@ -1,5 +1,9 @@
 # Changelog pzp-toolbox
 
+## V1.0.3 (uitgaand verkeer)
+- Optionele set uitgaande firewallregels (alleen op poort: 53, 123, 80, 443, 22, 587, ICMP) in `docs/server-hetzner-cloud.md`, met het advies om outbound leeg te laten en waarom.
+- `scripts/server/controle-uitgaand.sh`: controleert DNS, klok, pakketbron en automatische updates, GitHub (https en ssh), Packagist, npm, Let's Encrypt, Vimeo, SMTP en de geldigheid van het certificaat. Draait aan het eind van elke deploy.
+
 ## V1.0.2 (firewall)
 - Firewall uitgewerkt in `docs/server-hetzner-cloud.md`: Hetzner Cloud Firewall met exacte regels (inkomend 22, 80, 443, ICMP; uitgaand leeg), ufw op de server, fail2ban, controles van buitenaf en wat te doen als je jezelf buitensluit.
 - `inrichten.sh`: ufw met expliciete standaardregels, IPv6 aan, SSH met snelheidslimiet of alleen vanaf vaste adressen (`SSH_VAN`), fail2ban met sshd- en recidive-jail.

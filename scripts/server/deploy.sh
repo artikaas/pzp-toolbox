@@ -28,3 +28,7 @@ sudo /usr/bin/systemctl reload php8.3-fpm
 sudo /usr/bin/systemctl restart craft-queue
 
 echo "Klaar: $(git log --oneline -1)"
+
+echo
+# Werkt alles wat de server naar buiten nodig heeft nog (firewall, certificaat, mail)?
+bash scripts/server/controle-uitgaand.sh || echo "Let op: de site is bijgewerkt, maar niet alle uitgaande verbindingen werken (zie hierboven)."
