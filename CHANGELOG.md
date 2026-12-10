@@ -1,5 +1,9 @@
 # Changelog pzp-toolbox
 
+## V1.0.2 (firewall)
+- Firewall uitgewerkt in `docs/server-hetzner-cloud.md`: Hetzner Cloud Firewall met exacte regels (inkomend 22, 80, 443, ICMP; uitgaand leeg), ufw op de server, fail2ban, controles van buitenaf en wat te doen als je jezelf buitensluit.
+- `inrichten.sh`: ufw met expliciete standaardregels, IPv6 aan, SSH met snelheidslimiet of alleen vanaf vaste adressen (`SSH_VAN`), fail2ban met sshd- en recidive-jail.
+
 ## V1.0.1 (serverinrichting Hetzner Cloud)
 - `docs/server-hetzner-cloud.md` en `scripts/server/`: volledige inrichting van een eigen Hetzner Cloud-server (Ubuntu 24.04, Nginx, PHP 8.3-FPM, MySQL 8, Node 22, Let's Encrypt, firewall, fail2ban, automatische updates, wachtrij als dienst, nachtelijke back-up, deploy key) en een deployscript.
 - Mail via SMTP uit `.env` (`SMTP_HOST` enz., config/app.php), nodig op Hetzner Cloud waar poort 25 en 465 dicht zitten. Zonder `SMTP_HOST` verandert er niets.

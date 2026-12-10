@@ -5,13 +5,15 @@
 #
 # Gebruik, als root op de server, vanuit een map met deze scripts (zie docs/server-hetzner-cloud.md):
 #   DOMEIN=pzp.voorbeeld.nl EMAIL=kbm@artica.nl bash inrichten.sh
-# Optioneel: WWW=ja (ook www.DOMEIN), REPO=git@github.com:artikaas/pzp-toolbox.git, DB_WACHTWOORD=...
+# Optioneel: WWW=ja (ook www.DOMEIN), REPO=git@github.com:artikaas/pzp-toolbox.git, DB_WACHTWOORD=...,
+#            SSH_VAN="203.0.113.10/32,2001:db8::/48" (SSH alleen vanaf deze adressen; leeg = overal, met snelheidslimiet)
 # Het script kun je veilig opnieuw draaien: wat er al is, blijft staan.
 set -euo pipefail
 
 : "${DOMEIN:?Zet DOMEIN, bijvoorbeeld DOMEIN=pzp.voorbeeld.nl}"
 : "${EMAIL:?Zet EMAIL (voor het SSL-certificaat), bijvoorbeeld EMAIL=kbm@artica.nl}"
 WWW="${WWW:-nee}"
+SSH_VAN="${SSH_VAN:-}"
 REPO="${REPO:-git@github.com:artikaas/pzp-toolbox.git}"
 APP_GEBRUIKER=pzp
 APP_MAP=/var/www/pzp-toolbox
@@ -54,10 +56,51 @@ node --version
 stap "Automatische beveiligingsupdates"
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
-stap "Firewall (SSH, http, https)"
-ufw allow OpenSSH
-ufw allow 'Nginx Full'
+stap "Firewall (ufw): inkomend alleen SSH, http en https; uitgaand alles"
+sed -i 's/^IPV6=.*/IPV6=yes/' /etc/default/ufw
+ufw default deny incoming
+ufw default allow outgoing
+# Eerdere SSH-regels weg, zodat een nieuwe run met of zonder SSH_VAN klopt
+ufw delete allow OpenSSH >/dev/null 2>&1 || true
+ufw delete allow 'Nginx Full' >/dev/null 2>&1 || true
+while ufw status numbered | grep -qE '(^|[^0-9])22(/tcp)? '; do
+  NR="$(ufw status numbered | grep -E '(^|[^0-9])22(/tcp)? ' | head -1 | sed -E 's/^\[ *([0-9]+)\].*/\1/')"
+  ufw --force delete "${NR}" >/dev/null
+done
+if [ -n "${SSH_VAN}" ]; then
+  IFS=',' read -r -a SSH_BRONNEN <<< "${SSH_VAN}"
+  for bron in "${SSH_BRONNEN[@]}"; do
+    ufw allow from "${bron// /}" to any port 22 proto tcp comment 'SSH beheer'
+  done
+else
+  ufw limit 22/tcp comment 'SSH, max 6 pogingen per 30 s'
+fi
+ufw allow 80/tcp comment 'http: certificaat en doorverwijzing'
+ufw allow 443/tcp comment 'https'
 ufw --force enable
+ufw status verbose
+
+stap "fail2ban: herhaalde inlogpogingen op SSH blokkeren"
+cat > /etc/fail2ban/jail.d/pzp.local <<'EOF'
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+backend  = systemd
+
+[sshd]
+enabled = true
+
+# Wie vaker terugkomt: een week geblokkeerd
+[recidive]
+enabled  = true
+logpath  = /var/log/fail2ban.log
+backend  = auto
+bantime  = 1w
+findtime = 1d
+EOF
+systemctl enable fail2ban >/dev/null
+systemctl restart fail2ban
 
 stap "SSH alleen met sleutel (als root al een sleutel heeft)"
 if [ -s /root/.ssh/authorized_keys ]; then
