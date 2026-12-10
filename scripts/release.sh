@@ -48,7 +48,19 @@ touch "${DOEL}/storage/.gitkeep" "${DOEL}/web/uploads/.gitkeep"
 
 # 4. PHP-pakketten zonder ontwikkelpakketten (in de ddev-container, voor PHP 8.2 en hoger)
 echo "== Composer (zonder dev)"
-ddev exec "cd ${DOEL} && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader"
+[ -f "${DOEL}/composer.json" ] || { echo "Kopiëren mislukt: ${DOEL}/composer.json ontbreekt."; exit 1; }
+COMPOSER_OPTIES="install --no-dev --no-interaction --prefer-dist --optimize-autoloader"
+if command -v composer >/dev/null 2>&1; then
+  # Composer op je Mac: de platformversie (PHP 8.2) staat in composer.json, dus de pakketten passen op de server
+  ( cd "${DOEL}" && composer ${COMPOSER_OPTIES} )
+else
+  # In ddev. Op een Mac synchroniseert ddev bestanden met Mutagen: eerst de nieuwe map naar de container,
+  # daarna vendor/ terug naar je Mac, anders ziet de ene kant de bestanden van de andere nog niet.
+  ddev mutagen sync >/dev/null 2>&1 || true
+  ddev exec "cd ${DOEL} && composer ${COMPOSER_OPTIES}"
+  ddev mutagen sync >/dev/null 2>&1 || true
+fi
+[ -f "${DOEL}/vendor/autoload.php" ] || { echo "vendor/ ontbreekt in ${DOEL}: composer is niet goed gelopen."; exit 1; }
 rm -f "${DOEL}/.env"
 
 # 5. Zip van de site
