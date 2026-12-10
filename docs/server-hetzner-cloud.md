@@ -78,6 +78,15 @@ Het script doet daarna dit:
 
 Vanaf nu log je in als `ssh pzp@<domein>`. Root-login met een wachtwoord staat uit.
 
+**Nog geen domein?** Gebruik dan het IP-adres van de server als `DOMEIN`:
+```bash
+DOMEIN=<ip> EMAIL=<e-mail> bash inrichten.sh
+```
+De site draait dan op `http://<ip>`, zonder certificaat. Dat is goed genoeg om te testen; deel dat adres niet. Is het domein er:
+1. Zet het A-record (en AAAA-record) op het IP van de server en wacht tot `dig +short <domein>` dat IP geeft.
+2. Draai het script opnieuw, als root: `cd /root/pzp-server && DOMEIN=<domein> EMAIL=<e-mail> bash inrichten.sh`. Dat zet Nginx op het domein, past `PRIMARY_SITE_URL` in `.env` aan en vraagt het certificaat aan. De database, `.env` en de code blijven staan.
+3. Leeg daarna de cache, als pzp: `cd /var/www/pzp-toolbox && php craft clear-caches/all`.
+
 ## 4. Inhoud overzetten en eerste deploy
 
 ```bash

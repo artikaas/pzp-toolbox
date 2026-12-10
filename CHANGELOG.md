@@ -1,5 +1,8 @@
 # Changelog pzp-toolbox
 
+## V1.0.4 (zonder domein)
+- `inrichten.sh` werkt ook met een IP-adres als DOMEIN: site op http, zonder certificaat. Later opnieuw draaien met het domein zet Nginx, PRIMARY_SITE_URL en het certificaat goed; de rest blijft staan.
+
 ## V1.0.3 (uitgaand verkeer)
 - Optionele set uitgaande firewallregels (alleen op poort: 53, 123, 80, 443, 22, 587, ICMP) in `docs/server-hetzner-cloud.md`, met het advies om outbound leeg te laten en waarom.
 - `scripts/server/controle-uitgaand.sh`: controleert DNS, klok, pakketbron en automatische updates, GitHub (https en ssh), Packagist, npm, Let's Encrypt, Vimeo, SMTP en de geldigheid van het certificaat. Draait aan het eind van elke deploy.

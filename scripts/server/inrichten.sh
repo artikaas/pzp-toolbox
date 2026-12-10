@@ -5,6 +5,8 @@
 #
 # Gebruik, als root op de server, vanuit een map met deze scripts (zie docs/server-hetzner-cloud.md):
 #   DOMEIN=pzp.voorbeeld.nl EMAIL=kbm@artica.nl bash inrichten.sh
+# Nog geen domein? Gebruik het IP-adres van de server: DOMEIN=49.12.214.235. De site draait dan op http, zonder
+# certificaat. Later opnieuw draaien met het echte domein: dat past Nginx, PRIMARY_SITE_URL en het certificaat aan.
 # Optioneel: WWW=ja (ook www.DOMEIN), REPO=git@github.com:artikaas/pzp-toolbox.git, DB_WACHTWOORD=...,
 #            SSH_VAN="203.0.113.10/32,2001:db8::/48" (SSH alleen vanaf deze adressen; leeg = overal, met snelheidslimiet)
 # Het script kun je veilig opnieuw draaien: wat er al is, blijft staan.
@@ -14,6 +16,10 @@ set -euo pipefail
 : "${EMAIL:?Zet EMAIL (voor het SSL-certificaat), bijvoorbeeld EMAIL=kbm@artica.nl}"
 WWW="${WWW:-nee}"
 SSH_VAN="${SSH_VAN:-}"
+# IP-adres in plaats van domein: alleen http, geen www en geen certificaat
+ALLEEN_IP=nee
+if [[ "${DOMEIN}" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || [[ "${DOMEIN}" == *:* ]]; then ALLEEN_IP=ja; WWW=nee; fi
+if [ "${ALLEEN_IP}" = ja ]; then SITE_URL="http://${DOMEIN}"; else SITE_URL="https://${DOMEIN}"; fi
 REPO="${REPO:-git@github.com:artikaas/pzp-toolbox.git}"
 APP_GEBRUIKER=pzp
 APP_MAP=/var/www/pzp-toolbox
@@ -175,20 +181,22 @@ fi
 
 stap ".env"
 ENV="${APP_MAP}/.env"
+zet() { sed -i "s|^$1=.*|$1=$2|" "${ENV}"; grep -q "^$1=" "${ENV}" || echo "$1=$2" >> "${ENV}"; }
 if [ ! -f "${ENV}" ]; then
   cp "${APP_MAP}/.env.example.production" "${ENV}"
-  zet() { sed -i "s|^$1=.*|$1=$2|" "${ENV}"; grep -q "^$1=" "${ENV}" || echo "$1=$2" >> "${ENV}"; }
   zet CRAFT_SECURITY_KEY "$(openssl rand -hex 32)"
   zet CRAFT_DB_SERVER localhost
   zet CRAFT_DB_DATABASE "${DB_NAAM}"
   zet CRAFT_DB_USER "${DB_GEBRUIKER}"
   zet CRAFT_DB_PASSWORD "${DB_WACHTWOORD}"
-  zet PRIMARY_SITE_URL "https://${DOMEIN}"
+  zet PRIMARY_SITE_URL "${SITE_URL}"
   zet CRAFT_RUN_QUEUE_AUTOMATICALLY false
   chown "${APP_GEBRUIKER}:${APP_GEBRUIKER}" "${ENV}"
   chmod 600 "${ENV}"
 else
-  echo ".env bestaat al: niet aangepast."
+  # Alleen het adres van de site bijwerken (bijvoorbeeld van IP naar domein); de rest blijft staan
+  zet PRIMARY_SITE_URL "${SITE_URL}"
+  echo ".env bestond al: alleen PRIMARY_SITE_URL is nu ${SITE_URL}."
 fi
 
 stap "Nginx"
@@ -210,6 +218,10 @@ install -m 755 "${HIER}/backup.sh" /usr/local/bin/pzp-backup
 ( crontab -u "${APP_GEBRUIKER}" -l 2>/dev/null | grep -v pzp-backup; echo "15 3 * * * /usr/local/bin/pzp-backup >> /home/${APP_GEBRUIKER}/backup.log 2>&1" ) | crontab -u "${APP_GEBRUIKER}" -
 
 stap "Let's Encrypt"
+if [ "${ALLEEN_IP}" = ja ]; then
+  echo "Geen domein: de site draait op ${SITE_URL}, zonder certificaat."
+  echo "Is het domein er? Zet het A-record op dit IP en draai dit script opnieuw met DOMEIN=<domein>."
+else
 IP="$(curl -fsS4 https://api.ipify.org || true)"
 DNS="$(getent ahostsv4 "${DOMEIN}" | awk 'NR==1{print $1}')"
 CERTBOT_DOMEINEN=(-d "${DOMEIN}"); [ "${WWW}" = "ja" ] && CERTBOT_DOMEINEN+=(-d "www.${DOMEIN}")
@@ -218,6 +230,7 @@ if [ -n "${IP}" ] && [ "${IP}" = "${DNS}" ]; then
 else
   echo "${DOMEIN} wijst (nog) niet naar deze server (DNS: ${DNS:-geen}, server: ${IP:-onbekend})."
   echo "Zet het A-record goed en draai daarna: certbot --nginx ${CERTBOT_DOMEINEN[*]} -m ${EMAIL} --agree-tos --redirect -n"
+fi
 fi
 
 echo
