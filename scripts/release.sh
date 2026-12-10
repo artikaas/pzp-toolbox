@@ -63,6 +63,12 @@ fi
 [ -f "${DOEL}/vendor/autoload.php" ] || { echo "vendor/ ontbreekt in ${DOEL}: composer is niet goed gelopen."; exit 1; }
 rm -f "${DOEL}/.env"
 
+# Rechten gelijk trekken: mappen 755, bestanden 644, craft uitvoerbaar. Zo kan PHP (www-data) alles lezen,
+# ook na unzip of rsync op de server, ongeacht met welke rechten composer of npm de bestanden maakte.
+find "${DOEL}" -type d -exec chmod 755 {} +
+find "${DOEL}" -type f -exec chmod 644 {} +
+chmod 755 "${DOEL}/craft"
+
 # 5. Zip van de site
 echo "== Zip maken"
 ( cd "${BUILD}" && zip -qr "${NAAM}.zip" pzp-toolbox -x '*.DS_Store' )
