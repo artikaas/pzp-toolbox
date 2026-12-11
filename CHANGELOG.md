@@ -1,5 +1,8 @@
 # Changelog pzp-toolbox
 
+## V1.1.3 (CKEditor-instellingen mee naar de server)
+- De CKEditor 5-migratie zet de werkbalkopties en CSS van de tekstvelden in `config/ckeditor/Standaard.json` en `Standaard.css`. `release.sh` neemt die map nu mee en stopt als een veld naar een bestand verwijst dat ontbreekt. Zonder die bestanden mist de stijl Lastig woord in de editor.
+
 ## V1.1.2 (hulpmiddelen gelijk)
 - Stappaneel: de kop Hulpmiddelen en video's is weg; het paneel begint met de eerste groep (opmaak van de groepskoppen zoals in V1.0).
 - Alle hulpmiddelkaarten even hoog (desktop): ruimte voor 3 regels titel plus de regel met doelgroep en label. Langere titels stoppen na 3 regels met een beletselteken; de volledige titel staat in de tooltip.

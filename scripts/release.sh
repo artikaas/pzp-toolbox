@@ -41,6 +41,11 @@ git ls-files \
   | tar -cf - -T - | tar -xf - -C "${DOEL}"
 cp composer.lock "${DOEL}/"
 cp -R config/project "${DOEL}/config/"
+# CKEditor 5 bewaart werkbalkopties en CSS van een veld soms als bestand in config/ckeditor (jsFile/cssFile)
+[ -d config/ckeditor ] && cp -R config/ckeditor "${DOEL}/config/"
+for f in $(grep -hoE '^  (jsFile|cssFile): .+' config/project/fields/*.yaml 2>/dev/null | sed -E 's/^  (jsFile|cssFile): //; s/^"//; s/"$//' | grep -v '^null$' | sort -u); do
+  [ -f "${DOEL}/config/ckeditor/${f}" ] || { echo "config/ckeditor/${f} ontbreekt (een CKEditor-veld verwijst ernaar). Draai ddev craft up en commit config/ckeditor."; exit 1; }
+done
 cp -R web/dist "${DOEL}/web/"
 cp scripts/htaccess-hoofdmap "${DOEL}/.htaccess"
 mkdir -p "${DOEL}/storage" "${DOEL}/web/uploads"
