@@ -8,7 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSIE="V$(sed -nE 's/^ *"version": "([0-9]+\.[0-9]+)\..*/\1/p' package.json | head -1)"
+# Versie uit package.json: 1.1.0 wordt V1.1, 1.1.3 blijft V1.1.3
+VERSIE="V$(sed -nE 's/^ *"version": "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' package.json | head -1 | sed -E 's/\.0$//')"
 NAAM="pzp-toolbox-${VERSIE}"
 BUILD="build"
 DOEL="${BUILD}/pzp-toolbox"
