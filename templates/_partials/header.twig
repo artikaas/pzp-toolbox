@@ -1,11 +1,19 @@
-{#- Navbar: logo (twee delen uit de global Toolbox) en de menuknop. Scrollt mee. -#}
+{#- Navbar: logo (twee delen uit de global Toolbox), de knop Werkwijze per sector en de menuknop. Scrollt mee. -#}
 {%- set naam = [(toolboxAlgemeen.naamDeel1 ?? null) ?: 'PZP', (toolboxAlgemeen.naamDeel2 ?? null) ?: 'toolbox'] -%}
 <header class="nav sticky top-0 z-40 transition-shadow duration-300 ease-zacht data-[gescrold]:shadow-[0_10px_30px_-14px_rgb(0_0_0/.45)]">
   <a class="logo" href="#cirkel" aria-label="{{ naam|join(' ') }}, naar het begin">
     {%- for deel in naam %}<span class="{{ loop.first ? 'logo__boven' : 'logo__onder' }}">{{ deel }}</span>{% endfor -%}
   </a>
-  <button class="menuknop transition-[background-color,translate] duration-300 ease-veer hover:-translate-y-0.5 active:translate-y-0" type="button" data-open="menu" aria-haspopup="dialog">
-    {% include '_components/icons/menu' with { class: 'size-6' } only %}
-    <span>{{ ((labels.menuLabel ?? null) ?: 'Menu') }}</span>
-  </button>
+  <div class="nav__knoppen">
+    {%- set werkwijzeLabel = ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') %}
+    <button class="menuknop menuknop--werkwijze transition-[background-color,border-color,translate] duration-300 ease-veer hover:-translate-y-0.5 active:translate-y-0" type="button" data-open="werkwijzen" aria-haspopup="dialog" aria-label="{{ werkwijzeLabel }}" title="{{ werkwijzeLabel }}">
+      {% include '_components/icons/document' with { class: 'size-6' } only %}
+      <span class="menuknop__tekst">{{ werkwijzeLabel }}</span>
+    </button>
+    {%- set menuLabel = ((labels.menuLabel ?? null) ?: 'Menu') %}
+    <button class="menuknop menuknop--menu transition-[background-color,translate] duration-300 ease-veer hover:-translate-y-0.5 active:translate-y-0" type="button" data-open="menu" aria-haspopup="dialog" aria-label="{{ menuLabel }}">
+      {% include '_components/icons/menu' with { class: 'size-6' } only %}
+      <span class="menuknop__tekst">{{ menuLabel }}</span>
+    </button>
+  </div>
 </header>

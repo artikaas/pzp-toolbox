@@ -14,6 +14,7 @@
       {%- if voordat.tekst is not empty %}
       <li><button type="button" class="transition-[color,padding] duration-300 ease-veer hover:pl-14 menu__item menu__item--sub" data-open="voordat-je-begint" data-anker="voordat-referenties">{{ voordat.kop }}</button></li>
       {%- endif %}
+      <li><button type="button" class="transition-[color,padding] duration-300 ease-veer hover:pl-2 menu__item" data-open="werkwijzen">{{ ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') }}</button></li>
     </ul>
     {%- endif %}
     <p class="menu__kop">De stappen</p>

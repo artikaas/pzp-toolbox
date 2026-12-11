@@ -104,7 +104,7 @@ velden:
   # Lijsten
   groepen:           { soort: matrix, naam: Inhoud op de pagina, typen: [groep], min: 1, knop: Groep toevoegen }
   achtergrond:       { soort: matrix, naam: Achtergrond, typen: [groep], knop: Kopje toevoegen }
-  werkwijzen:        { soort: matrix, naam: Werkwijze per sector, typen: [hulpmiddel], knop: Werkwijze toevoegen, uitleg: 'Staat in de zijbalk van Voordat je begint, samen met de werkwijzen van de andere stappen (dubbele titels één keer). Bij alle stappen leeg = het werkwijzedocument uit de global Toolbox.' }
+  werkwijzen:        { soort: matrix, naam: Werkwijze per sector, typen: [hulpmiddel], knop: Werkwijze toevoegen, uitleg: 'Staat in het paneel achter de knop Werkwijze per sector in de navbar, samen met de werkwijzen van de andere stappen (dubbele titels één keer). Bij alle stappen leeg = het werkwijzedocument uit de global Toolbox.' }
   hulpmiddelgroepen: { soort: matrix, naam: Hulpmiddelen en documenten, typen: [hulpmiddelgroep], knop: Groep toevoegen }
   hulpmiddelen:      { soort: matrix, naam: Hulpmiddelen, typen: [hulpmiddel], min: 1, knop: Hulpmiddel toevoegen }
   onderdelen:        { soort: matrix, naam: Onderdelen, typen: [onderdeel], min: 1, knop: Onderdeel toevoegen }
@@ -136,10 +136,10 @@ typen:
       Wiel: ['title | Titel', kaarttitel, rollen!]
       Op de pagina: [groepen!, tips, toolboxVraag]
       # V1.1: het paneel heeft geen tab Informatie meer. Rolverdeling staat rechts naast de hulpmiddelen,
-      # de werkwijzen van alle stappen staan in de zijbalk van Voordat je begint. Doel en achtergrond
+      # de werkwijzen van alle stappen staan achter de knop Werkwijze per sector in de navbar (V1.1.1). Doel en achtergrond
       # worden niet meer getoond; de velden blijven bestaan (zie docs/afwijkingen.md).
       'Paneel: Hulpmiddelen': [hulpmiddelgroepen, controlelijsten, videogroepen, rolverdeling]
-      'Voordat je begint': [werkwijzen]
+      'Werkwijze per sector': [werkwijzen]
       'Niet getoond': [doel, achtergrond]
 
   toolbox:

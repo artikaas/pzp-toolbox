@@ -1,5 +1,10 @@
 # Changelog pzp-toolbox
 
+## V1.1.1 (werkwijzen in de navbar)
+- Werkwijze per sector heeft een eigen knop in de navbar, naast Menu. Die opent een zijpaneel zo breed als het menu met de werkwijzen van alle stappen. Ook bereikbaar via het menu, onder Over de toolbox.
+- Voordat je begint is weer één kolom, zonder zijbalk.
+- Mobiel: beide knoppen als icoon (onder 420 px), de werkwijzeknop als icoon tot 760 px. De volledige naam staat in aria-label en title.
+
 ## V1.1 (paneel zonder informatieblad, werkwijzen bij Voordat je begint, CKEditor 5)
 - Stappaneel: het tabblad Informatie is weg. Het paneel toont meteen de hulpmiddelen, controlelijsten en video's, met de rolverdeling in een zijbalk rechts. Doel en achtergrond worden niet meer getoond; de velden blijven bestaan.
 - Voordat je begint: zijbalk rechts met de werkwijzen per sector van alle stappen (dubbele één keer). Zonder werkwijzen: het werkwijzedocument uit de global Toolbox.

@@ -1,0 +1,30 @@
+{#-
+  Werkwijze per sector (knop in de navbar, V1.1): zijpaneel zo breed als het menu met de werkwijzen van alle
+  stappen, ontdubbeld op titel en link. Zonder werkwijzen: het werkwijzedocument uit de global Toolbox.
+  Verwacht: stappen.
+-#}
+{%- set werkwijzen = [] -%}{%- set gezien = [] -%}
+{%- for stap in stappen ?? [] %}
+  {%- for w in stap.werkwijzen.all() %}
+    {%- set sleutel = w.title ~ '|' ~ (w.hulpmiddelLink.url ?? '') %}
+    {%- if sleutel not in gezien %}{% set gezien = gezien|merge([sleutel]) %}{% set werkwijzen = werkwijzen|merge([w]) %}{% endif %}
+  {%- endfor %}
+{%- endfor -%}
+{%- set kopWerkwijze = ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') -%}
+<dialog class="paneel paneel--menu translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="werkwijzen" aria-labelledby="werkwijzen-titel">
+  <div class="paneel__kop">
+    {%- if toolboxAlgemeen.documentTitel %}<p class="paneel__label">{{ toolboxAlgemeen.documentTitel }}</p>{% endif %}
+    <h2 class="paneel__titel" id="werkwijzen-titel">{{ kopWerkwijze }}</h2>
+    <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
+  </div>
+  <div class="werkwijzen transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4">
+    <ul class="links">
+      {%- if werkwijzen|length %}
+        {%- for w in werkwijzen %}{% include '_components/linkrij' with { titel: w.title, omschrijving: w.omschrijving, link: w.hulpmiddelLink, leegLabel: 'Document volgt' } only %}{% endfor %}
+      {%- else %}
+        {%- set doc = toolboxAlgemeen.werkwijzeDocument ?? null -%}
+        {% include '_components/linkrij' with { titel: (doc and doc.label) ? doc.label : 'Werkwijzedocument', link: doc, leegLabel: 'Document volgt' } only %}
+      {%- endif %}
+    </ul>
+  </div>
+</dialog>
