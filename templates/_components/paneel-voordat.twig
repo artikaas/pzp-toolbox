@@ -1,6 +1,18 @@
-{#- Paneel Voordat je begint (single Voordat je begint), achter de ster. -#}
+{#-
+  Paneel Voordat je begint (single Voordat je begint), achter Uitleg toolbox.
+  Rechts een zijbalk met de werkwijzen per sector van alle stappen (dubbele eruit), of anders het
+  werkwijzedocument uit de global Toolbox. Verwacht: voordat, stappen.
+-#}
 {%- import '_components/macros' as m -%}
 {%- set onderdelen = voordat.onderdelen.all() -%}
+{%- set werkwijzen = [] -%}{%- set gezien = [] -%}
+{%- for stap in stappen ?? [] %}
+  {%- for w in stap.werkwijzen.all() %}
+    {%- set sleutel = w.title ~ '|' ~ (w.hulpmiddelLink.url ?? '') %}
+    {%- if sleutel not in gezien %}{% set gezien = gezien|merge([sleutel]) %}{% set werkwijzen = werkwijzen|merge([w]) %}{% endif %}
+  {%- endfor %}
+{%- endfor -%}
+{%- set kopWerkwijze = ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') -%}
 <dialog class="paneel translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="voordat-je-begint" aria-labelledby="voordat-titel">
   <div class="paneel__kop">
     <div class="paneel__titelregel">
@@ -16,7 +28,8 @@
       {%- if voordat.tekst is not empty %}<a class="stappenbalk__knop transition-colors duration-300 ease-zacht" href="#voordat-referenties">{{ voordat.kop }}</a>{% endif %}
     </nav>
   </div>
-  <div class="paneel__body paneel__body--enkel transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4">
+  <div class="paneel__body paneel__body--voordat transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4">
+    <div class="paneel__hoofd">
     {%- if voordat.intro %}<p class="paneel__doel">{{ voordat.intro }}</p>{% endif %}
     {%- for o in onderdelen %}
     <section class="paneel__sectie" id="voordat-{{ loop.index }}">
@@ -33,5 +46,17 @@
       {{ m.rich(voordat.tekst) }}
     </section>
     {%- endif %}
+    </div>
+    <aside class="paneel__zij paneel__zij--werkwijze" aria-labelledby="voordat-werkwijze">
+      <h3 class="paneel__zijkop" id="voordat-werkwijze">{{ kopWerkwijze }}</h3>
+      <ul class="links">
+        {%- if werkwijzen|length %}
+          {%- for w in werkwijzen %}{% include '_components/linkrij' with { titel: w.title, omschrijving: w.omschrijving, link: w.hulpmiddelLink, leegLabel: 'Document volgt' } only %}{% endfor %}
+        {%- else %}
+          {%- set doc = toolboxAlgemeen.werkwijzeDocument ?? null -%}
+          {% include '_components/linkrij' with { titel: (doc and doc.label) ? doc.label : 'Werkwijzedocument', link: doc, leegLabel: 'Document volgt' } only %}
+        {%- endif %}
+      </ul>
+    </aside>
   </div>
 </dialog>

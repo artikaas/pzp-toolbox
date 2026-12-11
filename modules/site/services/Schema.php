@@ -71,6 +71,9 @@ class Schema
 
     private ?string $ckeConfigUid = null;
 
+    /** CKEditor 5.x en later: geen gedeelde configs meer, de werkbalk en opties staan op het veld zelf. */
+    private bool $ckeOpVeld = false;
+
     public function __construct(callable $log, Contentmodel $model)
     {
         $this->log = $log;
@@ -112,6 +115,16 @@ class Schema
         }
 
         if (!$plugins->isPluginEnabled('ckeditor')) {
+            return;
+        }
+        $cke = $plugins->getPlugin('ckeditor');
+        if ($cke && $plugins->isPluginUpdatePending($cke)) {
+            // Anders laden de velden zonder hun oude config en schrijft het schema ze weg voordat de migratie ze kan omzetten.
+            throw new RuntimeException('De CKEditor-migraties staan nog open. Draai eerst `ddev craft up` en daarna opnieuw het schema.');
+        }
+        if (!class_exists(\craft\ckeditor\CkeConfig::class)) {
+            // CKEditor-plugin 5.x: bij de update zijn de gedeelde configs naar de velden zelf verhuisd.
+            $this->ckeOpVeld = true;
             return;
         }
         $naam = $this->model->ckeditor['naam'] ?? 'Standaard';
@@ -183,6 +196,72 @@ class Schema
             throw new RuntimeException('CKEditor-configuratie bijwerken mislukt: ' . json_encode($config->getErrors()));
         }
         ($this->log)("CKEditor-configuratie aangevuld: {$config->name}");
+    }
+
+    /** Instellingen voor een nieuw CKEditor-veld met plugin 5.x (werkbalk, opties en CSS uit contentmodel.yaml). */
+    private function ckeVeldInstellingen(): array
+    {
+        return array_filter([
+            'toolbar' => $this->model->ckeditor['toolbar'] ?? ['bold', 'italic', '|', 'link', '|', 'bulletedList', 'numberedList'],
+            'headingLevels' => false,
+            'options' => $this->model->ckeditor['opties'] ?? null,
+            'css' => $this->model->ckeditor['css'] ?? null,
+            'purifyHtml' => true,
+        ], fn($v) => $v !== null);
+    }
+
+    /**
+     * Plugin 5.x: vult een bestaand CKEditor-veld aan met wat contentmodel.yaml vraagt (ontbrekende knoppen, opties,
+     * CSS), zoals ckeAanvullen() dat deed voor de gedeelde config. Haalt niets weg. Geeft true als er iets veranderde.
+     */
+    private function ckeVeldAanvullen(object $veld): bool
+    {
+        $gewijzigd = false;
+        $toolbar = array_values($veld->toolbar ?? []);
+        $vorige = null;
+        foreach ($this->model->ckeditor['toolbar'] ?? [] as $knop) {
+            if ($knop === '|') {
+                continue;
+            }
+            if (!in_array($knop, $toolbar, true)) {
+                $plek = $vorige === null ? 0 : (array_search($vorige, $toolbar, true) + 1);
+                array_splice($toolbar, $plek, 0, [$knop]);
+                $gewijzigd = true;
+            }
+            $vorige = $knop;
+        }
+        if ($gewijzigd) {
+            $veld->toolbar = $toolbar;
+        }
+        $opties = $this->model->ckeditor['opties'] ?? null;
+        if ($opties && (($veld->js ?? null) !== null || ($veld->jsFile ?? null) !== null)) {
+            // Een JS-config of configbestand in het CP gaat voor; opties zouden die uitschakelen of genegeerd worden.
+            ($this->log)("  Let op: veld {$veld->handle} heeft een JS-config of configbestand; opties uit contentmodel.yaml niet toegevoegd.");
+            $opties = null;
+        }
+        if ($opties) {
+            $samen = array_replace_recursive($veld->options ?? [], $opties);
+            if ($samen !== ($veld->options ?? [])) {
+                // Via setJson: het veld valideert zijn opties vanuit de JSON-kopie, een losse $options gaat dan verloren.
+                $veld->setJson(\craft\helpers\Json::encode($samen, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+                $gewijzigd = true;
+            }
+        }
+        $css = $this->model->ckeditor['css'] ?? null;
+        if ($css && ($veld->cssFile ?? null) !== null) {
+            ($this->log)("  Let op: veld {$veld->handle} gebruikt een CSS-bestand; CSS uit contentmodel.yaml niet toegevoegd.");
+            $css = null;
+        }
+        if ($css && !str_contains((string)$veld->css, $css)) {
+            $selector = strstr($css, '{', true);
+            $regels = array_filter(
+                preg_split('/\R/', (string)$veld->css) ?: [],
+                fn(string $regel) => $selector === false || !str_contains($regel, trim($selector)),
+            );
+            $veld->css = trim(implode("\n", $regels) . "\n" . $css);
+            $gewijzigd = true;
+        }
+        return $gewijzigd;
     }
 
     // ------------------------------------------------------------------ Volumes
@@ -257,7 +336,9 @@ class Schema
                 ], fn($v) => $v !== null)];
 
             case 'rijketekst':
-                return [\craft\ckeditor\Field::class, ['ckeConfig' => $this->ckeConfigUid, 'purifyHtml' => true]];
+                return $this->ckeOpVeld
+                    ? [\craft\ckeditor\Field::class, $this->ckeVeldInstellingen()]
+                    : [\craft\ckeditor\Field::class, ['ckeConfig' => $this->ckeConfigUid, 'purifyHtml' => true]];
 
             case 'beeld':
                 $volume = $this->volumes[$def['volume']] ?? throw new RuntimeException("Veld $handle: volume {$def['volume']} ontbreekt");
@@ -379,6 +460,9 @@ class Schema
                     $existing->options = array_merge($existing->options, array_map(fn($o) => ['default' => false] + $o, array_values($nieuw)));
                     $wijzigingen[] = 'keuzes';
                 }
+            }
+            if ($this->ckeOpVeld && $existing instanceof \craft\ckeditor\Field && $this->ckeVeldAanvullen($existing)) {
+                $wijzigingen[] = 'CKEditor-werkbalk en opties';
             }
             if ($existing instanceof Matrix && $entryTypes) {
                 $bestaand = array_map(fn($t) => $t->handle, $existing->getEntryTypes());

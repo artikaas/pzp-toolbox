@@ -1,10 +1,14 @@
-{#- Paneel bij een stap: tabbladen Informatie en Hulpmiddelen (met de video's onder de hulpmiddelen). -#}
+{#-
+  Paneel bij een stap (V1.1): één pagina zonder tabbladen. Links de hulpmiddelen, controlelijsten en video's,
+  rechts de rolverdeling. Doel, achtergrond en werkwijzen staan niet meer in dit paneel; de werkwijzen van alle
+  stappen staan in de zijbalk van Voordat je begint (paneel-voordat.twig).
+-#}
 {%- import '_components/macros' as m -%}
 {%- set rollen = stap.rollen.all() -%}
-{%- set werkwijzen = stap.werkwijzen.all() -%}
 {%- set groepenHulp = stap.hulpmiddelgroepen.all() -%}
 {%- set controlelijsten = stap.controlelijsten.all() -%}
 {%- set videogroepen = (stap.videogroepen ?? null) ? stap.videogroepen.all() : [] -%}
+{%- set kopHulp = ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en video\'s') -%}
 <dialog class="paneel translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-600 ease-veer backdrop:bg-aubergine/0 open:backdrop:bg-aubergine/55 starting:open:backdrop:bg-aubergine/0 backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-500 backdrop:ease-zacht" id="meer-{{ nummer }}" aria-labelledby="meer-{{ nummer }}-titel">
   <div class="paneel__kop">
     <div class="paneel__titelregel">
@@ -15,43 +19,10 @@
       </div>
     </div>
     <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
-    <div class="stappenbalk" role="tablist" aria-label="Onderdelen van stap {{ nummer }}">
-      {%- for tab in [['info', ((labels.tabInformatie ?? null) ?: 'Informatie')], ['hulpmiddelen', ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en video\'s')]] %}
-      <button type="button" role="tab" class="stappenbalk__knop transition-colors duration-300 ease-zacht" id="meer-{{ nummer }}-tab-{{ tab[0] }}" aria-controls="meer-{{ nummer }}-{{ tab[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}" data-tab="{{ tab[0] }}">
-        {%- if tab[0] == 'hulpmiddelen' %}{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{% endif %}{{ tab[1] }}</button>
-      {%- endfor %}
-    </div>
   </div>
-  <div class="paneel__inhoud transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4">
-    <section class="paneel__body paneel__tab transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-info" aria-labelledby="meer-{{ nummer }}-tab-info" tabindex="0">
-      <div class="paneel__hoofd">
-        {{ m.rich(stap.doel, 'paneel__doel') }}
-        <section class="paneel__sectie" id="meer-{{ nummer }}-werkwijze"><h3>{{ ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector') }}</h3>
-          <ul class="links">
-            {%- if werkwijzen|length %}
-              {%- for w in werkwijzen %}{% include '_components/linkrij' with { titel: w.title, omschrijving: w.omschrijving, link: w.hulpmiddelLink, leegLabel: 'Document volgt' } only %}{% endfor %}
-            {%- else %}
-              {%- set doc = toolboxAlgemeen.werkwijzeDocument ?? null -%}
-              {% include '_components/linkrij' with { titel: (doc and doc.label) ? doc.label : ((labels.tabWerkwijze ?? null) ?: 'Werkwijze per sector'), link: doc, leegLabel: 'Document volgt' } only %}
-            {%- endif %}
-          </ul>
-        </section>
-        {%- for groep in stap.achtergrond.all() %}
-        <section class="paneel__sectie"><h3>{{ groep.title }}</h3>{{ m.rich(groep.tekst) }}</section>
-        {%- endfor %}
-      </div>
-      {%- if stap.rolverdeling is not empty or rollen|length %}
-      <aside class="paneel__zij" aria-label="Rolverdeling">
-        <div class="rolverdeling">
-          <p class="rolverdeling__kop">Rolverdeling</p>
-          {{ m.rich(stap.rolverdeling) }}
-          <ul class="legenda legenda--links">{% for rol in rollen %}<li>{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{{ rol.title }}</li>{% endfor %}</ul>
-        </div>
-      </aside>
-      {%- endif %}
-    </section>
-    <section class="paneel__tab paneel__tab--breed transition-[opacity,translate] duration-500 ease-veer starting:opacity-0 starting:translate-y-2" role="tabpanel" id="meer-{{ nummer }}-hulpmiddelen" aria-labelledby="meer-{{ nummer }}-tab-hulpmiddelen" tabindex="0" hidden>
-      <h3 class="sr-only">{{ ((labels.tabHulpmiddelen ?? null) ?: 'Hulpmiddelen en video\'s') }}</h3>
+  <div class="paneel__body paneel__body--hulp transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4" id="meer-{{ nummer }}-hulpmiddelen">
+    <section class="paneel__hoofd" aria-labelledby="meer-{{ nummer }}-hulp">
+      <h3 class="paneel__hulpkop" id="meer-{{ nummer }}-hulp">{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{{ kopHulp }}</h3>
       {%- for groep in groepenHulp %}
         {%- if groep.kop %}<h4>{{ groep.kop }}</h4>{% endif %}
         <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink, doelgroep: (h.doelgroep ?? null) ? h.doelgroep.all() : [] } only %}{% endfor %}</ul>
@@ -66,5 +37,14 @@
         {%- endif %}
       {%- endfor %}
     </section>
+    {%- if stap.rolverdeling is not empty or rollen|length %}
+    <aside class="paneel__zij" aria-label="Rolverdeling">
+      <div class="rolverdeling">
+        <p class="rolverdeling__kop">Rolverdeling</p>
+        {{ m.rich(stap.rolverdeling) }}
+        <ul class="legenda legenda--links">{% for rol in rollen %}<li>{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{{ rol.title }}</li>{% endfor %}</ul>
+      </div>
+    </aside>
+    {%- endif %}
   </div>
 </dialog>

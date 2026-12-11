@@ -29,3 +29,8 @@ Alles waarin dit project afwijkt van De Bron (Artica website-starter). Starterve
 | 2026-12-09 | CKEditor | Stijl 'Lastig woord' (span.lastig) met tooltip uit Begrippen; Schema vult een bestaande CKEditor-config aan | ja | voorgesteld |
 | 2026-12-09 | Component | Video's per stap: kaart met voorbeeldbeeld, speler pas na klik (youtube-nocookie / Vimeo dnt=1), Twig-functie video() met Vimeo-oEmbed in de cache | ja | voorgesteld |
 | 2026-12-09 | Navbar | Witte navbar volgens Figma V0.5 in plaats van aubergine | nee | nee |
+| 2026-12-11 | Component | Stappaneel zonder tabbladen: hulpmiddelen links, rolverdeling als zijbalk rechts; de tab-JS blijft voor andere panelen | nee | nee |
+| 2026-12-11 | Component | Voordat je begint met zijbalk: werkwijzen van alle stappen verzameld en ontdubbeld op titel en link | nee | nee |
+| 2026-12-11 | Contentmodel | Velden doel en achtergrond niet meer in gebruik (tab 'Niet getoond'); niet weghalen via de YAML zolang er inhoud in staat | nee | nee |
+| 2026-12-11 | CKEditor | Schema ondersteunt CKEditor 5.x (instellingen per veld) naast 4.x (gedeelde config) | ja | voorgesteld (PHP, met review) |
+| 2026-12-11 | CSS | `.rich-text figure.table` met `display:block !important`: de Tailwind-utility `.table` (utilities-laag) maakt er anders een tabel van en dan werkt overflow niet | ja | voorgesteld |

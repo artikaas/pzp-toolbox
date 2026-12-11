@@ -1,5 +1,12 @@
 # Changelog pzp-toolbox
 
+## V1.1 (paneel zonder informatieblad, werkwijzen bij Voordat je begint, CKEditor 5)
+- Stappaneel: het tabblad Informatie is weg. Het paneel toont meteen de hulpmiddelen, controlelijsten en video's, met de rolverdeling in een zijbalk rechts. Doel en achtergrond worden niet meer getoond; de velden blijven bestaan.
+- Voordat je begint: zijbalk rechts met de werkwijzen per sector van alle stappen (dubbele één keer). Zonder werkwijzen: het werkwijzedocument uit de global Toolbox.
+- Craft naar ^5.12.2 en CKEditor naar ^5.11.0. Schema werkt met beide CKEditor-versies: bij 5.x staan werkbalk, opties en CSS op het veld zelf.
+- Herstel: de ster met uitroepteken in de kop van Voordat je begint en in het menu heeft zijn achtergrond terug (sinds V0.14 kwijt).
+- Herstel mobiel: brede tabellen scrollen binnen hun eigen vak, lange koppen breken af, het paneel valt niet meer half buiten beeld bij een zichtbare scrollbalk.
+
 ## V1.0.5 (kleine server)
 - `inrichten.sh` zet 2 GB swap aan op servers met minder dan ~3,5 GB geheugen, zodat npm, Vite en MySQL niet vastlopen.
 
