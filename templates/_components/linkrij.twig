@@ -21,7 +21,7 @@
 {%- set klassen = 'linkrij' ~ (omschrijving ? ' linkrij--uitleg') ~ (heeftLink ? '' : ' linkrij--leeg') -%}
 <li>
   {% if heeftLink %}<a class="{{ klassen }}" href="{{ link.url }}" target="_blank" rel="noopener">{% else %}<div class="{{ klassen }}"{% if omschrijving %} tabindex="0"{% endif %}>{% endif %}
-    <span class="linkrij__titel">{{ titel }}</span>
+    <span class="linkrij__titel" title="{{ titel }}">{{ titel }}</span>
     <span class="linkrij__meta">
       {%- if doelgroep|length %}<span class="linkrij__rollen">{% for rol in doelgroep %}{% include '_components/icons/persoon' with { kleur: rol.kleur.value } only %}{% endfor %}<span class="sr-only">Voor: {{ doelgroep|map(r => r.title)|join(', ') }}</span></span>{% endif %}
       {%- if omschrijving %}<span class="linkrij__info" aria-hidden="true">i</span>{% endif %}

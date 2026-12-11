@@ -1,5 +1,9 @@
 # Changelog pzp-toolbox
 
+## V1.1.2 (hulpmiddelen gelijk)
+- Stappaneel: de kop Hulpmiddelen en video's is weg; het paneel begint met de eerste groep (opmaak van de groepskoppen zoals in V1.0).
+- Alle hulpmiddelkaarten even hoog (desktop): ruimte voor 3 regels titel plus de regel met doelgroep en label. Langere titels stoppen na 3 regels met een beletselteken; de volledige titel staat in de tooltip.
+
 ## V1.1.1 (werkwijzen in de navbar)
 - Werkwijze per sector heeft een eigen knop in de navbar, naast Menu. Die opent een zijpaneel zo breed als het menu met de werkwijzen van alle stappen. Ook bereikbaar via het menu, onder Over de toolbox.
 - Voordat je begint is weer één kolom, zonder zijbalk.

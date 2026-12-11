@@ -21,8 +21,7 @@
     <button class="knop-terug paneel__sluit group/terug transition-colors duration-300 ease-zacht" type="button" data-close>{% include '_components/icons/pijl-rechts' with { class: 'size-4 rotate-180 transition-transform duration-300 ease-veer group-hover/terug:-translate-x-1' } only %}<span>Terug</span></button>
   </div>
   <div class="paneel__body paneel__body--hulp transition-[opacity,translate] duration-700 delay-150 ease-veer starting:opacity-0 starting:translate-y-4" id="meer-{{ nummer }}-hulpmiddelen">
-    <section class="paneel__hoofd" aria-labelledby="meer-{{ nummer }}-hulp">
-      <h3 class="paneel__hulpkop" id="meer-{{ nummer }}-hulp">{% include '_components/icons/toolbox' with { class: 'icoon-toolbox' } only %}{{ kopHulp }}</h3>
+    <section class="paneel__hoofd" aria-label="{{ kopHulp }}">
       {%- for groep in groepenHulp %}
         {%- if groep.kop %}<h4>{{ groep.kop }}</h4>{% endif %}
         <ul class="links">{% for h in groep.hulpmiddelen.all() %}{% include '_components/linkrij' with { titel: h.title, omschrijving: h.omschrijving, link: h.hulpmiddelLink, doelgroep: (h.doelgroep ?? null) ? h.doelgroep.all() : [] } only %}{% endfor %}</ul>

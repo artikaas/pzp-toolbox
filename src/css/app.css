@@ -365,9 +365,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .paneel__body--hulp { font-size: 18px; line-height: 26px; }
 .paneel__body--hulp .paneel__hoofd h4 { font-size: 18px; font-weight: 600; margin: 32px 0 10px; }
 .paneel__body--hulp .paneel__hoofd .checklist { max-width: none; margin-top: 32px; }
-.paneel__hulpkop { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-family: var(--font-label); text-transform: uppercase; font-weight: 400; font-size: 22px; line-height: 1; }
-.paneel__hulpkop .icoon-toolbox { width: 22px; height: 22px; flex: none; color: var(--zzsd-roze); }
-.paneel__hulpkop + h4 { margin-top: 0 !important; }
+.paneel__body--hulp .paneel__hoofd > h4:first-child { margin-top: 0; }
+/* Alle hulpmiddelkaarten even hoog: ruimte voor een titel van 3 regels plus de regel met doelgroep en label.
+   min-height, zodat een kaart bij uitvouwen (omschrijving) nog kan groeien. */
+@media (min-width: 761px) {
+  .paneel__body--hulp .linkrij { min-height: calc(3 * 24px + 8px + 26px + 30px); align-content: start; }
+  /* Langere titels stoppen na 3 regels met een beletselteken; de volledige titel staat in title en blijft voorleesbaar */
+  .paneel__body--hulp .linkrij__titel { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+}
 .paneel__zij { align-self: start; position: sticky; top: calc(var(--paneelkop, 120px) + 24px); }
 /* Brede tabellen in rijke tekst scrollen binnen hun eigen vak op mobiel (gaf horizontale scroll in Voordat je begint) */
 /* display:block omdat de Tailwind-utility .table anders display:table geeft (utilities-laag wint van deze laag; met display:table werkt overflow niet) */
