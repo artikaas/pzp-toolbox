@@ -1,4 +1,4 @@
-dateModified: 1796804014
+dateModified: 1796981207
 email:
   fromEmail: kbm@artica.nl
   fromName: 'PZP Toolbox Twente'
@@ -59,7 +59,6 @@ meta:
     57f79e19-f46e-4c2e-bc2e-5bb8e8452379: Hulpmiddelen # Hulpmiddelen
     67b64160-fc29-44c4-833f-2cc067aa2c23: 'Uitkomst bij alle vragen Nee' # Uitkomst bij alle vragen Nee
     76b8965b-8cca-4a7f-8ec9-175234137ab8: Begrippen # Begrippen
-    311edffb-8a3b-4b2b-9ad1-9d07e40a473b: Standaard # Standaard
     613ebbd9-4f9a-416c-8027-a10009c6041d: Tips # Tips
     648ba0bc-86cb-4da7-a1e2-63bba0acfdd0: Controlelijsten # Controlelijsten
     818ecd97-7674-480b-9621-1c443e825860: 'Kop boven de uitkomst' # Kop boven de uitkomst
@@ -119,13 +118,12 @@ meta:
     f903f785-f9d7-470f-9eab-bf40a6a48dc2: Groep # Groep
     f3614a18-c541-478e-a1b6-44e6341c49d7: 'Begin van de vraag in de toolboxbalk' # Begin van de vraag in de toolboxbalk
     fbb620fe-c1eb-4d90-8e91-c89edac33510: Rollen # Rollen
-    fc969775-70e8-4c03-98cf-5ee64ff85d98: Simple # Simple
     fff35a9e-56fe-4fdf-9260-67cd67df6655: 'Antwoord 2 (Twijfel)' # Antwoord 2 (Twijfel)
 plugins:
   ckeditor:
     edition: standard
     enabled: true
-    schemaVersion: 3.0.0.0
+    schemaVersion: 5.6.0.0
 system:
   edition: solo
   live: true
