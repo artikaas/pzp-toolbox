@@ -11,3 +11,7 @@
 /prototype/screenshots
 .DS_Store
 /build
+
+# Lokaal en geheim: niet in git
+/config/license.key*
+/.ddev/.env.web
